@@ -242,14 +242,20 @@ def profile_checks():
 
 
 def symbolic_checks():
-    for check in [dsii_checks, conformal_checks, dirac_checks, radial_checks,
-                  determinant_checks, profile_checks]:
+    start = nchecks
+    for run, expected in [(dsii_checks, 7), (conformal_checks, 16),
+                          (dirac_checks, 13), (radial_checks, 8),
+                          (determinant_checks, 9), (profile_checks, 22)]:
         before = nchecks
-        check()
-        print(f"PASS  {check.__name__}  ({nchecks-before})")
-    if nchecks != 75:
-        raise AssertionError(f"expected 75 core checks, ran {nchecks}")
-    print(f"PASS  {nchecks}/75 core symbolic checks, SymPy {sp.__version__}")
+        run()
+        count = nchecks - before
+        if count != expected:
+            raise AssertionError(f"{run.__name__}: expected {expected}, ran {count}")
+        print(f"PASS  {run.__name__}  ({count})")
+    total = nchecks - start
+    if total != 75:
+        raise AssertionError(f"expected 75 core checks, ran {total}")
+    print(f"PASS  {total}/75 core symbolic checks, SymPy {sp.__version__}")
 
 
 def normalization_checks():
@@ -463,8 +469,13 @@ def geometric_checks():
     def wedge(pair, other):
         return pair[0]*other[1]-pair[1]*other[0]
 
-    conj_vars.update({"q": Q, "Q": q, "c": var("C")})
-    p, r, c = (u, v), (l, m), var("c")
+    # Keep the complex proportionality factor distinct from the real C
+    # in the projective change of variables and the c in the Lax pair.
+    c, cbar = symbols("parallel_c parallel_cbar")
+    conj_vars.update({"q": Q, "Q": q, "parallel_c": cbar, "parallel_cbar": c})
+    check("conjugation", "parallel coefficient", bar(c), cbar)
+    check("conjugation", "involution", bar(bar(c)), c)
+    p, r = (u, v), (l, m)
     for idx in range(2):
         check("quaternion", "left action", multiply((Poly(), -q), p)[idx],
               operator(p)[idx])
@@ -510,7 +521,7 @@ def gauge_checks():
     check("reject", "equal instead of opposite phases", ag(f)-E*q*E*g, af-q*g, False)
     # Dual equations: j=b_k u, ell=(a_k+iz)w, T the output.
     u, U, w, W, T, t = symbols("u U w W T t")
-    conj_vars.update({"w": W, "W": w, "T": t, "t": T, "q": Q, "Q": q})
+    conj_vars.update({"u": U, "U": u, "w": W, "W": w, "T": t, "t": T, "q": Q, "Q": q})
     # On the linear span of U=conjugate(u), W=conjugate(w) with
     # spectral coefficients, G(F times input) sends U to -w, W to u-1.
     def integrate(p):
@@ -771,12 +782,21 @@ def split_tests():
 
 
 def exact_checks():
+    checks.clear()
     for run in (controls, geometric_checks, gauge_checks, lax_checks, symmetry_checks,
                 radial_arithmetic, gaussian_signs, independent_checks):
         run()
     cases = split_tests()
-    if checks["finite"] != 48 or checks["stationary"] != 4:
-        raise AssertionError("incomplete sweep")
+    expected = {
+        "finite": 48, "stationary": 4, "reject": 22, "geometry": 13,
+        "conjugation": 2, "quaternion": 6, "gauge": 2, "dual": 6, "time": 5,
+        "symmetry": 4, "factor": 4, "Gaussian": 8, "multiplicity": 24,
+        "Gaussian sign": 4, "ellipsoid": 4, "Fourier": 2,
+    }
+    if dict(checks) != expected:
+        raise AssertionError(f"expected {expected}, ran {dict(checks)}")
+    if cases != 528:
+        raise AssertionError(f"expected 528 split and phase tests, ran {cases}")
     print("PASS  n=1..12, both Dirac rows, radial primitive and endpoints (48)")
     print("PASS  n=1, Laplacian, D log, DQ, signed stationarity (4)")
     print("PASS  additional checks", {k: v for k, v in checks.items()
