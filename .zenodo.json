@@ -1,0 +1,41 @@
+{
+  "title": "Focusing Davey–Stewartson II in the Schwartz class. Scattering, quantized blow-up and soliton resolution",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2027-01-01",
+  "description": "<p>Consolidates and extends our earlier partial results in doi:10.5281/zenodo.25706207 (v1.0.0: doi:10.5281/zenodo.25706208, P. Wu and Q. Peng, December 2026).</p><p>The monograph treats the focusing Davey–Stewartson II equation on the plane. It proves scattering for Schwartz data through mass 4π and open dense scattering on every higher complex Schwartz mass sphere. A Fredholm determinant detects the first singularity and assigns mass 4πm to a spatial zero of order 2m. The paper constructs global and simultaneous blow-up examples with any prescribed number of lumps above the corresponding mass threshold. A global solution with a shrinking lump at both infinite ends rules out universal resolution by fixed-width traveling lumps. The accompanying Python program tests the finite algebraic identities and rational estimates.</p>",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "focusing Davey–Stewartson II",
+    "Schwartz class",
+    "inverse scattering",
+    "Fredholm determinant",
+    "mass quantization",
+    "finite-time blow-up",
+    "soliton resolution"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.25706207",
+      "relation": "isDerivedFrom"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.25706208",
+      "relation": "cites"
+    }
+  ]
+}

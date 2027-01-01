@@ -1,0 +1,4004 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[textwidth=156mm,textheight=239mm,top=25mm,footskip=12mm]{geometry}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Focusing Davey--Stewartson II in the Schwartz class. Scattering, quantized blow-up and soliton resolution},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Mass thresholds, Fredholm determinants and singular profiles on the plane}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\Det}{\mathfrak D}
+\newcommand{\Num}{\mathfrak N}
+\newcommand{\Treg}{T_{\mathrm{reg}}}
+\newcommand{\Ctwo}{\mathbb C^2}
+\newcommand{\Rtwo}{\mathbb R^2}
+\newcommand{\Js}{\mathcal J}
+\newcommand{\hp}{h_{\ast}}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.6em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title{\bfseries Focusing Davey--Stewartson II\\
+in the Schwartz class\\[6pt]
+\large Scattering, quantized blow-up and soliton resolution}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the focusing Davey--Stewartson II equation on the plane, the
+first lump has mass \(4\pi\). All Schwartz data up to this mass scatter.
+At every higher mass, two-sided scattering to a common free state
+is open and dense on the complex Schwartz mass sphere. The proof
+uses quaternionic symmetry to impose four independent real conditions
+on a family with three real parameters.
+For arbitrary Schwartz data we characterize finite-time blow-up by
+the first zero of a regularized Fredholm determinant. A spatial zero
+of order \(2m_a\) carries mass \(4\pi m_a\). We identify the
+regular part and extract a finite family of rational profiles along
+subsequences. At simple zeros a single lump has explicit parameters
+throughout the approach. For every \(n\ge1\) and mass above \(4\pi n\)
+we construct global solutions with \(n\) incoming and \(n\) outgoing
+lumps and solutions with \(n\) simultaneous blow-up points. A quadratic
+contact gives a global solution whose lump shrinks at both time
+infinities, ruling out universal resolution by fixed-width traveling
+lumps and free radiation.
+
+\smallskip\noindent
+Consolidates and extends our earlier partial results in doi:10.5281/zenodo.25706207 (v1.0.0: doi:10.5281/zenodo.25706208, P. Wu and Q. Peng, December 2026).
+\end{abstract}
+
+\clearpage
+{\small\tableofcontents}
+\clearpage
+\section{Introduction}\label{sec:statement}
+
+How does the mass of a lump constrain the dynamics of a rapidly
+decreasing wave? A mass bound alone distinguishes scattering from
+possible concentration only up to the first lump. Above it, even
+on a fixed mass sphere, the generic solution disperses while exceptional
+solutions can concentrate at finite or infinite time. We give a
+test on the initial datum that distinguishes these outcomes. Its
+spatial orders count mass. The time dependence of its minima selects
+the scales.
+
+\paragraph{Relation to the earlier work.}
+Consolidates and extends our earlier partial results in doi:10.5281/zenodo.25706207 (v1.0.0: doi:10.5281/zenodo.25706208, P. Wu and Q. Peng, December 2026).
+The earlier work~\cite{WP} treated the first threshold, generic
+scattering in \(L^2\) and a criterion based on Dirac modes. We give the
+arguments here, including the \(L^2\) threshold and compactness
+results. We prove density with the mass fixed in the Schwartz topology,
+resolve the mass defect at arbitrary singular slices, and construct
+solutions with prescribed numbers of lumps. The last construction
+also distinguishes a limiting velocity from a limiting positive width.
+
+\subsection{Equation, normalization and data}
+We consider the focusing Davey--Stewartson II equation on \(\mathbb R^2\),
+\begin{equation}\label{eq:ds}
+  i q_t+Dq+2R(|q|^2)q=0,\qquad q(0)=q_0 .
+\end{equation}
+Write \(X=(x,y)\), \(z=x+iy\), \(d(X)=x^2-y^2\) and
+\(L=\operatorname{diag}(1,-1)\). Here \(D=\partial_x^2-\partial_y^2\)
+and \(R=D\Delta^{-1}\) is the Fourier multiplier with real symbol
+\(d(\xi)/|\xi|^2\). Its value at the origin is immaterial on \(L^2\).
+In the coupled formulation \(\Delta\Phi=-2\partial_x^2|q|^2\),
+the spatial \(L^2\) choice of the mean field gives
+\(-2(\Phi+|q|^2)q=2R(|q|^2)q\). This fixes the focusing sign.
+We use the unitary Fourier transform and the free group
+\[
+ \widehat h(k)=\mathcal F h(k)=\frac{1}{2\pi}\int e^{-iX\cdot k}h(X)\,dX,
+ \qquad M_t h(k)=e^{-itd(k)}h(k),\qquad S_t=\mathcal F^{-1}M_t\mathcal F .
+\]
+The mass \(N(h)=\|h\|_2^2\) is invariant under the scaling
+\(q(t,X)\mapsto\lambda q(\lambda^2t,\lambda X)\). The stationary
+lump \(Q(X)=2/(1+|X|^2)\) has mass \(M_*=4\pi\).
+
+A solution on an interval \(J\) belongs to \(C(J;L^2(\mathbb R^2))\),
+has finite \(L^4(K\times\mathbb R^2)\) norm for every compact interval
+\(K\subset J\), and satisfies the Duhamel formula~\eqref{eq:duhamel}.
+We write \(J_{\max}(q_0)\) for its maximal connected lifespan containing
+zero and \(Z_*(q_0)\) for its spacetime \(L^4\) norm on that lifespan,
+allowing the value \(+\infty\).
+Write \(\Sch=\Sch(\Rtwo;\mathbb C)\), with the topology of all
+seminorms \(\sup_X|X^\alpha\partial^\beta h(X)|\), and
+\(\Sch_m=\{h\in\Sch:N(h)=m\}\). Here \emph{supercritical mass} means
+\(m>4\pi\). The equation remains mass critical under scaling.
+Scattering at an infinite end means strong \(L^2\) convergence of
+\(S_{-t}q(t)\). Blow-up means failure of continuation in the stated
+solution class at a finite endpoint.
+
+\subsection{An initial-data test and generic scattering}
+Put \(a=\partial_x+i\partial_y,\ b=\partial_x-i\partial_y\) and
+\(E_k(X)=e^{-iX\cdot k}\). Say that \(F\in L^2\) has a \emph{mode}
+if there is a nonzero pair \((f,g)\in L^4\) solving
+\(af=Fg,\ bg=-\bar Ff\) in distributions. Define
+\[
+ \Sigma(h)=\{s\in\mathbb R:\ E_k M_s h\text{ has a mode for some }k\in\mathbb R^2\}.
+\]
+In this definition \(M_s\) acts on the initial datum itself, by
+multiplication by \(e^{-is d(X)}\). The following criterion uses the
+spatial transform \(T\) of Section~\ref{sec:transform}.
+
+\begin{theorem}[Factorization of the flow]\label{thm:factor}
+For every \(h\in L^2\), \(\Sigma(h)\) is compact. The maximal
+lifespan \(J_{\max}(h)\) is the component containing zero of
+\[
+ \mathbb R\setminus\{-1/(4s):s\in\Sigma(h),\ s\ne0\}.
+\]
+At every nonzero time in that component the solution satisfies
+\begin{equation}\label{eq:factor}
+ q(t,X)=\frac{e^{i d(X)/(4t)}}{2|t|}
+     T\big(e^{i d(\cdot)/(4t)}h\big)\big(LX/(2t)\big).
+\end{equation}
+At each infinite endpoint the solution scatters if and only if
+\(0\notin\Sigma(h)\), in which case the free state is
+\(\mathcal F^{-1}T(h)\). In particular
+\[
+ Z_*(h)<\infty\quad\Longleftrightarrow\quad\Sigma(h)=\varnothing .
+\]
+\end{theorem}
+
+For example, if \(\min\Sigma(h)<0\), the forward endpoint is
+\(-1/(4\min\Sigma(h))\). Only the first obstruction in each direction
+is relevant. The two domains that will enter inversion are
+\[
+ \mathcal U=\{h:0\notin\Sigma(h)\},\qquad
+ \mathcal G=\{h:\Sigma(h)=\varnothing\}.
+\]
+\begin{theorem}[Regular data and scattering data]\label{thm:generic}
+The set \(\mathcal G\) is open and dense in \(L^2\), and relatively
+open and dense on every mass sphere. The set \(\mathcal U\) is
+connected. The spatial transform \(T\)
+is a real analytic, mass-preserving symplectomorphism of \(\mathcal U\)
+onto itself and maps \(\mathcal G\) onto itself. For \(h\in\mathcal U\),
+\[
+ T(T(h))(X)=h(-X),\qquad
+ \Sigma(T(h))=\{-1/(4s):s\in\Sigma(h)\}.
+\]
+The solution remains in \(\mathcal U\) throughout \(J_{\max}(h)\)
+and \(T(q(t))=M_t T(h)\) there.
+\end{theorem}
+
+\begin{theorem}[Scattering on Schwartz mass spheres]\label{thm:sphere}
+The two-sided scattering data in \(\Sch\) are exactly
+\(\Sch\cap\mathcal G\). This set is open dense in \(\Sch\), and
+its trace on each \(\Sch_m\), \(m>0\), is relatively open dense.
+It contains every \(\Sch_m\) with \(m\le4\pi\). For each such
+scattering datum \(h\) the solution is Schwartz at every finite time.
+With the same \(f=\mathcal F^{-1}T(h)\in\Sch\) at both ends,
+\[
+ \|q(t)-S_t f\|_2=O_h(|t|^{-1}),\qquad
+ \|q(t)-S_t f\|_\infty=O_h(|t|^{-2}).
+\]
+\end{theorem}
+
+This is genericity in a complex function space. Restricting to real
+or symmetric data can change the conclusion. A fixed-radius disk,
+even with moving center, contains vanishing mass in a scattering
+solution. Thus the generic number of persistent separated lumps is zero.
+
+\subsection{Zeros, concentrations and profiles}
+
+For \(h\in\Sch\) form the nonnegative determinant
+\(\Det_s(k)=\Det[M_s h](k)\) and its smooth complex numerator
+\(\Num_s(k)=\Num[M_s h](k)\) of Section~\ref{sec:det}.
+They depend only on the datum. A zero means that \(E_k M_s h\)
+has a mode. The zero set in \((s,k)\) is compact. For positive
+times follow \(s=-1/(4t)\) from \(-\infty\) up to \(0\).
+For negative times follow it from \(+\infty\) down to \(0\).
+In these coordinates set
+\begin{equation}\label{eq:Dt}
+ (D_t g)(X)=\frac{e^{i d(X)/(4t)}}{2|t|}\,g(LX/(2t)).
+\end{equation}
+
+\begin{theorem}[First zero and quantized mass]\label{thm:atoms}
+Let \(h\in\Sch\) have arbitrary mass. In either direction the following
+statements hold.
+\begin{enumerate}
+\item At every nonzero time before the first zero,
+\(q(t)=D_t(\Num_s/\Det_s)\).
+There is finite-time blow-up if and only if a first zero occurs
+at \(s_*\ne0\) on the indicated path. The endpoint is
+\(t_*=-1/(4s_*)\). A zero-free path up to and including \(0\)
+gives scattering. A first zero at \(0\) gives global existence in
+that direction without scattering.
+\item At the first singular slice, the set \(A_*\) of spatial zeros
+is finite. For each \(a_0\in A_*\) there are \(c_{a_0}>0\) and
+an integer \(m_{a_0}\ge1\) such that
+\[
+ \Det_{s_*}(a_0+y)=c_{a_0}|y|^{2m_{a_0}}+O(|y|^{2m_{a_0}+1}).
+\]
+Write \(g=\Num_{s_*}/\Det_{s_*}\) almost everywhere. In the profile
+coordinates \(k=LX/(2t)\),
+\begin{equation}\label{eq:atomic-main}
+ \begin{gathered}
+ |D_t^{-1}q(t)|^2\,dk\ \rightharpoonup\
+ |g|^2\,dk+4\pi\sum_{a_0\in A_*}m_{a_0}\delta_{a_0},\\
+ \|g\|_2^2+4\pi\sum_{a_0\in A_*}m_{a_0}=N(h).
+ \end{gathered}
+\end{equation}
+Convergence of the fields is strong in \(L^2\) off any fixed
+neighborhoods of the zeros. At finite time the atoms are at
+\(2t_* L a_0\), with regular part \(D_{t_*}g\).
+At infinity the regular part is asymptotic to
+\(S_t\mathcal F^{-1}g\).
+\item Along any sequence approaching the singular slice a subsequence
+admits a strong \(L^2\) expansion into \(g\) and separated translates
+and dilates of bounded rational profiles. Their masses at \(a_0\)
+are positive integer multiples of \(4\pi\) adding to \(4\pi m_{a_0}\).
+There is convergence in distance to this family along the full approach.
+For \(m_{a_0}=1\) a single phased standard lump suffices throughout
+the approach, with center, width and phase given in
+Section~\ref{sec:scale}.
+\end{enumerate}
+\end{theorem}
+
+In particular, if \(4\pi<N(h)<8\pi\), every singular slice reached
+this way has just one zero, of spatial order two. The atom has mass
+\(4\pi\) and the remaining mass is \(N(h)-4\pi\).
+The criterion concerns the maximal strong solution. It gives neither
+a prescription for weak continuation nor a finite numerical algorithm
+for deciding exact zeros of arbitrary smooth functions.
+
+\subsection{Traveling waves and the fixed-width question}
+
+Put \(Q_\rho(X)=2\rho/(\rho^2+|X|^2)\) for \(\rho>0\). A traveling
+lump in this paper is
+\[
+ e^{i(\ell\cdot X-t d(\ell)+\gamma)}
+ Q_\rho(X-2t L\ell-X_0)
+\]
+with all parameters fixed.
+\begin{theorem}[Realization and failure of fixed-width resolution]\label{thm:realize}
+For \(h\in\Sch\), suppose the first zeros are at \(s=0\), all spatially simple
+(\(m_{a_0}=1\)), with positive definite Hessian in \((s,k)\).
+At the corresponding infinite end one has
+\begin{equation}\label{eq:outgoing}
+ \begin{aligned}
+ q(t,X)&=(S_t\mathcal F^{-1}g)(X)\\
+ &\quad+\sum_{a_0\in A_*}e^{i(a_0\cdot X-t d(a_0)+\gamma_{a_0})}
+ Q_{\rho_{a_0}}(X-2tLa_0-X_{a_0})+o_{L^2}(1)
+ \end{aligned}
+\end{equation}
+with distinct velocities and positive fixed widths.
+For every \(n\ge1\) and \(m>4\pi n\), there exist data in \(\Sch_m\)
+giving \(n\) such lumps in each time direction on a global orbit.
+Other data at the same mass have \(n\) simultaneous simple finite-time
+blow-up points.
+
+There also exist data of mass strictly between \(4\pi\) and \(8\pi\)
+giving a global solution with one lump of width comparable to
+\(|t|^{-1}\) at both ends. At neither end does this solution admit
+an expansion into free \(L^2\) radiation and any finite sum of
+fixed-width traveling lumps with a strong \(L^2\) error tending to zero.
+\end{theorem}
+
+\subsection{The sharp mass threshold in the full data space}
+\begin{theorem}[Scattering and rigidity]\label{thm:threshold}
+For each \(0\le m<M_*\), all data with \(N(q_0)\le m\) give global
+solutions with \(Z_*(q_0)\le C(m)<\infty\). For each such datum
+there is a single \(f\in L^2(\mathbb R^2)\) such that
+\[
+ \lim_{t\to\pm\infty}\|q(t)-S_t f\|_2=0 .
+\]
+At mass \(M_*\) every solution is global with finite spacetime
+norm and a single free state at both ends, except precisely
+for the traveling lumps~\eqref{eq:traveler} on the whole line and the
+time translates of their pseudoconformal images~\eqref{eq:inversion},
+each taken on one of the two open half-lines separated by the pole.
+A traveling lump scatters at neither end. Each half-line solution
+scatters at its infinite end.
+\end{theorem}
+
+The traveling lumps include arbitrary constant phases, translations,
+positive scalings and Galilean boosts. Together with time translation,
+coordinate reflections, conjugation with time reversal and pseudoconformal
+inversion, these symmetries generate the exceptional solutions from \(Q\).
+Their time slices form the family
+\[
+ \mathcal A=\bigl\{
+ e^{i(\theta+v\cdot X+\gamma d(X))}
+ \lambda Q\bigl(\lambda(X-X_0)\bigr)
+ \,\bigm|\, \lambda>0,\quad \theta,\gamma\in\mathbb R,\quad
+ v,X_0\in\mathbb R^2\bigr\}.
+\]
+For \(\gamma\ne0\) the spatial scattering problem for the slice is
+regular, yet the solution has a pole at \(t=-1/(4\gamma)\).
+
+\begin{theorem}[Compactness of the initial data]\label{thm:compact}
+For every sequence in \(L^2\) with \(\limsup_j N(q_{0j})\le M_*\),
+\[
+ Z_*(q_{0j})\longrightarrow\infty
+ \quad\Longleftrightarrow\quad
+ \dist_2(q_{0j},\mathcal A)\longrightarrow0 .
+\]
+Here and below \(\dist_2\) denotes distance in \(L^2(\mathbb R^2)\).
+More precisely, for each \(\delta>0\) there are \(\epsilon_\delta>0\)
+and \(C_\delta<\infty\) such that
+\[
+ N(q_0)\le M_*+\epsilon_\delta,\qquad
+ \dist_2(q_0,\mathcal A)\ge\delta
+ \quad\Longrightarrow\quad Z_*(q_0)\le C_\delta .
+\]
+These solutions scatter to a common incoming and outgoing state
+for each datum.
+\end{theorem}
+
+For example, \(q_{0j}=(1-1/j)Q\) gives a sequence of global scatterers
+whose spacetime norms tend to infinity. Thus the bound in
+Theorem~\ref{thm:threshold} necessarily depends on the mass gap.
+
+Below \(M_*\) there are no modes. At \(M_*\) the potentials with
+a mode are precisely the constant-phase scaled translates of \(Q\).
+Consequently \(\Sigma(h)\) is empty on the closed mass ball off
+\(\mathcal A\), and equals \(\{\gamma\}\) on the displayed slice
+of \(\mathcal A\). This also gives examples in
+\(\mathcal U\setminus\mathcal G\).
+
+\subsection{A radial test}
+For a nonzero nonnegative radial \(W\in L^2\), let \(C_W\) be
+the compact operator on complex \(L^2\) given by
+\[
+ C_W f=\sqrt W\, G(\sqrt W f),\qquad
+ Gf=\frac{1}{2\pi z}*f .
+\]
+Write \(\sigma_1\ge\sigma_2\ge\cdots\) for the singular values
+of \(C_W\) from odd functions to even functions under \(X\mapsto-X\),
+counted with complex multiplicity. Put \(A_j=1/\sigma_j\), with
+\(1/0=\infty\).
+
+\begin{theorem}[Radial data]\label{thm:radial}
+We have \(0<A_1<A_2\). For initial datum \(A W\), \(A\ge0\),
+the solution scatters on the whole line for \(A<A_1\). At \(A=A_1\)
+it is global and scatters at neither end. For \(A_1<A<A_2\) it
+blows up in finite time in both directions. The same blow-up
+conclusion holds whenever \(A_j<A<A_{j+1}\) with \(j\) odd,
+and persists under small \(L^2\) perturbations in the real subspace
+\[
+ \{h:h(-X)=h(X),\ h(y,x)=\overline{h(x,y)}\}.
+\]
+In particular, the two families below blow up in both directions.
+\[
+ A e^{-|X|^2}\quad(3\le A\le4),\qquad
+ A Q\quad(n<A<n+1,\ n\equiv1,2\pmod 4,\ n\ge1).
+\]
+At each mass strictly greater than \(4\pi\), nonnegative radial
+\(C_c^\infty\) data realize both finite-time blow-up in both
+directions and global existence without scattering at either end.
+\end{theorem}
+
+Here blow-up means a finite endpoint of the maximal mild solution,
+with divergent spacetime fourth norm there. The displayed Gaussian
+interval lies strictly inside the first blow-up interval.
+The test makes no prediction in gaps with even index.
+
+\subsection{Context and organization}
+
+The inverse scattering approach to planar first-order systems goes
+back to Beals and Coifman~\cite{BC}. For DS-II see the construction
+of Sung~\cite{Sung,SungDecay} and the inverse scattering and soliton
+formulas of Arkadiev, Pogrebkov and Polivanov~\cite{APP}. Brown's
+estimates~\cite{Brown} treat small data. For the defocusing sign,
+Perry~\cite{Perry} proved weighted Sobolev results and long-time
+asymptotics. Nachman, Regev and Tataru~\cite{NRT} established a
+nonlinear Plancherel theorem and global \(L^2\) well-posedness.
+The focusing sign permits exceptional points. Brown and
+Perry~\cite{BP} studied a one-soliton exceptional point, its instability,
+and a renormalized determinant with a logarithmic derivative formula.
+Our argument for the focusing sign includes control of the numerator
+and the spatial orders at the zeros.
+
+Ozawa~\cite{Ozawa} exhibited the pseudoconformal blow-up solution.
+Its algebraic tails explain the different endpoint statements in
+\(L^2\) and \(\Sch\). Klein and Saut~\cite{KleinSaut} studied blow-up
+numerically for several DS-II systems. The integrable focusing
+equation also figures in the numerical investigations of
+Klein, Muite and Roidot~\cite{KMR} and Klein and Stoilov~\cite{KS}.
+The sign test of Section~\ref{sec:radial} and the rational estimates
+in Appendix~\ref{sec:gaussian} apply to explicit Gaussian amplitudes.
+The analytic results below concern precisely the coefficients
+of~\eqref{eq:ds}.
+
+Sections~\ref{sec:estimates}--\ref{sec:inverses} give the mass
+inequality and the compactness of near-extremal modes.
+Section~\ref{sec:avoid} removes exceptional parameters on a fixed
+sphere. Sections~\ref{sec:transform}--\ref{sec:det} construct the
+transform and the determinant. We then identify the maximal flow,
+first using an analytic obstruction valid in \(L^2\), then reading
+off the actual defect measures for Schwartz data.
+Sections~\ref{sec:profiles}--\ref{sec:scale} recover the profiles
+from spatial Taylor coefficients. Sections~\ref{sec:reduction}--\ref{sec:global}
+construct the exceptional data and exclude unwanted singularities
+on both time half-lines. We conclude with compactness, radial
+examples and independent calculations.
+
+\section{Cauchy operators and the stationary lump}\label{sec:estimates}
+
+Recall \(a=\partial_x+i\partial_y=2\bar\partial\) and
+\(b=\partial_x-i\partial_y=2\partial\).
+Thus \(ab=\Delta,\ (a^2+b^2)/2=D\). Let \(G,\bar G\) denote convolution with
+\(1/(2\pi z),1/(2\pi\bar z)\), respectively. The bar denotes conjugating both the
+input and the output of the operator. Integration by parts off a disk of radius
+\(\epsilon\), followed by taking the circle average at \(\epsilon\downarrow0\),
+gives \(aG=b\bar G=1\) as operators. Both kernels are odd.
+
+\subsection{Mapping estimates}
+
+\paragraph{The maximal function.}
+In dimensions \(j=1,2\) let \(\mathcal M\) be the centered ball maximal operator on
+absolute values. It has weak type \((1,1)\). Indeed cover a compact subset of the
+level set at height \(s\) by finitely many balls of average \(>s\), and greedily
+choose disjoint balls in decreasing order of radii. Their triples cover the
+original family, so the measure is at most \(3^j\|h\|_1/s\). By applying this to
+\(h\mathbf 1_{\{|h|>s/2\}}\) at height \(s/2\) and integrating \(p s^{p-1}\) times
+the distribution bound, one obtains strong type \((p,p)\) for \(1<p<\infty\).
+
+\paragraph{Fractional integration.}
+Convolution with \(|x|^{-j/2}\) takes \(L^{4/3}\) to \(L^4\). Inside radius \(r\) a
+dyadic sum bounds it by \(C r^{j/2}\mathcal M h\), and outside by \(C
+r^{-j/4}\|h\|_{4/3}\) by H\"older. Balancing gives \(C(\mathcal M
+h)^{1/3}\|h\|_{4/3}^{2/3}\). This proves the assertion and the corresponding bounds
+for \(G,\bar G\). If \(P\in L^4\) and \(aP=H\in L^{4/3}\), then \(P=GH\). The
+difference is entire holomorphic and in \(L^4\), hence zero by disk averages. The
+distributional holomorphic assertion follows by smoothing locally and using the
+disk mean estimates for the smooth approximants. The same applies with \(a,b\)
+exchanged.
+
+\paragraph{The derivative of the Cauchy transform.}
+We show that \(bG\) is bounded on \(L^{4/3}\). On \(L^2\) the multiplier is
+\(\bar\zeta/\zeta\), \(\zeta=\xi_1+i\xi_2\), and the norm is one. Indeed \(G\) has
+symbol \(1/(i\zeta)\) by its fundamental solution and homogeneity (a distribution
+supported at zero cannot have degree \(-1\) in dimension two). Off zero the kernel
+of \(bG\) has gradient bounded by \(C|X|^{-3}\).
+
+For \(f\in L^1\cap L^2\) take maximal dyadic squares with \(\int_I |f|>s|I|\). They
+are disjoint, with total area at most \(\|f\|_1/s\) and averages at most \(4s\).
+Replace \(f\) there by its averages. The resulting function has squared \(L^2\)
+norm at most \(4s\|f\|_1\) by the Lebesgue differentiation theorem off the squares.
+Each removed term \(f_I\) has integral zero and the sum of their \(L^1\) norms is
+at most \(2\|f\|_1\). Outside the fivefold square, subtracting the kernel at the
+center bounds the integral of \(|bG f_I|\) by \(C\|f_I\|_1\), since
+\(\int_{|X|>\ell}\ell |X|^{-3}dX=2\pi\). Apply the estimate to finite sums and use
+\(L^2\) convergence and Fatou on a subsequence. Chebyshev thus gives weak type
+\((1,1)\).
+
+For \(1<p<2\), apply the weak bound to \(f\mathbf 1_{\{|f|>s\}}\) and the squared
+\(L^2\) bound to \(f\mathbf 1_{\{|f|\le s\}}\) at output height \(s\) each.
+Integrating the resulting bound at height \(2s\) against \(s^{p-1}ds\) gives
+\(C_p\int |f|^p\) by Fubini. Density proves the claim. In particular \(P=GH\) above
+has both first derivatives in \(L^{4/3}\).
+
+\paragraph{Fourier estimate.}
+With the given Fourier convention \(\|\mathcal F^{\pm1}h\|_4\le C\|h\|_{4/3}\), by
+squaring, Plancherel and Young's convolution inequality.
+
+\subsection{The two signs and the mass of the lump}
+
+For an integer \(n\ge1\) put \(s=z\bar z\) and \(H=1+s^n\). For \(q=2n\bar
+z^{n-1}/H,\ f=1/H,\ g=-z^n/H\) we have
+\[
+ \begin{aligned}
+ H^2 af&=-2n z^n\bar z^{n-1}=H^2 qg,\\
+ H^2 bg&=-2n z^{n-1}H+2n z^{2n-1}\bar z^n=-H^2\bar q f .
+ \end{aligned}
+\]
+The decay at infinity gives \(q\in L^2\) and \(f,g\in L^4\). Radial integration
+with \(dX=\pi\,ds\) gives
+\[
+ N(q)=\pi\int_0^\infty\frac{4n^2s^{n-1}}{(1+s^n)^2}\,ds
+      =\pi\left[\frac{4ns^n}{1+s^n}\right]_0^\infty=4\pi n .
+\]
+For \(n=1\), the potential is \(Q\) and
+\[
+ \Delta\log(1+s)=Q^2,\qquad D\log(1+s)=-\frac{4d(X)}{(1+s)^2},
+ \qquad DQ=\frac{16d(X)}{(1+s)^3} .
+\]
+The middle expression is \(R(Q^2)\) because both are \(L^2\) and their Laplacians
+agree. Thus \(DQ+2R(Q^2)Q=0\), proving stationarity in~\eqref{eq:ds}. Only the case
+\(n=1\) is used as a stationary solution.
+
+\section{The sharp mass inequality for Dirac modes}\label{sec:dirac}
+
+The quaternionic Pl\"ucker inequality of Ferus, Leschke, Pedit
+and Pinkall~\cite{FLPP} gives a geometric precedent for the mass
+constant on the sphere (genus zero, degree \(-1\), one quaternionic
+section).
+Indeed writing a pair as \(P_1+P_2\mathbf j\), left multiplication
+by \(-\mathbf j\) acts as \(J\) below. The potential in
+the \(\bar\partial\) equation has length \(|q|/2\),
+and the spinor transition at infinity is \(1/w\).
+The bound in this normalization is \(\int |q/2|^2\ge\pi\).
+We give a direct proof, including the full equality case at the
+stated distributional regularity.
+
+Use the Euclidean length on pairs. The residual operator on the plane is
+\[
+ A_q(f,g)=(af-qg,\ bg+\bar q f).
+\]
+Set
+\[
+ P=(f,\bar g)^t,\qquad JP=(\bar P_2,-\bar P_1)^t .
+\]
+The antilinear map satisfies \(J^2=-I\), where \(I\) here is the
+identity on pairs, and \(P^\dagger JP=0\). The entries of \(aP-qJP\)
+are the first Dirac row and the conjugate of the second.
+In particular the norms agree.
+
+\begin{proposition}[Sharp Dirac bound]\label{prop:dirac}
+The following implication holds for distributional solutions on the plane.
+\begin{equation}\label{eq:mass-bound}
+ 0\ne P\in L^4,\quad aP=qJP,\quad q\in L^2
+ \quad\Longrightarrow\quad N(q)\ge4\pi .
+\end{equation}
+At equality the complete set of potentials is
+\begin{equation}\label{eq:bare}
+ \mathcal B=\{e^{i\theta}\lambda Q(\lambda(X-X_0)):\theta\in\mathbb R,\ \lambda>0,\ X_0\in\mathbb R^2\}.
+\end{equation}
+The normalized modes for \(Q\) are precisely~\eqref{eq:modes}, and the modes for
+\(\mathcal B\) are obtained by phase, translation and dilation.
+\end{proposition}
+
+\subsection{The logarithmic inequality}
+
+Let \(r=P^\dagger P\). For smooth solutions,
+\[
+ br=P^\dagger bP,\qquad
+ \Delta r=|bP|^2-r|q|^2.
+\]
+Indeed \(P^\dagger aP=0\), and \(P^\dagger b(qJP)=-|q|^2 r\), using
+\(b(JP)=J(aP)\). Therefore for \(\epsilon>0\),
+\begin{equation}\label{eq:log-reg}
+ \Delta\log(r+\epsilon)+|q|^2
+ =\frac{|bP|^2}{r+\epsilon}
+ -\frac{|P^\dagger bP|^2}{(r+\epsilon)^2}
+ +\frac{\epsilon |q|^2}{r+\epsilon}\ \ge 0 .
+\end{equation}
+
+For weak solutions, we first regularize the coefficient. On any sufficiently small
+disk \(B\), approximate \(q\) in \(L^2(B)\) by smooth \(q_j\) with
+\(C\|q_j\|_{L^2(B)}<1/2\), where \(C\) is the norm of \(G:L^{4/3}\to L^4\). Solve
+on the plane
+\[
+ P_j=P+G[\mathbf 1_B(q_j JP_j-qJP)].
+\]
+The real-linear contraction gives
+\[
+ \|P_j-P\|_4\le 2C\|q_j-q\|_{L^2(B)}\|P\|_{L^4(B)}\longrightarrow0 .
+\]
+Both first derivatives converge in \(L^{4/3}\) by Section~\ref{sec:estimates}. In
+the disk \(aP_j=q_j JP_j\) and \(P_j\) is smooth. In fact for a smooth cutoff
+\(\chi\) supported in \(B\),
+\[
+ b(\chi P_j)=bG[(a\chi)P_j+\chi q_j JP_j].
+\]
+The bounded operator \(bG\) commutes with derivatives, as is seen by smoothing.
+Thus local derivatives of order through \(d\) in \(L^{4/3}\) give order \(d+1\) on
+smaller disks, using also the equation for \(a\). Induction and Fourier inversion
+after localization give smoothness, since derivatives of every order of the
+localized function are in \(L^1\).
+
+Pass to a subsequence with almost everywhere convergence of
+\(q_j,P_j,\nabla P_j\). For fixed \(\epsilon>0\), the regularized logarithms converge locally
+in \(L^1\) because \(r_j=|P_j|^2\to r\) in \(L^2\) and \(s\mapsto\log(s+\epsilon)\)
+is Lipschitz for \(s\ge0\). Also \(|q_j|^2\to|q|^2\) in \(L^1(B)\). We apply
+Fatou's lemma to the entire nonnegative right side of~\eqref{eq:log-reg} against
+nonnegative test functions. This gives~\eqref{eq:log-reg} with equality replaced by
+\(\ge\) in distributions. The disk can be chosen around every point since \(|q|^2\)
+has absolutely continuous integral.
+
+On a large disk add to \(\log(r+\epsilon)\) the potential
+\[
+ v(X)=(2\pi)^{-1}\int_{\mathrm{disk}}\log|X-Y|\ |q(Y)|^2\,dY.
+\]
+It is locally integrable, bounded above there, with \(\Delta v=|q|^2\) inside. The
+sums are distributionally subharmonic, hence satisfy the ball submean inequality at
+Lebesgue points by convolution with positive mollifiers. For the smooth
+convolutions this follows by integrating the derivative of the circular mean at
+radius \(s\), equal to the integral of the Laplacian in that disk divided by \(2\pi
+s\).
+
+Take \(\epsilon\downarrow0\) along a sequence, \(\epsilon\le1\). For any desired
+compact set, take the disk large enough that a ball centered at a common Lebesgue
+point with \(r>0\) and \(v\) finite contains the set and stays inside the disk.
+This is possible by first fixing a bounded positive-measure set where \(r>0\).
+Writing \(X_0\) for this point and \(B'\) for the ball, the submean inequality
+gives the uniform lower bound
+\[
+ \frac{1}{|B'|}\int_{B'}\log(r+\epsilon)\,dX
+ \ge\log r(X_0)+v(X_0)-\frac{1}{|B'|}\int_{B'}v\,dX .
+\]
+The positive parts of the logarithms are bounded by \(r+1\). Monotone
+convergence thus gives \(r>0\) almost everywhere and \(\log r\in
+L^1_{\mathrm{loc}}\), with local \(L^1\) convergence. Writing
+\(\Pi_P=PP^\dagger/r\), Fatou now gives
+\begin{equation}\label{eq:log}
+ \Delta\log r+|q|^2\ \ge\ \frac{|(1-\Pi_P)bP|^2}{r}\ \ge 0 .
+\end{equation}
+
+\subsection{The chart at infinity}
+
+In the chart \(z=1/w\) take \(P_*(w)=P(1/w)/w\), \(q_*(w)=-q(1/w)/|w|^2\). Direct
+differentiation gives \(a_wP_*=q_* JP_*\) off zero and the indicated \(L^4,L^2\)
+norms are preserved under change of variables. The equation extends across zero by
+a cutoff, whose derivative has \(L^{4/3}\) norm \(O(\epsilon^{1/2})\) at radius
+\(\epsilon\). Applying~\eqref{eq:log} in this chart includes any positive defect at
+the pole. The function
+\[
+ \Phi=\log\big((1+|z|^2)r\big)=\log\big((1+|w|^2)|P_*|^2\big)
+\]
+is locally integrable on the sphere. The distribution with chart expression
+\[
+ (\Delta\Phi)\,dX + (|q|^2-4/(1+|z|^2)^2)\,dX
+\]
+is nonnegative globally. Indeed the Laplacian times area is conformally invariant,
+also by duality on distributions, and both other densities transform as stated. The
+Laplacian part paired with the constant one is zero, for example by a smooth
+partition of unity and differentiation of the sum. The remaining integral is
+\(N(q)-4\pi\), proving~\eqref{eq:mass-bound}.
+
+\subsection{Equality and the complete kernel}
+
+When \(N(q)=4\pi\), this positive distribution vanishes. Hence \(bP=P\,br/r\)
+almost everywhere and \(\Delta\log r=-|q|^2\). On a disk \(\log r+v\) is harmonic
+(mollify and use the harmonic ball mean property), so \(r\) is essentially bounded
+below on compact subdisks because \(v\) is bounded above. The same holds in the
+reciprocal chart.
+
+We can now differentiate \(H=P/r\) weakly to get \(bH=0\). Indeed the map
+\(P\mapsto P/|P|^2\) can be smoothly modified near zero with bounded derivative on
+each such subdisk, so the chain rule follows by smoothing. The identity
+\(br=P^\dagger bP\) passes by H\"older. Thus \(H\) is antiholomorphic, with \(\bar
+w H(1/w)\) antiholomorphic at zero. Consequently \(H\) has at most linear growth,
+so the Cauchy estimates force it to be affine in \(\bar z\). Differentiating its
+inverse formula and projecting onto \(JH\) gives
+\begin{equation}\label{eq:affine}
+ H=U+V\bar z,\qquad P=H/|H|^2,\qquad
+ q=\frac{2(JH)^\dagger V}{|H|^2}
+   =\frac{2(U_2V_1-U_1V_2)}{|U+V\bar z|^2}.
+\end{equation}
+The numerator cannot vanish, by~\eqref{eq:mass-bound}. Put \(c=|V|^2\) and
+\(e=|U_2V_1-U_1V_2|\). Completing the square gives the denominator \(c|z-z_0|^2+e^2/c\),
+which gives~\eqref{eq:bare} with \(\lambda=c/e\).
+
+For \(q=Q\), \eqref{eq:affine} forces \(U^\dagger V=0,\ |U|=|V|\) and \(V=JU\) by
+the phase of the numerator. The full set of unit modes is
+\begin{equation}\label{eq:modes}
+ P_A(z)=\pi^{-1/4}\frac{A+\bar z JA}{1+|z|^2},\qquad A\in\mathbb C^2,\quad |A|=1 .
+\end{equation}
+Conversely, direct substitution gives \(aP_A=QJP_A\) and
+\(|P_A|^4=\pi^{-1}(1+|z|^2)^{-2}\). The integral of this fourth power is one.
+For the potentials in~\eqref{eq:bare} the normalized modes are
+\[
+ e^{i\theta/2}\lambda^{1/2} P_A\bigl(\lambda(z-z_0)\bigr),\qquad |A|=1 .
+\]
+In the original variables \((f,g)\) the two complex coefficients are
+\(A_1\) and \(\bar A_2\).
+
+For the compact approximation choose a real \(\chi\in C_c^\infty(\mathbb R^2)\)
+equal to one on the unit disk and supported in the disk of radius two. Put
+\(\chi_B(X)=\chi(X/B)\). Since \(J(\chi_B P_A)=\chi_B JP_A\) and
+\(\|\nabla\chi_B\|_2=\|\nabla\chi\|_2\), H\"older gives
+\[
+ \|a(\chi_B P_A)-QJ(\chi_B P_A)\|_{4/3}
+ \le \|\nabla\chi\|_2\,\|P_A\|_{L^4(|z|>B)}\longrightarrow0 .
+\]
+The norms \(\|\chi_B P_A\|_4\) tend to one, so the infimum of the residual over
+normalized compactly supported smooth spinors is zero at equality. This completes
+the proof of Proposition~\ref{prop:dirac}.\hfill\(\square\)
+
+\section{Compactness and uniform inverse bounds}\label{sec:inverses}
+
+\begin{proposition}[Compactness of approximate modes]\label{prop:extraction}
+Suppose
+\begin{equation}\label{eq:almost}
+ \|P_j\|_4=1,\quad \limsup N(q_j)\le4\pi,\qquad
+ \|aP_j-q_j JP_j\|_{4/3}\longrightarrow0 .
+\end{equation}
+After passing to a subsequence and applying common translations and dilations with
+the \(L^2,L^4\) weights, we have \(q_j\to q\) strongly in \(L^2\) and \(P_j\to P\)
+strongly in \(L^4\), where \(q\in\mathcal B\) and \(P\) is one of its normalized
+modes. Also \(aP_j\to aP\) in \(L^{4/3}\).
+\end{proposition}
+
+\begin{proof}
+Write \(H_j=aP_j\), bounded in \(L^{4/3}\), so \(P_j=GH_j\). For such \(H\) set
+\[
+ A(H)=\sup_{x_0\in\mathbb R^2,\,R>0} R^{1/2}
+ \left|\int_{R<|x_0-Y|<2R}\frac{H(Y)}{2\pi(z_0-z_Y)}\,dY\right|
+\]
+where \(z_0,z_Y\) denote the complex coordinates of \(x_0,Y\). This is finite by
+H\"older. In \(GH\) the portion inside radius \(R\) is bounded by \(C R\mathcal M
+H\). The dyadic annuli outside sum to at most \(C R^{-1/2}A(H)\). Balancing and
+integrating as in Section~\ref{sec:estimates} gives
+\[
+ \|GH\|_4\le C \|H\|_{4/3}^{1/3} A(H)^{2/3}.
+\]
+Hence for \(H_j\) we can choose centers \(x_j\) and radii \(R_j\) for which the
+scaled annular integral has length bounded below by a positive constant. Pull back
+\(q_j,P_j,H_j\) by \(X\mapsto x_j+R_j X\) with prefactors
+\(R_j,R_j^{1/2},R_j^{3/2}\), respectively. This preserves~\eqref{eq:almost}. Take
+weak subsequential limits \(q,P,H\) in the respective spaces. After the change of
+variables the functional inside the supremum is the length of
+\[
+ -\int_{1<|Y|<2}\frac{H_j(Y)}{2\pi z_Y}\,dY
+\]
+on the new sequence. This signed vector integral is weakly continuous on
+\(L^{4/3}\). Its length stays bounded below, so \(H\ne0\). Thus \(P=GH\ne0\) since
+\(aGH=H\).
+
+In addition \(P_j\to P\) in \(L^2_{\mathrm{loc}}\). For the convolution, a kernel
+cutoff at distance below \(\delta\) costs \(O(\delta^{1/2})\) in \(L^{4/3}\) kernel
+norm, hence in \(L^2\) output by Young. The tail at distance above \(B\) costs
+\(O(B^{-1/2})\) uniformly pointwise by H\"older. In between, weak convergence gives
+pointwise convergence with a uniform bound. This proves the assertion by taking
+limits in this order. It allows passage to \(aP=qJP\) by weak-strong pairing.
+
+By~\eqref{eq:mass-bound} and weak lower semicontinuity,
+\[
+ 4\pi\le N(q)\le\liminf_j N(q_j)\le\limsup_j N(q_j)\le4\pi .
+\]
+Thus \(N(q_j)\to N(q)=4\pi\) and \(q_j\to q\) strongly in \(L^2\). Now \(q_j
+JP_j\to qJP\) in \(L^{4/3}\), by approximating \(q\) by bounded compactly supported
+functions and using local convergence. By~\eqref{eq:almost}, \(aP_j\to aP\) in
+\(L^{4/3}\). Applying \(G\) proves strong convergence of the spinors.
+\end{proof}
+
+Conversely, convergence of normalized pairs to such a mode in this graph topology,
+including \(aP_j\to aP\) in \(L^{4/3}\), implies~\eqref{eq:almost} by H\"older.
+
+\subsection{Uniform inversion and spectral shifts}
+
+Proposition~\ref{prop:extraction} gives a positive lower bound for
+\(\|aP-qJP\|_{4/3}\) when \(\|P\|_4=1\) and \(N(q)\le m<4\pi\). For \(N(q)\le4\pi\) and
+\(\dist_2(q,\mathcal B)\ge\delta>0\) we obtain a bound depending on \(\delta\),
+since the normalizations in the proposition preserve this distance.
+Define the integral operator and the family of modulated lumps by
+\[
+ K_q P=G(qJP),\qquad \mathcal E=\{ e^{iv\cdot X}B(X):v\in\mathbb R^2,\ B\in\mathcal B\}.
+\]
+The operator is real-linear on \(L^4(\mathbb R^2;\mathbb C^2)\) with norm at most
+\(C\|q\|_2\). If \((1-K_{q_j})P_j\to0\) in \(L^4\) for unit \(P_j\), replace
+\(P_j\) by \(K_{q_j}P_j\). The new norms tend to one and the residuals are \(q_j
+J(P_j-K_{q_j}P_j)\to0\) in \(L^{4/3}\) by H\"older. Thus the same uniform lower
+bounds hold for \(1-K_q\) on \(L^4\).
+
+For every \(q\in L^2\) the operator \(K_q\) is a norm limit of
+finite-rank real operators. First approximate \(q\) in \(L^2\) by
+smooth compactly supported functions. For such a coefficient, cutting
+out kernel distances below \(\rho\) costs \(O_q(\rho)\) by the local
+\(L^1\) kernel norm and Young's inequality on \(L^4\). Outside a
+large output disk the pointwise bound on unit inputs is
+\(C_q/|X|\) by H\"older, with vanishing \(L^4\) tail. With smooth
+cutoffs the remaining continuous kernel on a compact product can
+be uniformly approximated by step functions on rectangles.
+Thus injectivity of \(1-K_q\) suffices for invertibility. Indeed,
+factor off \(1-D\) for a remainder \(D\) of norm less than one,
+then solve the resulting finite-rank perturbation of the identity
+on the range of its finite-rank part. Also \(K_qP=P\) is equivalent
+to the mode equation by Section~\ref{sec:estimates}.
+
+Since \(\inf_k\dist_2(E_k q,\mathcal
+B)=\dist_2(q,\mathcal E)\), it follows that
+\begin{equation}\label{eq:inverse-bound}
+ B(q)=\sup_{k\in\mathbb R^2}\|(1-K_{E_k q})^{-1}\|_{4\to4}
+\end{equation}
+is uniformly bounded for \(N(q)\le m<4\pi\), and also for \(N(q)\le4\pi\) at
+distance at least \(\delta\) from \(\mathcal E\). Set \(B(q)=+\infty\)
+if an inverse fails to exist. We show below that \(B(q)<\infty\)
+exactly on \(\mathcal U\). In particular \(\mathcal U\) is open by
+a uniform geometric series.
+
+In the original two rows the potential and second entry take opposite phases. More
+explicitly,
+\[
+ A_{E_k q}(f,\bar E_k g)=
+ (af-qg,\ \bar E_k[(b+i\bar\kappa)g+\bar q f]),\qquad \kappa=k_1+ik_2 .
+\]
+Thus this modulation covers the whole complex shift in that row. More generally,
+putting \(E_v f,E_w g\) into the system with potential \(E_{v-w}q\) and dividing
+the outputs by their respective plane waves replaces \(a,b\) by
+\(a-i(v_1+iv_2),b-i(w_1-iw_2)\). For varying shifts it is the modulated potential
+and the gauged spinor to which~\eqref{eq:almost} applies. For example, in the
+unshifted variables the solution of \(aP-qJP=H\) is \((1-K_q)^{-1}GH\),
+so~\eqref{eq:inverse-bound} gives a uniform \(L^{4/3}\)-to-\(L^4\) inverse bound in
+the indicated regions.
+
+\subsection{Separation from the modulated lumps}
+
+The family \(\mathcal E\) is closed in \(L^2\). For strong convergence the moduli
+converge strongly too. The mass in small balls must then be uniformly small and the
+tails uniformly tight. The disk of radius \(1/\lambda\) centered at
+\(X_0\) carries mass \(2\pi\), ruling out \(\lambda\to\infty\). The mass in a
+fixed ball is at most \(4\lambda^2\) times its area, so tightness rules out
+\(\lambda\to0\) and then also escaping centers. A subsequence of the moduli thus
+converges to a fixed scaled translate.
+Diverging modulation would give weak limit zero by the Riemann--Lebesgue lemma on
+products of \(L^2\) functions, precluded by the mass. The remaining parameters have
+a convergent subsequence modulo \(2\pi\) in phase. This proves closedness also for
+\(\mathcal B\) by taking the modulations to be zero. It follows that at mass
+\(4\pi\) membership in \(\mathcal U\) is exactly exclusion from \(\mathcal E\),
+by~\eqref{eq:modes} and~\eqref{eq:inverse-bound}.
+
+For fixed \(h\) of mass \(4\pi\),
+\begin{equation}\label{eq:separation}
+ \liminf_{|t|\to\infty}\dist_2(M_t h,\mathcal E)>0.
+\end{equation}
+Otherwise the same modulus argument fixes a limiting scaled translate, say \(F\).
+The inner products with its arbitrary modulations tend to zero uniformly in the
+modulation. Indeed for \(h\bar F\in L^1\), approximate by smooth compactly
+supported functions. For those the integral against \(e^{-itd(k)-iv\cdot k}\) is
+uniformly \(O(|t|^{-1})\) by the Gaussian free kernel
+formula~\eqref{eq:propagator}, derived independently in Section~\ref{sec:flow}. The
+approximation costs just the \(L^1\) error. This contradicts strong approximation.
+
+Moreover at most one \(t\) can satisfy \(M_t h\in\mathcal E\). Two such times would
+give identical positive moduli with a nonconstant quadratic phase equal to a linear
+phase times a constant almost everywhere. By continuity and differentiation that is
+impossible. The path is continuous in \(L^2\), so if it never meets \(\mathcal E\),
+it stays uniformly separated on the whole real line.
+
+In particular
+\[
+ \dist_2(h,\mathcal A)=\inf_s\dist_2(M_s h,\mathcal E)
+\]
+vanishes only on \(\mathcal A\), since vanishing first forces \(N(h)=4\pi\).
+
+\subsection{Regularity at large phase parameters}\label{sec:large}
+
+Let \(\mathcal U_0\) be the connected component of zero in \(\mathcal U\).
+For \(h\in L^2\) of any mass put
+\[
+ \mathfrak B(h)=\sup_{s\in\mathbb R} B(M_s h),
+\]
+allowing infinite values.
+
+\begin{proposition}\label{prop:regular}
+We have \(B(h)<\infty\) precisely for \(h\in\mathcal U\).
+For fixed \(h\), \(\Sigma(h)=\{s:M_s h\notin\mathcal U\}\) is compact,
+and \(\mathfrak B(h)<\infty\) if and only if \(h\in\mathcal G\).
+For all sufficiently large \(|s|\), \(M_s h\in\mathcal U_0\) with
+\(B(M_s h)\) uniformly bounded.
+\end{proposition}
+
+\begin{proof}
+Write \(m=E_k M_s\), acting by multiplication, and \(D_m P=\bar m P\).
+The conjugate linearity of \(J\) gives \(K_{mh}=K_h D_m\).
+As \(|s|+|k|\to\infty\), \(D_m P\rightharpoonup0\) in \(L^4\) for
+each \(P\). When \(|s|\to\infty\) this follows
+by the uniform oscillatory estimate in the proof of~\eqref{eq:separation}.
+For bounded \(s\), pass to a convergent subsequence in \(s\) and
+use the Riemann--Lebesgue lemma. Consequently \(K_hD_m\to0\)
+strongly by compactness, uniformly on compact sets of inputs since
+the operator norms are bounded. Applying this to the closure of
+the image of the unit ball under \(K_h\) yields
+\[
+ \|K_{mh}^2\|_{4\to4}\le\|K_hD_m K_h\|_{4\to4}\longrightarrow0 .
+\]
+For large parameters, \(1-rK_{mh}\) thus has a uniformly bounded
+inverse for \(0\le r\le1\), by factoring \(1-r^2K_{mh}^2\).
+For large \(|s|\) this puts the entire segment \(rM_s h\) in
+\(\mathcal U\). On bounded parameter sets use norm continuity in
+\((s,k)\). The noninvertible pairs form a compact set, exactly the
+pairs admitting a mode. Its projection is \(\Sigma(h)\), and on
+each compact set of regular pairs the inverses are uniformly bounded.
+Together with the large-parameter bound this proves all assertions.
+\end{proof}
+
+\section{Quaternionic transversality on a mass sphere}\label{sec:avoid}
+
+The distinction between \(L^2\) and Schwartz approximation matters
+here. A small packet sent to a large distance can have arbitrarily
+large weighted seminorms. We instead work in the tangent space of
+the mass constraint at a compactly supported potential. All free
+parameters below are real, including the coordinates of a complex
+variation.
+
+\subsection{Perturbing a kernel}
+
+Identify pairs with quaternions by \(P=P_1+P_2\mathbf j\), with
+\(\mathbf j^2=-1\) and \(\mathbf j c=\bar c\mathbf j\) for complex
+\(c\). The operators \(a,b,G,\bar G\) and \(FJ\) commute with right
+quaternionic multiplication, since \(J\) acts on the left by
+\(-\mathbf j\). We use the real Euclidean pairing, integrated over
+the plane, and count dimensions over the quaternions in this section.
+
+Fix \(F\in L^2\) with a mode and put \(L_F=1-K_F\) on \(L^4\).
+Its kernel \(\mathcal K\) and a complement \(Y\) to its range have the same
+finite dimension \(d\ge1\), by the finite-rank reduction of
+Section~\ref{sec:inverses}. Choose bounded right-linear projections
+for both splittings, writing \(\Pi\) for the projection onto \(Y\)
+along the range, and \(\mathcal K'\) for the complement of \(\mathcal K\).
+Such projections follow by averaging real projections over right
+multiplication by the eight signed quaternionic units.
+Near \(F\), for potentials \(H\), define
+\[
+ \begin{gathered}
+ \Xi_H P=P+W,\qquad W\in\mathcal K',\qquad (1-\Pi)L_H(P+W)=0,\\
+ S(H)P=\Pi L_H\Xi_H P\qquad(P\in\mathcal K).
+ \end{gathered}
+\]
+The restriction \(\big((1-\Pi)L_H\big)|_{\mathcal K'}\) onto the range of \(L_F\)
+stays invertible. Thus the maps are real analytic in \(H\),
+\(\Xi_H\) identifies \(\ker S(H)\) with \(\ker L_H\), and
+\[
+ S(F)=0,\qquad S'(F)[v]P=-\Pi G(vJP).
+\]
+
+\paragraph{Transversality.}
+For each fixed nonzero \(P\in \mathcal K\),
+\begin{equation}\label{eq:onto}
+ v\longmapsto S'(F)[v]P\quad\text{maps }L^2(\mathbb R^2;\mathbb C)
+ \text{ onto }Y\text{ over }\mathbb R .
+\end{equation}
+Otherwise a nonzero real functional on \(Y\), composed with \(\Pi\),
+is represented by \(\eta\in L^{4/3}\) annihilating both the range
+of \(L_F\) and all \(G(vJP)\). Since \(G^*=-\bar G\) by oddness and
+\((FJ)^*=-FJ\) pointwise, we have
+\[
+ R_0=\bar G\eta,\qquad bR_0=\eta=FJ R_0,\qquad
+ \langle R_0,vJP\rangle=0\quad\text{for all }v .
+\]
+Both \(P\) and \(R_0\) are nonzero almost everywhere by
+Section~\ref{sec:dirac}, using reflection in \(y\) for \(R_0\).
+Testing with complex \(v\) gives \(R_0=cP\) almost everywhere for a
+nonzero complex scalar function \(c\), because the complex orthogonal
+complement of \(JP\) is the line through \(P\).
+
+Differentiate the vanishing complex determinant \(P\wedge R_0\)
+with \(b\). The product rule holds in \(L^1_{\rm loc}\) by smoothing,
+using \(L^4\) and first derivatives in \(L^{4/3}\). Hence
+\[
+ 0=(bP)\wedge R_0+P\wedge(FJ R_0),\qquad
+ (1-\Pi_P)bP=(\bar c/c) FJP .
+\]
+No derivative of \(c\) is used. Now~\eqref{eq:log} gives
+\(\Delta\log |P|^2\ge0\) on the plane. This is impossible. At a
+Lebesgue point the submean bound on a disk \(B\) centered there
+is at most \(\tfrac12\log(\|P\|_4^4/|B|)\) by Jensen's inequality.
+Let the radius go to infinity. This proves~\eqref{eq:onto}.
+
+This is a statement for each fixed vector, even at a kernel of
+higher dimension. Since the target is finite dimensional,
+\(C_c^\infty(\Rtwo;\mathbb C)\) already maps onto it by density.
+
+\subsection{Exterior uniqueness and the mass constraint}
+
+We record a local fact for a column \(V\) with
+\(|aV|\le C|V|\) on a disk, used here for smooth columns.
+Write \(aV=HV\), with
+\(H=(aV)V^\dagger/|V|^2\) off its zero set and zero on that set.
+On a smaller disk \(B\) solve
+\[
+ U=1+G(\mathbf 1_B H U)
+\]
+for a matrix \(U\), where \(1\) denotes the identity matrix.
+The supremum norm of the integral operator is bounded by
+\(C'\operatorname{rad}(B)\|H\|_\infty\). We may arrange
+\(\|U-1\|_\infty<1/2\). The Cauchy integral is continuous by
+splitting at its pole, and has local first derivatives in \(L^2\)
+by the multiplier bound in Section~\ref{sec:estimates}. The product
+and inverse rules now give \(a(U^{-1}V)=0\) on \(B\).
+Thus a nontrivial column has isolated common zeros, and vanishing
+on a disk forces vanishing on the connected domain. The proof for
+\(b\) uses \(\bar G\). For smooth coefficients the columns are
+smooth by the cutoff argument of Section~\ref{sec:dirac}.
+
+\begin{lemma}[Surjectivity at fixed mass]\label{lem:tangent}
+If \(0\ne F\in C_c^\infty\) has a mode, the map in~\eqref{eq:onto}
+is still onto when the variations are restricted to
+\[
+ v\in C_c^\infty,\qquad \operatorname{Re}\int \bar Fv=0 .
+\]
+\end{lemma}
+\begin{proof}
+A new annihilator would give a nonzero adjoint column \(R_0\)
+as above with
+\begin{equation}\label{eq:mass-row}
+ P\wedge R_0=c F,\qquad c\in\mathbb R\setminus\{0\}.
+\end{equation}
+Indeed the functional \(\langle R_0,vJP\rangle\) is the negative
+real pairing of \(P\wedge R_0\) with \(v\). It must be a real
+multiple of the single excluded row, and the zero multiple is
+impossible by~\eqref{eq:onto}. Exterior to the support, \(P\) is
+holomorphic and \(R_0\) antiholomorphic. Their lines agree on a
+disk where neither vanishes. A component ratio there is both
+holomorphic and antiholomorphic, hence constant.
+
+Choose a constant complex linear row \(\lambda\ne0\) annihilating
+that line. On each bounded set, expand the wedge in coordinates
+with first row \(\lambda\). By~\eqref{eq:mass-row},
+\[
+ |F|\le C\big(|\lambda P|+|\lambda R_0|\big).
+\]
+The column \(V=(\lambda P,\overline{\lambda R_0})^t\) therefore
+satisfies \(|aV|\le C'|V|\) locally and vanishes on the disk.
+The preceding uniqueness argument makes it identically zero.
+This forces \(F=0\), a contradiction.
+\end{proof}
+
+\subsection{Avoidance of the three-parameter family}
+Openness of \(\mathcal G\) follows from Proposition~\ref{prop:regular}
+and the uniform geometric series. To prove density start with
+\(h\in C_c^\infty\) and write \(\alpha=(s,k)\in\mathbb R^3\),
+\(m_\alpha=E_k M_s\). We shall perturb \(h\) in a finite-dimensional
+real space of smooth compactly supported functions. For small \(L^2\)
+perturbations the parameters admitting a mode stay in a fixed compact
+set, by the uniform large-parameter bound for \(h\) and a geometric
+series.
+
+Fix \(\alpha_0\) where \(F=m_{\alpha_0}h\) has kernel dimension \(d>0\)
+over \(\mathbb H\). Use the reduction of this section
+at \(F\). For \(\alpha\) close to \(\alpha_0\) and \(w\) small,
+a mode for \(m_\alpha(h+w)\) is equivalent to the existence of a solution of
+\begin{equation}\label{eq:incidence}
+ S(m_\alpha(h+w))P=0,\qquad [P]\in\mathbb H\mathbb P^{d-1}.
+\end{equation}
+Here \([P]\) is a right quaternionic line in the original kernel.
+In local coordinates normalize a nonzero coordinate of \(P\) to one.
+At \(w=0,\alpha=\alpha_0\), the derivative in \(w\) is onto the
+\(4d\)-dimensional real target for every line by~\eqref{eq:onto},
+since multiplication by \(m_{\alpha_0}\) preserves \(C_c^\infty\).
+By compactness of the space of lines, finitely many smooth compactly
+supported directions suffice simultaneously. Surjectivity persists
+in a neighborhood, by continuity of the derivative in these directions.
+The map \((\alpha,w)\mapsto m_\alpha(h+w)\) is jointly continuous
+in \(L^2\), and smooth when \(w\) is restricted to any such
+finite-dimensional space.
+
+Cover the compact exceptional parameter set for \(h\) by finitely
+many of these neighborhoods and take the sum \(V\) of the direction
+spaces. On the remaining compact parameter set invertibility persists
+under small perturbations. Thus for \(w\) in a sufficiently small
+ball of \(V\), all failures are projections of the local zero sets
+in~\eqref{eq:incidence}. Each is a smooth manifold of real dimension
+\[
+ \dim V+3+4(d-1)-4d=\dim V-1 .
+\]
+Its projection has Lebesgue measure zero in \(V\), by covering with
+countably many compact coordinate pieces on which the projection
+is Lipschitz. If the original exceptional set was empty we can
+just take \(w=0\). This proves density, with approximants in
+\(C_c^\infty\). It also gives \(\mathcal U=\mathcal U_0\). Indeed
+\(\mathcal G\subset\mathcal U_0\) by following \(M_s h\) to large
+\(s\) in Proposition~\ref{prop:regular}, and this component is
+relatively closed in \(\mathcal U\).
+The same proof works in the Schwartz topology. Cutoffs tend to
+the original datum in every seminorm, and convergence of the
+parameters in a fixed finite-dimensional space of test functions
+implies convergence in every seminorm. The local incidence argument
+also applies with only the two modulation variables.
+
+On a sphere of positive mass, first cut off and renormalize to its
+radius. At this nonzero \(h\in C_c^\infty\), take directions in
+the real kernel of \(\operatorname{Re}\int\bar h w\). Multiplication
+by \(m_{\alpha_0}\) takes this kernel to the corresponding one at
+\(F\), so Lemma~\ref{lem:tangent} supplies the required finite
+spaces. Replace \(h+w\) by
+\[
+ h(w)=\|h\|_2\,\frac{h+w}{\|h+w\|_2}.
+\]
+Its derivative is the identity on those directions. The submersion
+and projection arguments are unchanged, proving relative density
+in both topologies. Openness follows already in \(L^2\). For mass
+zero the only datum is zero.
+
+The strict inequality \(4>3\) holds at every kernel dimension.
+Passing from a nonzero generator to its quaternionic line removes
+four real parameters. Only three parameters, \(s,k_1,k_2\), are
+added by the phase family. The adjoint calculation proves the
+independence of the equations even on a sphere. We will use both
+facts again when some zeros must be kept fixed.
+
+\section{Construction of the scattering transform}\label{sec:transform}
+
+\subsection{The normalized system}
+
+For \(q\in\mathcal U\), use \(F=E_k q\) and the normalized system
+\begin{equation}\label{eq:system}
+ u=1+G(F\bar w),\qquad w=-G(F\bar u).
+\end{equation}
+Precisely, solve for \((u-1,w)\) with operator \(1-K_F\) and right side
+\((0,-GF)\). For general \(q\in L^2\), the free term requires a separate estimate
+since \(F\) need not be in \(L^{4/3}\). Define
+\[
+ H_q(k)=\big(\mathcal M(|\widehat q|^{4/3})(k)\big)^{3/4}.
+\]
+For almost every \(k\),
+\begin{equation}\label{eq:free-fields}
+ \|G(E_k q)\|_{4,X}^2+\|\bar G(E_k q)\|_{4,X}^2
+ \le C\|q\|_2 H_q(k).
+\end{equation}
+For Schwartz \(q\), the Fourier symbol of \(G\) gives \(\widehat{G(E_k
+q)}(\xi)=\widehat q(k+\xi)/(i\zeta)\), with \(\bar\zeta\) in place of \(\zeta\) for
+\(\bar G\). The Fourier estimate in Section~\ref{sec:estimates} bounds either norm
+to the power \(4/3\) by
+\[
+ C\int \frac{|\widehat q(k+\xi)|^{4/3}}{|\xi|^{4/3}}\,d\xi
+ \le C\left(R^{2/3}H_q(k)^{4/3}
+       +R^{-2/3}\|q\|_2^{4/3}\right).
+\]
+The first term is a dyadic sum and the second uses H\"older with exponents
+\(3/2,3\). Choose \(R=\|q\|_2/H_q(k)\) and raise the inequality to the power
+\(3/2\) to get~\eqref{eq:free-fields}, with the zero cases obtained by limits. The
+strong maximal bound at \(3/2\) gives \(\|H_q\|_2\le C\|q\|_2\). Thus the two free
+terms are bounded linear maps \(L^2\to L^4_{k,X}\), first on Schwartz functions and
+then by density. The Fourier formula defines them for almost every \(k\) also for
+the limit, by the same bound on differences.
+
+Since \(k\mapsto E_k q\) is continuous in \(L^2\), the inverses
+in~\eqref{eq:inverse-bound} act measurably on the fibers, boundedly on
+\(L^4_{k,X}\). In particular
+\[
+ \|(u-1,w)(\cdot,k)\|_{4,X}\le B(q)\|GF\|_{4,X}.
+\]
+
+\subsection{The transform and its analytic dependence}
+
+For Schwartz \(q\in\mathcal U\) define
+\[
+ T(q)(k)=\frac{1}{2\pi}\int F\bar u\,dX .
+\]
+Use the following equivalent expression on all of \(\mathcal U\),
+\begin{equation}\label{eq:transform}
+ T(q)(k)=\widehat q(k)-\frac{1}{2\pi}\int (\bar G F)\,\bar F\,w\,dX .
+\end{equation}
+For Schwartz data this follows by transposing the odd kernel in \(\bar u-1=\bar
+G(\bar F w)\). Absolute integrability of the double integral follows from the
+positive convolution estimate in Section~\ref{sec:estimates}. H\"older bounds the
+correction in~\eqref{eq:transform} by
+\[
+ \frac{1}{2\pi}\|\bar G F\|_{4,X}\,\|q\|_2\, B(q)\|GF\|_{4,X} .
+\]
+Using~\eqref{eq:free-fields} and the maximal function estimates yields
+\begin{equation}\label{eq:bounds}
+ \begin{aligned}
+ |T(q)-\widehat q|(k)&\le C B(q)\|q\|_2^2 H_q(k),\\
+ \|T(q)\|_p&\le(1+C_p B(q)\|q\|_2^2)\|\widehat q\|_p,\qquad p=2,4.
+ \end{aligned}
+\end{equation}
+For \(p=4\) this is asserted when the right side is finite. The two exponents use
+strong maximal bounds at \(3/2\) and \(3\).
+
+Both the map \(q\mapsto(u-1,w)\) into \(L^4_{k,X}\) and \(T:\mathcal U\to L^2\) are
+real analytic. Indeed the inverse on \(L^4_{k,X}\) has a norm-convergent geometric
+expansion about each input in \(\mathcal U\), since the fiber operation \(K_{E_k
+h}\) has norm at most \(C\|h\|_2\) uniformly. Formula~\eqref{eq:transform} combines
+the resulting solution with bounded multilinear maps, using
+\[
+ \left\|\int A(X,k)\overline{E_k h(X)}\,B(X,k)\,dX\right\|_{2,k}
+ \le \|A\|_{4,k,X}\|B\|_{4,k,X}\|h\|_2.
+\]
+The radius of this expansion and a Lipschitz constant on a smaller neighborhood can
+be chosen uniformly given upper bounds for \(B(q)\) and \(\|q\|_2\). This follows
+by using \(C B(q)\|h\|_2\le1/2\) and summing the geometric series, or by the
+inverse difference identity.
+
+\subsection{Covariance and Schwartz regularity}
+
+Let \(\mathcal P h(X)=h(-X)\). Equation~\eqref{eq:system} gives the covariances
+\begin{equation}\label{eq:covariance}
+ \begin{split}
+ T(e^{i\theta}q)&=e^{i\theta}T(q),\qquad T(\mathcal P q)=\mathcal P T(q),\\
+ T(q(\cdot-y))(k)&=e^{-iy\cdot k}T(q)(k),\qquad
+ T(e^{iv\cdot X}q)(k)=T(q)(k-v).
+ \end{split}
+\end{equation}
+The operations preserve the domain, as is seen by conjugating the homogeneous
+system, using \(P\mapsto e^{i\theta/2}P\) for a constant phase, and the oddness of
+\(G\) for reflection. In~\eqref{eq:system} a constant phase leaves \(u\) fixed and
+multiplies \(w\) by that phase, while simultaneous reflection of \(X,k\) changes
+the sign of \(w\) after reflection. Translation by \(y\) translates both fields and
+gives \(w\) the extra factor \(e^{-iy\cdot k}\). Modulation replaces \(k\) by
+\(k-v\). This proves~\eqref{eq:covariance} for Schwartz data and then by density.
+
+In particular \(T\) sends Schwartz data in \(\mathcal U\) to Schwartz functions and
+sends smooth Schwartz paths to smooth Schwartz paths there. Indeed the translated
+and modulated input is jointly \(C^\infty\) into \(L^2\) in the parameters and path
+variable. By~\eqref{eq:covariance} the same is true of the output with the
+parameters interchanged up to signs and a scalar phase. Taking derivatives at zero
+in distributions gives all bounds \(\|k^\mu\partial_k^\nu T(q)\|_2<\infty\),
+including continuity and differentiability along the path. These seminorms control
+the Schwartz seminorms by Fourier inversion and Cauchy--Schwarz with weight
+\((1+|\xi|^2)^{-1}\) in \(L^2\).
+
+\section{Mass, inversion and the evolution identity}\label{sec:identities}
+
+\subsection{Dual equations at a regular potential}\label{sec:dual}
+
+Take \(q\in\mathcal U\cap\Sch\). The uniform bound \(B(q)\) gives
+existence and uniqueness in~\eqref{eq:system} for every \(k\).
+Where only a single frequency is regular, write \(T(q)(k)\) for
+the integral at that frequency. The local calculations there need
+only the corresponding inverse. In this section
+write \(T=T(q)(k)\) when no confusion arises. In the \(k\) variable use
+\(a_k=\partial_{k_1}+i\partial_{k_2}\), \(b_k=\partial_{k_1}-i\partial_{k_2}\).
+
+Each \(k\)-derivative of \(F\) is a polynomial in \(X\) times \(E_k q\), hence
+bounded by a rapidly decreasing function of \(X\) independent of \(k\).
+Differentiate the integral equation in \(L^4_X\) using \(G:L^{4/3}\to L^4\). The
+differentiated inhomogeneities have uniform bounds at each order. The functions
+\(u-1,w\) and these derivatives are bounded pointwise and \(O((1+|X|)^{-1})\)
+uniformly in \(k\). Indeed, for \(p\) bounded by a rapidly decreasing function,
+\[
+ \sup_X(1+|X|)\big|G[p(1+h)](X)\big|\le C_p(1+\|h\|_4).
+\]
+Near the singularity use \(|X|^{-1}\mathbf 1_{\{|X|\le1\}}\in L^{4/3}\). Away
+from it use \(L^1\) of the source, splitting at \(|Y|=|X|/2\) and using rapid decay
+on the outer part. This argument also justifies pointwise differentiation in \(k\).
+
+For each fixed \(k\) all \(X\)-derivatives of \(u-1,w\) are in \(L^4\) and bounded.
+For example differentiate translations of~\eqref{eq:system} with its coefficient
+translated, a smooth map into \(L^{4/3}\cap L^2\), and use the same pointwise
+estimate. Thus \(F\bar u,F\bar w\) are Schwartz in \(X\). For Schwartz \(p\),
+\begin{equation}\label{eq:expansion}
+ Gp=\frac{1}{2\pi z}\int p+O(|z|^{-2})\qquad (|z|\to\infty).
+\end{equation}
+This follows by subtracting \(1/z\) on \(|Y|\le |X|/2\) and bounding the other part
+as above. All spatial derivatives of positive order have zero leading coefficient,
+since the corresponding derivatives of \(p\) integrate to zero. For variations of
+the input in a Schwartz direction the same argument gives~\eqref{eq:expansion} with
+the leading integral differentiated. In particular the formula for \(T(q)(k)\)
+from~\eqref{eq:system} is continuous pointwise in \(k\) and agrees everywhere with
+its Schwartz representative from~\eqref{eq:covariance}.
+
+\paragraph{Differentiation in the spectral variable.}
+Using \(a_k E_k=-iz E_k,\ b_k E_k=-i\bar z E_k\) and \(G(zp)=zGp-(2\pi)^{-1}\int
+p\), set \(j=b_k u,\ l=(a_k+iz)w\). Differentiation gives
+\[
+ j=G(F\bar l),\qquad l=-iT-G(F\bar j).
+\]
+Here \(j\in L^4_X\) by differentiation, and the second equation gives \(l+iT\in
+L^4_X\). For constant term \(c=-iT\), the solution is \((-\bar c w,cu)\). Indeed
+\(G(F\overline{cu})=-\bar c w\) and \(c-G(F\overline{-\bar c w})=c+c(u-1)\), and
+the homogeneous difference vanishes. Therefore
+\begin{equation}\label{eq:dual-derivatives}
+ b_k u=-i\bar T w,\qquad (a_k+iz)w=-iT u .
+\end{equation}
+Write \(U=\bar u,\ W=\bar E_k w\). Then
+\begin{equation}\label{eq:dual}
+ a_k U=i\bar E_k T\bar W,\qquad a_k W=-i\bar E_k T\bar U .
+\end{equation}
+
+\paragraph{Normalization at large frequencies.}
+To normalize this dual problem, we need the leading terms at large \(|k|\). They
+are
+\begin{equation}\label{eq:high-frequency}
+ w=\frac{E_k q}{i\kappa}+O(|k|^{-2}),\qquad
+ u=1+\frac{i}{\bar\kappa}G(|q|^2)+O(|k|^{-2}),
+\end{equation}
+with remainders in \(L^4_X\) and \(L^\infty_X\). Indeed for fixed Schwartz \(p\),
+\[
+ G(E_k p)=-\frac{E_k p}{i\kappa}+\frac{G(E_k ap)}{i\kappa}.
+\]
+Applying the identity twice gives an \(O(|k|^{-2})\) error after the first leading
+term, by the bounds for \(G\) on rapidly decreasing inputs. Insert the two leading
+expressions of~\eqref{eq:high-frequency} into~\eqref{eq:system}. The first equation
+holds exactly. The error in the second is \(O(|k|^{-2})\) by the displayed identity
+also for \(p=q\overline{G(|q|^2)}\), which is Schwartz. Apply the bounded inverse on
+\(L^4_X\), then use the weighted pointwise estimate above on the difference
+equations to obtain the \(L^\infty_X\) bound.
+
+For fixed \(X\), \eqref{eq:high-frequency} makes \(U-1,W\in L^4_k\). The right
+sides of~\eqref{eq:dual} belong to \(L^{4/3}_k\) since \(T(q)\) is Schwartz.
+Thus~\eqref{eq:dual} is exactly~\eqref{eq:system} in \(k\) for potential \(iT(q)\)
+and output point \(-X\), by the \(L^4\) fundamental solution uniqueness in
+Section~\ref{sec:estimates}. This supplies existence. We next check
+uniqueness for the exchanged system.
+
+\subsection{Uniqueness after exchange of the variables}\label{sec:dual-unique}
+
+It is useful to spell out the complex-linear formulation, also
+needed for determinants. For a potential \(F\) set
+\begin{equation}\label{eq:block}
+ \begin{gathered}
+ \mathbf G=\operatorname{diag}(G,\bar G),\qquad
+ V_F(f,g)^t=(Fg,-\bar F f)^t,\qquad
+ \mathbf K_F=\mathbf G V_F,\\
+ \Js(f,g)^t=(-\bar g,\bar f)^t,\qquad
+ \Js^2=-1,\qquad \Js\mathbf K_F=\mathbf K_F\Js .
+ \end{gathered}
+\end{equation}
+Here \((f,g)^t\) corresponds to \(P=(f,\bar g)^t\) in the
+real-linear problem. In particular the constant-boundary solution
+is \((u,\bar w)^t\). If \(1-\mathbf K_F\) is singular,
+an annihilator \(\eta\) of its range gives
+\(v=\mathbf G^\dagger\eta\ne0\) in \(L^4\), with
+\begin{equation}\label{eq:adjoint}
+ \eta=V_F^\dagger v,\qquad b v_1=F v_2,\qquad
+ a v_2=-\bar F v_1.
+\end{equation}
+These follow from \(G^\dagger=-\bar G\). For Schwartz \(F\),
+any such column, and every direct mode, has a complete expansion
+at infinity in inverse powers of \(z\) or \(\bar z\) in its
+respective rows. Indeed the local estimates for the equations on
+unit disks bound all derivatives uniformly, by iteration from the
+\(L^4\) bound. The sources are then Schwartz. Expand the Cauchy
+kernel on the inner half disk as in~\eqref{eq:expansion} and use
+rapid decay on the rest. Derivatives follow by moving them to
+the source. A nonzero decaying column has a first nonzero order.
+For instance \(Y=(v_1,\bar v_2)^t\) satisfies \(bY=FJY\).
+In the coordinate \(w_0=1/z\) the coefficient for \(Y(1/w_0)\)
+is \(-w_0^{-2}F(1/w_0)\), smooth and flat at zero.
+The bounded column solves the
+equation across the puncture by a cutoff of derivative \(L^1\)
+norm \(O(\epsilon)\). The local matrix factorization of
+Section~\ref{sec:avoid} excludes infinite order. The same reasoning
+holds for \(P\).
+
+Apply this to the exchanged potential \(F=i\bar E_k T(q)(k)\)
+with \(X\) fixed, the independent variable now being \(k\).
+By~\eqref{eq:dual}, \(A=(U,\bar W)^t\) solves the direct system.
+The operation
+\[
+ (A_1,A_2)\longmapsto ((a_X-i\kappa)A_1,a_X A_2)
+\]
+produces another solution, by \(a_X F=i\kappa F\) and
+\(a_k\kappa=0\). Its iterates, multiplied at order \(n\) by
+\((-i)^{-n}\), give solutions \(A^{(n)}\) with
+\[
+ A^{(n)}_1=\kappa^n+O(|k|^{n-1}),\qquad
+ A^{(n)}_2=O(|k|^{-1}).
+\]
+Indeed~\eqref{eq:high-frequency} holds with all fixed \(X\)
+derivatives on \(u,\bar E_k w\) after removal of the indicated
+plane wave. To see this without differentiating a growing
+frequency factor, translate \(q\) to \(q(\cdot+Y)\). Its two
+fields at \(X\) are \(u(X+Y,k)\) and
+\(e^{ik\cdot Y}w(X+Y,k)\) by~\eqref{eq:system}. The error proof
+of~\eqref{eq:high-frequency} differentiates in \(Y\) to every
+order with the same bounds, since only the translated Schwartz
+factors and a uniformly bounded inverse are differentiated.
+This proves the asserted estimates. The columns
+\(\Js A^{(n)}\) have leading direction in the second row.
+
+Suppose an adjoint column has first nonzero order \(n+1\) at
+infinity, with coefficients \(c_1/\bar\kappa^{n+1}\) and
+\(c_2/\kappa^{n+1}\). For either test column \(B\) just constructed,
+\[
+ a_k(\bar v_1 B_1)+b_k(\bar v_2 B_2)=0 .
+\]
+Integrate over a disk of radius \(R\). The boundary factors
+are \(e^{i\theta}\) and \(e^{-i\theta}\) with arc length
+\(R\,d\theta\). Passing to infinity gives successively
+\(2\pi\bar c_1=0\) and \(2\pi\bar c_2=0\), a contradiction.
+Index zero thus proves uniqueness for every \(X\).
+Consequently \(iT(q)\in\mathcal U\), hence \(T(q)\in\mathcal U\).
+
+Compare the coefficients of \(1/\kappa\) in \(W\).
+By~\eqref{eq:high-frequency} it is \(-i q(X)\) and by~\eqref{eq:expansion} in the
+dual problem it is \(-T(iT(q))(-X)\). The constant phase law
+in~\eqref{eq:covariance} gives
+\begin{equation}\label{eq:square}
+ T(T(q))=\mathcal P q .
+\end{equation}
+The coefficient of \(1/\kappa\) in \(U-1\) gives
+\begin{equation}\label{eq:dual-mass}
+ -i\bar G(|q|^2)(X)=\frac{i}{2\pi}\int T(q)(k)\overline{w(X,k)}\,dk .
+\end{equation}
+Indeed \(\bar E_k\bar W=\bar w\). Having first taken the spectral limit at fixed
+\(X\), we now multiply~\eqref{eq:dual-mass} by \(\bar z\) and send
+\(|z|\to\infty\). We have \(z w\to-T(q)(k)\) by~\eqref{eq:expansion}, and \(zw\) is
+uniformly bounded by the earlier pointwise estimate. Since \(T(q)\) is Schwartz,
+dominated convergence applies with majorant \(C|T(q)|\). Removing the common factor
+\(-i/(2\pi)\) gives
+\begin{equation}\label{eq:isometry}
+ N(T(q))=N(q).
+\end{equation}
+
+It follows by density and continuity that mass is preserved on
+all of \(\mathcal U\). For Schwartz elements of this domain the
+inverse is
+\begin{equation}\label{eq:inverse}
+ I=\mathcal P T=T\mathcal P .
+\end{equation}
+On the open \(L^2\) mass ball \(N(q)<4\pi\), both \(q\) and
+\(T(q)\) belong to \(\mathcal U\) by the mass identity and
+Proposition~\ref{prop:dirac}. Approximating \(q\) by Schwartz
+functions in that ball and applying continuity twice proves
+\eqref{eq:square} and~\eqref{eq:inverse} there as well.
+We use \(I=\mathcal P T\) as a map on all of \(\mathcal U\)
+and establish its inverse property on that entire domain in
+Section~\ref{sec:generic}.
+
+\subsection{The time generator}\label{sec:generator}
+
+The vector field of~\eqref{eq:ds} is \(\mathcal V(q)=iDq+2iR(|q|^2)q\).
+For \(q\in\Sch\cap\mathcal U\) we prove
+\begin{equation}\label{eq:generator}
+ T'(q)[\mathcal V(q)]=-i d(k) T(q).
+\end{equation}
+The derivative is real-linear. Put
+\[
+ \begin{gathered}
+ h=E_k\bar w,\qquad c=-\bar q,\qquad B=b+i\bar\kappa,\qquad
+ \alpha=i/2,\quad\beta=-i/2,\\
+ V=iG b|q|^2,\qquad W=-i\bar G a|q|^2 .
+ \end{gathered}
+\]
+Here \(B\) denotes a differential operator only in this computation. We have
+\[
+ \begin{gathered}
+ au=q h,\qquad Bh=c u,\qquad V-W=2iR(|q|^2),\\
+ aV=-2\alpha b(qc),\qquad bW=-2\beta a(qc) .
+ \end{gathered}
+\]
+The identity for \(V-W\) follows from the two multipliers
+\(\bar\zeta/\zeta,\zeta/\bar\zeta\). In particular \(\mathcal V(q)\) is Schwartz
+since \(V,W\) and their derivatives are bounded for Schwartz input. Define
+\begin{equation}\label{eq:variations}
+ \begin{split}
+ m_1&=\alpha(B^2+\bar\kappa^2)u+Vu+
+            \beta\,[q\,a h-(a q)h],\\
+ m_2&=\beta a^2 h+(W+\alpha\bar\kappa^2)h+
+            \alpha\,[c\,Bu-(bc)u] .
+ \end{split}
+\end{equation}
+The product rule \(B(ph)=(bp)h+pBh\) and commutation with \(a\) give
+\[
+ \begin{split}
+ a m_1-q m_2
+   &= [\alpha b^2q-\beta a^2q+(V-W)q]h
+       +[aV+2\alpha b(qc)]u,\\
+ B m_2-c m_1
+   &= [\beta a^2c-\alpha b^2c+(W-V)c]u
+       +[bW+2\beta a(qc)]h .
+ \end{split}
+\]
+For instance, the cross terms cancel upon using
+\[
+ \begin{aligned}
+ B^2(qh)&=(b^2q)h+2(bq)cu+q[(bc)u+cBu],\\
+ a^2(cu)&=(a^2c)u+2(ac)qh+c[(aq)h+qah],\\
+ a(q\,a h-(a q)h)&=q a^2 h-(a^2q)h .
+ \end{aligned}
+\]
+The identities for \(aV\) and \(bW\) eliminate the last bracket in each
+row of the compatibility calculation. We obtain
+\[
+ a m_1-q m_2=\mathcal V(q)h,\qquad
+ B m_2-c m_1=-\overline{\mathcal V(q)}u .
+\]
+
+These are the differentiated spatial equations for variation \(\mathcal V(q)\).
+Both \(m_1,m_2\) belong to \(L^4_X\) by~\eqref{eq:expansion}, since
+\(B^2+\bar\kappa^2\) kills the constant and \(V,W=O(|X|^{-2})\) for fixed Schwartz
+input. The differentiated normalized solution is unique there. In fact a
+homogeneous difference \((p,r)\) gives the homogeneous system for \((p,E_k\bar r)\)
+with potential \(F\), and~\eqref{eq:inverse-bound} gives zero.
+Thus~\eqref{eq:variations} equals the variation of \((u,h)\).
+
+Now \(\bar E_k h=\bar w=-\overline{T(q)(k)}/\bar z+O(|z|^{-2})\). Only
+\(\beta(a-i\kappa)^2\bar w+\alpha\bar\kappa^2\bar w\) contributes to order \(1/\bar
+z\) in \(\bar E_k m_2\). Its coefficient relative to that of \(\bar w\) is
+\[
+ -\beta\kappa^2+\alpha\bar\kappa^2=i d(k).
+\]
+The varying coefficient is \(-\overline{T'(q)[\mathcal V(q)](k)}\),
+while~\eqref{eq:variations} gives \(-i d(k)\overline{T(q)(k)}\). Conjugation
+gives~\eqref{eq:generator}, also when \(T(q)(k)=0\). Differentiation of the
+integral for \(T\) is valid pointwise by Section~\ref{sec:dual} and agrees with its
+\(L^2\) derivative, for example by taking an almost everywhere convergent
+subsequence of difference quotients.
+
+\subsection{The identity needed for reconstruction}\label{sec:inverse-generator}
+
+We shall use the inverse formula \(I=\mathcal P T\) as a map in
+its own right. For every Schwartz \(g\in\mathcal U\),
+\begin{equation}\label{eq:inverse-generator}
+ I'(g)[-i d g]=\mathcal V(I(g)).
+\end{equation}
+For such inputs this follows by applying \(I'(g)\)
+to~\eqref{eq:generator} at \(q=I(g)\), using \(T(I(g))=g\) and
+differentiating \(I\circ T=1\).
+Here \(I(g)\in\Sch\cap\mathcal U\) by the exchanged uniqueness
+argument. Differentiation of the inverse identity along Schwartz
+curves suffices. This completes the reconstruction identity without
+any restriction on the mass.
+
+\section{The Fredholm determinant and its mass defect}\label{sec:det}
+
+In this section \(h\in\Sch\) may have exceptional frequencies.
+We use the spatial normalization of~\eqref{eq:system}, so one atom
+has mass \(4\pi\) and the planar Laplacian in frequency is \(a_k b_k\).
+
+\subsection{A nonnegative determinant and a smooth first minor}
+
+Let \(\chi(X)=(1+|X|^2)^{-3/2}\), let \(\mathcal Y\) be the complex
+Hilbert space with norm \(\|\chi f\|_2\), and let \([F]\) mean
+multiplication by \(F\). At \(F=E_k h\) put
+\begin{equation}\label{eq:det}
+ \begin{gathered}
+ C_F=G[F],\qquad \bar C_F=\bar G[\bar F],\qquad
+ B_F=-C_F\bar C_F,\qquad
+ \lambda_F(u)=\frac1{2\pi}\int\bar F u,\\
+ \Det[h](k)=\det\nolimits_2(1-B_F),\qquad
+ \Num[h](k)=\Det[h](k)\,T(h)(k)
+ \quad\text{at regular frequencies}.
+ \end{gathered}
+\end{equation}
+Thus \(\bar C_F\) denotes conjugation on the input and output
+of \(C_F\). The sign in \(B_F\) comes from the second Dirac row.
+
+\begin{proposition}\label{prop:positive}
+The determinant is real and nonnegative, tends to one at spatial
+frequency infinity, and vanishes exactly at the exceptional
+frequencies of \(h\). The numerator extends smoothly through its
+zeros. Both functions depend smoothly on \(k\) and on the parameters
+of any smooth finite-dimensional family of Schwartz inputs, and
+continuously with their \(k\)-derivatives on such inputs in
+the Schwartz topology.
+\end{proposition}
+\begin{proof}
+Conjugating by \(\chi\) gives kernels bounded in modulus by
+\[
+ C\frac{\chi(X)\chi(Y)}{|X-Y|}.
+\]
+Indeed \(|h(Y)|/\chi(Y)\le C\chi(Y)\). The estimate holds for
+each fixed parameter derivative on compact parameter sets.
+Products of two such absolute kernels are bounded by
+\begin{equation}\label{eq:log-kernel}
+ C\chi(X)\chi(Y)\big(1+\log^+(1/|X-Y|)\big).
+\end{equation}
+For separation \(\delta\le1\), integrate on the union of disks of
+radius \(2\delta\) at the poles after rescaling. The rescaled
+inverse distances have distinct, integrable poles. On annuli up to
+radius two integrate the inverse square, and outside use integrability
+of \(\chi^2\). When \(\delta>1\), small disjoint disks and the
+integrable weight suffice.
+
+For clarity, write \(\mathfrak S_p\) for the class of compact
+operators with \(p\)-summable singular values. Truncate the individual
+kernels away from their diagonal and to bounded boxes. The truncated
+operators are Hilbert--Schmidt. Applying~\eqref{eq:log-kernel} to
+the product of a difference with its adjoint and using dominated
+convergence off the diagonal shows convergence in \(\mathfrak S_4\),
+since \(\|A\|_{\mathfrak S_4}^4=\|A^\dagger A\|_{\mathfrak S_2}^2\).
+In particular \(B_F\in\mathfrak S_2\). The product estimate follows
+also by Cauchy--Schwarz on the trace of
+\((A^\dagger A)(B B^\dagger)\). Applying the kernel estimates to
+Taylor remainders gives the stated smoothness in these ideals.
+As \(|k|\to\infty\), oscillation in the intermediate variable and
+dominated convergence in~\eqref{eq:log-kernel} give
+\(\|B_F\|_{\mathfrak S_2}\to0\), locally uniformly for \(h\) in
+compact Schwartz families.
+
+We recall the determinant facts used below. For trace class \(A\)
+the finite-rank expansion of \(\det(1+A)\) in exterior powers
+converges absolutely since
+\(\|\bigwedge^j A\|_{\mathfrak S_1}\le\|A\|_{\mathfrak S_1}^j/j!\),
+by summing products of distinct singular values. This gives
+continuity and analyticity by finite-rank approximation and local
+uniform convergence of the series. Multiplicativity follows by
+approximation. Thus an invertible \(1+A\) has nonzero determinant
+by applying the identity to its inverse. A kernel vector gives a
+zero determinant by finite compressions containing that vector.
+For \(B\in\mathfrak S_2\) define
+\[
+ \det\nolimits_2(1-B)=\det\big((1-B)e^B\big).
+\]
+The perturbation of the identity starts in degree two and the series
+converges locally in trace norm. In particular this determinant is
+analytic in \(B\) and has the same invertibility test. For
+\(U,V\in\mathfrak S_2\), the finite-rank identity
+\begin{equation}\label{eq:det-product}
+ \det\nolimits_2((1+U)(1+V))
+ =\det\nolimits_2(1+U)\det\nolimits_2(1+V)e^{-\tr(UV)}
+\end{equation}
+passes to the limit. Factoring a perturbation of an invertible
+operator using~\eqref{eq:det-product} gives, for a trace class
+direction \(\dot B\),
+\begin{equation}\label{eq:det-deriv}
+ \frac{d}{d\epsilon}\log\det\nolimits_2(1-B-\epsilon\dot B)
+ \bigg|_{\epsilon=0}
+ =-\tr((1-B)^{-1}\dot B)+\tr(\dot B).
+\end{equation}
+
+Multiplication by \(F\) takes \(\mathcal Y\) into \(L^{4/3}\)
+by H\"older, so \(C_F,\bar C_F\) map \(\mathcal Y\) into
+\(L^4\subset\mathcal Y\). Thus the kernels of \(1-\mathbf K_F\)
+on \(\mathcal Y^2\) and on \(L^4\) agree. Eliminating the second
+row leaves \(1-B_F\) in the first row. For finite-rank approximations
+of \(C_F\) and their conjugates, ordinary block elimination gives
+\[
+ \det(1+C_F\bar C_F)
+ =\det\begin{pmatrix}1&-C_F\\ \bar C_F&1\end{pmatrix}.
+\]
+Use a finite conjugation-invariant space containing the ranges and
+adjoint ranges. The block operator commutes with \(\Js\).
+Nonreal eigenvalues pair with their conjugates and each real
+generalized eigenspace has even complex dimension, because
+\(\Js^2=-1\). The right side is nonnegative. The exponential
+correction is positive since \(\tr(C_F\bar C_F)\) is real by
+cyclicity. Passing to the limit proves positivity on the regular
+set and nonnegativity everywhere.
+
+Finally \(1\in\mathcal Y\), \(\lambda_F\) is bounded there, and
+the first normalized component is \(u=(1-B_F)^{-1}1\).
+Since \(T(h)(k)=\overline{\lambda_F(u)}\), the formula
+\begin{equation}\label{eq:minor}
+ \overline{\Num[h](k)}
+ =\left.\frac{d}{d\epsilon}\right|_{0}
+   \det\nolimits_2(1-B_F+\epsilon\,1\otimes\lambda_F)
+   +\Det[h](k)\lambda_F(1)
+\end{equation}
+follows from~\eqref{eq:det-deriv}. Its right side is defined even
+at singular \(F\). This proves the extension. The same formulas
+show real analyticity along affine lines of Schwartz inputs.
+\end{proof}
+
+\subsection{The sign of the curvature}
+
+On the regular locus write
+\(\alpha=(2\pi)^{-1}\int F\bar w\), the coefficient of \(1/z\)
+in \(u-1\). By~\eqref{eq:dual-derivatives},
+\[
+ b_k(F\bar w)=i F\overline{T(h)(k)}\,\bar u,\qquad
+ b_k\alpha=i|T(h)(k)|^2 .
+\]
+The commutator of multiplication by \(\bar z\) with \(\bar G\)
+has constant kernel \(1/(2\pi)\). Differentiating the product
+kernel, in which both multiplication factors are rapidly decreasing,
+therefore gives the rank-one derivative
+\[
+ b_k B_F=i G(F)\otimes\lambda_F .
+\]
+Indeed the numerator \(\bar z_Y-\bar z_Z\) cancels the denominator
+of the middle Cauchy kernel. The normalized solution with boundary
+\((0,1)^t\) is \((-w,\bar u)^t\) by~\eqref{eq:block}. Thus
+\((1-B_F)^{-1}G(F)=-w\) and
+\[
+ b_k\log\Det[h]=i\bar\alpha+i\lambda_F(G(F)).
+\]
+Applying \(a_k\) cancels \(z_X-z_Y\) against the other Cauchy
+denominator in the double integral, giving
+\(a_k\lambda_F(G(F))=i|\widehat h(k)|^2\). We obtain
+\begin{equation}\label{eq:curvature}
+ \Delta_k\log\Det[h](k)=|T(h)(k)|^2-|\widehat h(k)|^2
+ \qquad(\Det[h](k)>0).
+\end{equation}
+The subtraction is the regularization term. This is the
+logarithmic determinant calculation in the spirit of~\cite{BP},
+with all constants in physical units.
+
+\subsection{Finite order and a distributional identity}
+
+\begin{theorem}[Defect of the regular transform]\label{thm:defect}
+Every \(h\in\Sch\) has finitely many exceptional frequencies.
+At each such point \(a_0\) the leading Taylor term of the determinant
+is \(c|k-a_0|^{2m_{a_0}}\), \(c>0\), \(m_{a_0}\) a positive integer.
+Define \(\Treg(h)=\Num[h]/\Det[h]\) almost everywhere. It is bounded
+near the exceptional set, and
+\begin{align}
+ \Delta_k\log\Det[h]
+ &=|\Treg(h)|^2-|\widehat h|^2+
+     4\pi\sum_{a_0}m_{a_0}\delta_{a_0},\label{eq:dist-curv}\\
+ \|\Treg(h)\|_2^2+4\pi\sum_{a_0}m_{a_0}&=\|h\|_2^2 .
+ \label{eq:defect}
+\end{align}
+If \(h_j\in\Sch\cap\mathcal U\) tend to \(h\) in \(\Sch\), then
+\begin{equation}\label{eq:weak-measure}
+ |T(h_j)|^2\,dk\ \rightharpoonup\
+ |\Treg(h)|^2\,dk+4\pi\sum_{a_0}m_{a_0}\delta_{a_0}
+\end{equation}
+as finite measures. The functions converge smoothly on compact
+regular sets and strongly in \(L^2\) off any fixed neighborhoods of
+the exceptional points.
+\end{theorem}
+\begin{proof}
+Choose regular approximants by Section~\ref{sec:avoid}. Around any
+fixed center let \(M_j(r)\) be the circular mean of
+\(\log\Det[h_j]\). By~\eqref{eq:curvature} and~\eqref{eq:isometry},
+\[
+ 2\pi r M_j'(r)
+ =\int_{B_r}\big(|T(h_j)|^2-|\widehat h_j|^2\big)\,dk
+ \le\|h_j\|_2^2 .
+\]
+Choose a large radius \(R\) with positive limiting determinant on
+the circle. Integrating towards smaller radii gives
+\(\max_{\partial B_r}\Det[h_j]\ge c(r/R)^C\) for \(0<r<R\),
+with fixed \(c>0\) and \(C<\infty\) for all large \(j\).
+Pass to the limit. A flat zero at the center is impossible.
+
+At a zero let \(r^d P(\theta)\) be the first nonzero homogeneous
+term. It is nonnegative. On every open arc where \(P>0\),
+multiply~\eqref{eq:curvature} by \(r^2\) and take \(r\downarrow0\).
+The Taylor expansion with two differentiated remainders gives
+\((\log P)''\ge0\), since \(\widehat h\) is bounded there.
+A finite convex function has an affine supporting lower bound at
+each interior point and cannot tend to minus infinity at a finite
+endpoint. Thus no such arc has a zero at an endpoint. Periodicity
+now forces \(P\) to be a positive constant. Homogeneity gives
+\(d=2m_{a_0}\). This proves isolation. All zeros lie in a compact
+set by Proposition~\ref{prop:positive}, so there are finitely many.
+
+The radial log derivative at the zero is \(2m_{a_0}/r+O(1)\).
+Integrating~\eqref{eq:curvature} over annuli about it shows that
+\(\Treg(h)\) is locally square integrable. If the first nonzero
+term of the smooth numerator had degree at most \(2m_{a_0}-1\),
+the squared ratio would have divergent integral on some sector.
+Hence \(\Num[h]=O(r^{2m_{a_0}})\), proving boundedness. Integration
+by parts on punctured disks now gives~\eqref{eq:dist-curv} since
+\(\log\Det[h]-2m_{a_0}\log r=\log c+O(r)\) with bounded first
+derivatives.
+
+For large \(|k|\) the regular transforms have uniform rapid decay
+along every converging Schwartz sequence. In fact the large-frequency
+inverse bound and the translated-input argument of
+Section~\ref{sec:dual-unique} bound every \(X\)-derivative of
+\(u\) uniformly there. Integrate by parts in the defining Fourier
+integral of \(h\bar u\). This estimate requires no bounded-frequency
+inverse. The right side of~\eqref{eq:dist-curv} thus has finite
+total variation. If its total integral were nonzero, the radial
+flux at infinity would tend to a nonzero limit. The circular mean
+of \(\log\Det[h]\) would then grow logarithmically, contradicting
+\(\Det[h]\to1\). Plancherel yields~\eqref{eq:defect}.
+
+The smooth quotient gives the asserted local convergence, and the
+tail bound upgrades it to the stated exterior \(L^2\) convergence.
+On a small disk about each zero use~\eqref{eq:curvature} for \(h_j\)
+and convergence of the boundary flux. Formula~\eqref{eq:dist-curv}
+gives the limit of its mass. Shrinking the disks and using tightness
+proves~\eqref{eq:weak-measure} for every sequence in the statement.
+\end{proof}
+
+\section{A mode obstructs analytic continuation}\label{sec:obstruction}
+
+\begin{proposition}\label{prop:obstruction}
+Let \(\mathcal D\) be an open ball in \(L^2\). If a real analytic
+map \(A:\mathcal D\to L^2\) agrees with \(T\) on a nonempty open
+subset of \(\mathcal D\cap\mathcal U\), then
+\(\mathcal D\subset\mathcal U\).
+\end{proposition}
+
+\begin{proof}
+Assume that the ball contains a datum with a mode after modulation
+by some \(E_{k_0}\). We first produce a Schwartz datum in the ball
+singular at this same frequency. Use the reduction of
+Section~\ref{sec:avoid} at the modulated datum \(F\) and fix a
+nonzero \(P\) in its kernel. By~\eqref{eq:onto} finitely many
+directions in \(C_c^\infty\) give an invertible derivative onto
+the cokernel for \(S(H)P=0\). Approximate \(F\) in \(L^2\) by
+smooth compactly supported coefficients. The implicit function
+theorem corrects each sufficiently close approximant in those
+directions, by a correction tending to zero, so that \(S(H)P=0\).
+Undo the modulation. The resulting \(h_*\in\Sch\cap\mathcal D\)
+has an exceptional point.
+
+Choose a Schwartz point in the open set of agreement. Join it to
+any \(h\in\Sch\cap\mathcal D\) by a segment \(h_\theta\) in the
+ball. On each compact frequency disk the identity
+\[
+ \Det[h_\theta]\,A(h_\theta)=\Num[h_\theta]
+\]
+holds initially in \(L^2\) and continues along the whole segment.
+Indeed the determinant and minor are real analytic in \(\theta\)
+with values in the continuous functions of the disk, by the ideal
+estimates and~\eqref{eq:minor}. Multiplication into \(L^2\) is
+bounded bilinear. The identity theorem, tested against continuous
+linear functionals, applies. This avoids point evaluation of an
+\(L^2\)-valued analytic map.
+
+It follows that \(A(h_*)=\Treg(h_*)\) almost everywhere and
+\(A(h_j)=T(h_j)\) for regular Schwartz approximants \(h_j\to h_*\)
+in \(\Sch\) inside the ball. Their existence was proved in
+Section~\ref{sec:avoid}. By continuity and~\eqref{eq:isometry},
+\(\|A(h_*)\|_2=\|h_*\|_2\), contradicting~\eqref{eq:defect}.
+\end{proof}
+
+\section{The mild flow and spectral profiles}\label{sec:flow}
+
+\subsection{The free group}
+
+For \(t\ne0\) direct Gaussian integration gives
+\begin{equation}\label{eq:propagator}
+ \begin{aligned}
+ S_t f(X)&=\frac{1}{4\pi|t|}\int
+     e^{i d(X-Y)/(4t)} f(Y)\,dY\\
+ &=\frac{e^{i d(X)/(4t)}}{2|t|}
+     \mathcal F(e^{i d(\cdot)/(4t)} f)(LX/(2t)).
+ \end{aligned}
+\end{equation}
+Indeed insert the multiplier \(e^{-\epsilon |k|^2}M_t\) and evaluate the two
+Gaussian integrals with parameters \(\epsilon+it,\epsilon-it\). The product of
+their square roots is \((\epsilon^2+t^2)^{1/2}\). Let \(\epsilon\downarrow0\) first
+for Schwartz inputs. The second formula extends by unitarity to \(L^2\). This
+proves also the oscillatory estimate used in~\eqref{eq:separation}, applied to the
+inverse Fourier transform of a smooth compactly supported amplitude.
+
+By~\eqref{eq:propagator} and Section~\ref{sec:estimates},
+\(\|S_t f\|_4\le C|t|^{-1/2}\|f\|_{4/3}\).
+Consequently
+\begin{equation}\label{eq:strichartz}
+ \|S_t f\|_{L^4_{t,X}}\le C\|f\|_2,\qquad
+ \left\|\int_{t_0}^t S_{t-s}F(s)\,ds\right\|_{C_b L^2\cap L^4}
+ \le C\|F\|_{L^{4/3}_{t,X}}.
+\end{equation}
+The full convolution and every time truncation to an interval of integration at
+each \(t\) have the fourth norm bound by the one-dimensional fractional integral
+estimate in Section~\ref{sec:estimates}. For smooth compactly supported \(F\),
+square the \(L^2\) norm of \(\int S_{-s}F(s)\,ds\) and pair the full convolution
+against \(F\). This gives the square of the dual homogeneous estimate by H\"older.
+Duality gives the homogeneous bound, and applying its dual on each interval gives
+the \(L^\infty_t L^2\) bound. Continuity follows by absolute continuity of the
+\(4/3\) integral and strong continuity of \(S_t\). The same arguments work with an
+infinite endpoint, by limits. All estimates extend by density.
+
+\subsection{Local theory and uniqueness from infinity}
+
+Write \(\mathcal N(q)=2iR(|q|^2)q\), \(Z(J)=L^4(J\times\mathbb R^2)\). Since
+\(\|R\|_{2\to2}\le1\),
+\begin{equation}\label{eq:cubic}
+ \|\mathcal N(u)-\mathcal N(v)\|_{L^{4/3}(J\times\mathbb R^2)}
+ \le C(\|u\|_{Z(J)}^2+\|v\|_{Z(J)}^2)\|u-v\|_{Z(J)} .
+\end{equation}
+Expand the difference, apply the spatial \(L^2\) bound for \(R\) at each time
+and use \(\||u|^2-|v|^2\|_2\le(\|u\|_4+\|v\|_4)\|u-v\|_4\) in spacetime.
+The integral equation takes the form
+\begin{equation}\label{eq:duhamel}
+ q(t)=S_{t-t_0}q(t_0)+\int_{t_0}^t S_{t-s}\mathcal N(q(s))\,ds.
+\end{equation}
+Here the \(L^2\) mild flow uses the continuous Duhamel operator
+in~\eqref{eq:strichartz} on compact time intervals. For a source given as a Bochner
+integral in \(L^2_X\) the same fourth norm conclusion follows from Minkowski and
+the homogeneous estimate, with cost \(C\|F\|_{L^1_t L^2_X}\). Thus either
+construction of the integral, or their sum, gives the local full-space fourth norm.
+The uniqueness argument below concerns this mild solution class throughout.
+
+If the linear term has \(Z(J)\) norm at most \(\eta\), with \(C(2\eta)^2\)
+sufficiently small in~\eqref{eq:strichartz}--\eqref{eq:cubic}, the right side is a
+contraction in the closed \(Z(J)\) ball of radius \(2\eta\) and gives a \(C_tL^2\)
+solution. Such intervals about each initial time exist by~\eqref{eq:strichartz}.
+Arbitrary solutions coincide for common data by subdividing compact time intervals
+into pieces with small fourth norms. These arguments give unique maximal connected
+continuations. They also give convergence in both norms locally about any time at
+which the initial data converge strongly, by taking a common small linear interval
+and absorbing the difference term. Iteration gives continuous dependence on compact
+intervals of existence.
+
+Finite fourth norm up to an endpoint gives a strong \(L^2\) limit of \(S_{-t}q(t)\)
+by~\eqref{eq:strichartz}--\eqref{eq:duhamel}, hence continuation at finite time and
+scattering at infinite time. Conversely if a global end scatters to \(f\), the
+linear term from sufficiently late \(t_0\) is small on that tail, being close
+by~\eqref{eq:strichartz} to \(S_t f\). Hence the tail has finite fourth norm by
+uniqueness.
+
+Two solutions scattering to the same state coincide on their common tail. Indeed
+apply~\eqref{eq:strichartz}--\eqref{eq:cubic} to their difference with terminal
+free state zero and absorb the difference term on a tail where both fourth norms
+are small. Local uniqueness then applies throughout the common connected interval.
+The proof is unchanged at negative infinity.
+
+\paragraph{Stability on the full time axis.}
+We record a quantitative consequence. For absolute constants \(c,C>0\),
+\begin{equation}\label{eq:stability}
+ Z_*(h)<\infty,\qquad \|\tilde h-h\|_2<c\,e^{-C Z_*(h)^4}
+ \quad\Longrightarrow\quad Z_*(\tilde h)<\infty .
+\end{equation}
+Indeed the solution \(u\) from \(h\) is global. Split each half-line
+from zero into at most \(1+\eta^{-4}Z_*(h)^4\) consecutive intervals
+where its fourth norm is at most a fixed small \(\eta\).
+On each interval solve for the difference \(w\) with initial difference
+of size \(e\) at the end nearer zero. The free term has fourth norm
+at most \(C_0 e\). On the ball of radius \(2C_0e\le\eta\) the Duhamel
+term with source \(\mathcal N(u+w)-\mathcal N(u)\) vanishes at zero
+and has Lipschitz constant at most \(1/2\) by~\eqref{eq:strichartz}
+and~\eqref{eq:cubic}. They also give \(\sup_t\|w(t)\|_2\le C_1 e\)
+with \(C_1\ge2\) absolute. Iterating, including on the last infinite
+interval, proves~\eqref{eq:stability}.
+
+On any compact interval from zero to \(t\) where the reference
+solution has fourth norm at most \(A\), the same argument gives a
+real analytic map from the open \(L^2\) ball of radius
+\(\rho(A)=c e^{-C A^4}\) about its datum to the value at \(t\).
+Indeed on each piece the fixed point equation for \(w\) is real
+polynomial in \(w\) and the incoming difference, with derivative
+in \(w\) of the iteration of norm at most \(1/2\).
+The analytic implicit function theorem gives analytic dependence
+in \(Z\) on that piece, and~\eqref{eq:strichartz} gives it at the
+outgoing endpoint. Compose the finitely many maps, reducing \(c\)
+if necessary to keep all balls strict. The radius is independent
+of the length and orientation of the time interval.
+
+\subsection{Reconstruction and the uniform spacetime bound}
+
+For any profile \(h\in L^2\), set
+\begin{equation}\label{eq:profile}
+ p_h(s)=I(M_s h)=\mathcal P T(M_s h) \qquad(s\notin\Sigma(h)).
+\end{equation}
+
+\begin{proposition}\label{prop:profile}
+On each component of \(\mathbb R\setminus\Sigma(h)\),
+\(p_h\) is a mild solution. On any interval \(J\) there with
+\(B_J=\sup_{s\in J}B(M_s h)<\infty\),
+\begin{equation}\label{eq:uniform}
+ \|p_h\|_{Z(J)}\le C(1+C B_J N(h))\|h\|_2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+On such a component \(M_s h\in\mathcal U_0\) since
+\(\mathcal U=\mathcal U_0\) by Section~\ref{sec:avoid}. For Schwartz \(h\)
+the path~\eqref{eq:profile} is smooth in Schwartz space by
+Section~\ref{sec:transform}. The chain rule and~\eqref{eq:inverse-generator}
+give \(\partial_s p_h=\mathcal V(p_h)\), hence~\eqref{eq:duhamel}.
+For arbitrary \(h\), on a compact subinterval the path has positive
+distance from the complement of \(\mathcal U_0\). Approximate \(h\)
+by Schwartz inputs. Their paths stay in \(\mathcal U_0\) on this
+subinterval, which suffices for the same differentiation. The outputs
+converge in \(C_s L^2\) by the local Lipschitz bound following
+\eqref{eq:bounds} and compactness. At each time the local continuous
+dependence just proved identifies the limit on a neighborhood as a
+mild solution. Finally, by~\eqref{eq:bounds}, for almost every \(s\in J\),
+\[
+ \|p_h(s)\|_4
+ \le (1+C B_J N(h))\|\mathcal F(M_s h)\|_4
+ = (1+C B_J N(h))\|S_s\mathcal F^{-1}h\|_4 .
+\]
+The last equality uses reflection. Integrating by~\eqref{eq:strichartz}
+proves~\eqref{eq:uniform}.
+\end{proof}
+
+In particular \(p_h\) is defined on both tails with finite fourth
+norm there. If \(N(q_0)<4\pi\), taking \(h=T(q_0)\) gives a global
+solution with datum \(q_0\) by~\eqref{eq:square}--\eqref{eq:inverse}.
+On this ball we recover the usual evolution law
+\begin{equation}\label{eq:evolution}
+ T(q(t))=M_t T(q_0),\qquad N(q(t))=N(q_0).
+\end{equation}
+
+\section{The free state at both ends of time}\label{sec:asymptote}
+
+For every \(h\in L^2\) we claim
+\begin{equation}\label{eq:asymptote}
+ \|p_h(s)-S_s\mathcal F^{-1}h\|_2\longrightarrow0
+ \qquad (s\to\pm\infty).
+\end{equation}
+This identifies two limits, one on each tail, even if the tails
+belong to different components. We use \(t\) for the time variable
+in the proof.
+
+\paragraph{Oscillatory estimate.}
+First take a smooth compactly supported \(h\). For
+\(|t|\ge1\), uniformly over the modulation \(v\),
+\begin{equation}\label{eq:oscillation}
+ \|G(e^{-it d(X)-iv\cdot X}h)\|_4+
+ \|\bar G(e^{-it d(X)-iv\cdot X}h)\|_4
+ \le C_h |t|^{-3/4}.
+\end{equation}
+Indeed put \(\phi=-t d(X)-v\cdot X\), \(X_c=-Lv/(2t)\), \(\rho=|X-X_c|\),
+\(\delta=|t|^{-1/2}\). A cutoff \(\chi\) to \(\rho\le2\delta\), equal to one up to
+\(\delta\) and with derivative bounded by \(C/\delta\), gives a near input of
+\(L^{4/3}\) norm \(O_h(\delta^{3/2})\). Away, let \(A=(1-\chi)h/(i a\phi)\). Since
+\(|a\phi|=2|t|\rho\),
+\[
+ \|A\|_4+\|aA\|_{4/3}\le C_h |t|^{-1}\delta^{-1/2}.
+\]
+For the first estimate integrate \(\rho^{-4}\) on \(\rho>\delta\). For the second
+use \(\rho^{-2}\) in \(L^{4/3}\) there, including the cutoff derivative on the
+annulus, and \(\rho^{-1}\) in \(L^{4/3}\) on the fixed support of \(\nabla h\),
+uniformly in the center by splitting at radius one. Now
+\(G(e^{i\phi}(1-\chi)h)=e^{i\phi}A-G(e^{i\phi}aA)\).
+Exchanging \(a,b\) proves the other bound.
+
+\paragraph{Passage to the full spatial norm.}
+Let \(\operatorname{supp}h\subset\{|X|\le R\}\), \(R\ge1\).
+For \(|v|>4R|t|\) one has \(|a\phi|\ge |v|/2\) on this support.
+Use \(A=h/(i a\phi)\) there, extended by zero. The same integration
+by parts now bounds both Cauchy norms by \(C_h/|v|\), since the
+derivative of the reciprocal costs \(O(|t|/|v|^2)\).
+By Proposition~\ref{prop:regular}, \(B(M_t h)\) stays bounded
+on the tails. Hence~\eqref{eq:transform} and~\eqref{eq:oscillation}
+give, for sufficiently large \(|t|\),
+\[
+ |T(M_t h)(v)-\mathcal F(M_t h)(v)|
+ \le C_h
+ \begin{cases}
+ |t|^{-3/2},& |v|\le4R|t|,\\
+ |v|^{-2},& |v|>4R|t|.
+ \end{cases}
+\]
+The \(L^2\) error is \(O_h(|t|^{-1/2})\) inside and \(O_h(|t|^{-1})\)
+outside. Reflection proves~\eqref{eq:asymptote} for these inputs.
+
+For arbitrary \(h\) approximate in \(L^2\) by smooth compactly
+supported profiles. The uniform tail bound in Proposition~\ref{prop:regular}
+and the neighborhood estimate following~\eqref{eq:bounds} control
+the error in \(p_h\) by a fixed multiple of the profile error for
+all sufficiently close approximants, independently of time on the
+tails. The linear term is unitary. This proves~\eqref{eq:asymptote}.
+
+\section{Rigidity on the maximal lifespan}\label{sec:rigidity}
+
+\subsection{Time inversion}
+
+For a mild solution \(p\), define
+\begin{equation}\label{eq:inversion}
+ \mathcal Cp(\tau,X)=|\tau|^{-1} e^{i d(X)/(4\tau)}
+                          p(-1/\tau,X/\tau),\qquad \tau\ne0 .
+\end{equation}
+On intervals where this is defined it is again a mild solution.
+Indeed the phase \(\phi=d(X)/(4\tau)\) satisfies
+\[
+ D\phi=1/\tau,\qquad \partial_\tau\phi=-d(\nabla\phi),
+ \qquad 2L\nabla\phi=X/\tau .
+\]
+The transport and amplitude derivatives cancel, so \(i\partial_\tau+D_X\)
+passes through the transformation with the additional weight
+\(\tau^{-2}\). This linear identity holds in distributions by smoothing
+locally under the smooth change of variables. The nonlinearity has the
+same weight by homogeneity and evenness of \(R\) on the spatial
+\(L^2\) functions \(|p|^2\) at almost every time. Dilation and the
+phase act strongly continuously on \(L^2\) away from zero, and the
+Jacobian preserves the spacetime fourth power integral.
+A distributional solution in \(C_t L^2\) with finite fourth norm
+on compact time intervals is mild. Subtract the Duhamel expression
+with the given source. The difference solves the free equation with
+zero data, hence vanishes by Fourier transformation and the integrating
+factor, tested first on compact frequencies.
+
+\begin{proof}[Proof of Theorem~\ref{thm:factor}]
+By Proposition~\ref{prop:regular} the excluded times stay away from
+zero. On either side of zero in the stated component,
+\(s=-1/(4t)\) ranges in an unbounded component of the regular set.
+By Proposition~\ref{prop:profile} and~\eqref{eq:inversion},
+\[
+ q(t,X)=2(\mathcal C p_h)(4t,-2LX)
+       =\frac{e^{i d(X)/(4t)}}{2|t|}\,p_h\big(-1/(4t),-LX/(2t)\big)
+\]
+is a solution there. The extra reflection and dilation are symmetries
+by the symbols of \(D,R\). The last expression is~\eqref{eq:factor}.
+The two changes of variables preserve the fourth power integral,
+since \(ds/dt=1/(4t^2)\). In particular the fourth norm is finite
+near zero by the tail bounds for \(p_h\).
+
+Replacing \(p_h(s)\) by \(S_s\mathcal F^{-1}h=\mathcal F^{-1}(M_s h)\)
+costs \(o_{L^2}(1)\) as \(t\to0^\pm\), by~\eqref{eq:asymptote} and
+unitarity of the spatial change. The result is exactly \(S_t h\)
+by~\eqref{eq:propagator}. Thus both sides tend to \(h\), and
+\eqref{eq:strichartz} lets us pass to the endpoint in Duhamel on
+each side. Uniqueness proves the formula on the indicated interval.
+
+To prove maximality, consider first \(t>0\). The parameter
+\(s=-1/(4t)\) increases from \(-\infty\) towards zero.
+Suppose it first meets \(\Sigma(h)\) at \(s_*\le0\), allowing
+\(s_*=0\) to correspond to \(t=+\infty\). If the fourth norm up
+to this end were finite, say at most \(A\), then for each earlier
+\(t>0\) the formula
+\[
+ g\longmapsto D_t^{-1}q(t;M_{-s}g),\qquad
+ D_t u(X)=\frac{e^{i d(X)/(4t)}}{2|t|}u(LX/(2t))
+\]
+would be real analytic on the ball of radius \(\rho(A)\) about
+\(M_s h\), by Section~\ref{sec:flow}. Here \(q(t;f)\) is the
+solution with initial datum \(f\), and \(D_t\) is unitary.
+This map agrees with \(T\) on an open neighborhood of the center.
+Indeed \(\sup_{r\le s}B(M_r h)<\infty\) by
+Proposition~\ref{prop:regular} and compactness on the remaining
+bounded interval. The geometric series keeps this half-line regular
+for all sufficiently close inputs \(M_{-s}g\), so the formula already
+proved applies. Proposition~\ref{prop:obstruction} now puts the
+\emph{whole} ball in \(\mathcal U\). This is impossible as
+\(s\to s_*\), since \(M_{s_*}h\notin\mathcal U\) and the radius is
+fixed. The fourth norm must diverge. This prevents extension at
+a finite end and scattering at an infinite one.
+
+If \(\Sigma(h)\cap(-\infty,0]=\varnothing\), the inverse bounds
+are uniform on that half-line and~\eqref{eq:uniform} gives finite
+fourth norm forwards. As \(t\to+\infty\), the profile in
+\eqref{eq:factor} tends to \(T(h)\) in \(L^2\) by continuity.
+Formula~\eqref{eq:propagator} for \(f=\mathcal F^{-1}T(h)\) has
+the same limit profile, since \(e^{id/(4t)}f\to f\) in \(L^2\).
+This proves scattering to \(f\). Backwards, \(s\) decreases from
+\(+\infty\) towards zero, so the same argument uses \(r\ge s\)
+and the largest point of \(\Sigma(h)\cap[0,\infty)\) if nonempty.
+This proves the theorem. When \(\Sigma(h)=\varnothing\) we also
+obtain by changing variables on both half-lines
+\begin{equation}\label{eq:norm-factor}
+ Z_*(h)=\|p_h\|_{Z(\mathbb R)}
+       \le C(1+C\mathfrak B(h)N(h))\|h\|_2 .
+\end{equation}
+\end{proof}
+
+\subsection{Traveling lumps and the two branches at a pole}
+
+A datum in \(\mathcal E\) generates
+\begin{equation}\label{eq:traveler}
+ \ell(t,X)=e^{i\theta+i(v\cdot X-td(v))}
+    \lambda Q\big(\lambda(X-X_0-2tLv)\big).
+\end{equation}
+This follows by differentiation using stationarity, the translation and scale laws
+of \(R\), and invariance of the modulus under the phase. Since
+\(\|\ell(t)\|_4^4=16\pi\lambda^2/3\), neither tail has finite fourth norm. By
+Section~\ref{sec:flow} this solution scatters in neither direction.
+
+For \(p=\ell\) the transformation~\eqref{eq:inversion} gives the
+two branches of the Ozawa solution with the traveling parameters.
+Their spatial fourth power integral is
+\(|\tau|^{-2}\|\ell(0)\|_4^4\), so neither branch can be extended through zero in
+the specified solution class. Each is maximal on its half-line.
+
+\subsection{Matching the free state}
+
+If \(b_0\in\mathcal E\), choose the traveling lump with
+\begin{equation}\label{eq:state}
+ \ell(0,Y)=\tfrac12 b_0(LY/2).
+\end{equation}
+This is in \(\mathcal E\) since \(Q\) is radial. By~\eqref{eq:propagator} for
+\(f=\mathcal F^{-1}b_0\),
+\[
+ S_\tau f=\frac{e^{i d(X)/(4\tau)}}{2|\tau|}
+               b_0(LX/(2\tau))+o_{L^2}(1)
+ \quad(\tau\to\pm\infty).
+\]
+The error tends to zero by dominated convergence applied to \(e^{id/(4\tau)} f-f\)
+and unitarity. The main term is~\eqref{eq:inversion} with inner time zero,
+by~\eqref{eq:state}. Replacing zero by \(-1/\tau\) costs \(o_{L^2}(1)\) by
+continuity. Thus~\eqref{eq:inversion} has exactly this scattering state at each of
+its infinite ends, on the respective branch.
+
+\subsection{Classification and the transform of the Ozawa solution}
+
+For \(N(h)\le m<4\pi\), Proposition~\ref{prop:dirac} gives
+\(\Sigma(h)=\varnothing\), and~\eqref{eq:inverse-bound} bounds
+\(\mathfrak B(h)\) in terms of \(m\). This gives the subthreshold
+part of Theorem~\ref{thm:threshold} by~\eqref{eq:norm-factor}.
+At equality \(s\in\Sigma(h)\) precisely when \(M_s h\in\mathcal E\).
+Thus every datum outside \(\mathcal A\) scatters in both directions
+by Theorem~\ref{thm:factor}. For data in \(\mathcal A\) we have already
+constructed the solutions.
+
+The exceptional time slices are exactly the functions
+\[
+ e^{i\gamma d(X)}B(X),\qquad B\in\mathcal E,\quad \gamma\in\mathbb R .
+\]
+For \(\gamma\ne0\) take \(\tau=1/(4\gamma)\) in~\eqref{eq:inversion} and prescribe
+\(\ell(-1/\tau,Y)=|\tau| B(\tau Y)\), which belongs to \(\mathcal E\) and hence is
+realized by~\eqref{eq:traveler}. For \(\gamma=0\) the slice is already a traveling
+lump. Each allowed operation maps such a slice to another of this form wherever
+defined, since translations of \(d\) add only affine terms and the reflections
+preserve \(d\). A connected component therefore has the indicated maximal
+continuation by uniqueness. This proves
+Theorem~\ref{thm:threshold}.\hfill\(\square\)
+
+The same argument identifies the transform of every slice with
+nonzero quadratic phase. Take \(b_0\in\mathcal E\) and \(\ell\)
+as in~\eqref{eq:state}. Since \(\Sigma(b_0)=\{0\}\), \(p_{b_0}\)
+is a solution on each half-line with the same free state as
+\(\mathcal C\ell\) by~\eqref{eq:asymptote}. Uniqueness from infinity
+gives equality throughout each half-line. Evaluating at \((-\gamma,-k)\)
+gives, for \(\gamma\ne0\),
+\begin{equation}\label{eq:ozawa-transform}
+ T(e^{i\gamma d}b_0)(k)
+  =\frac{e^{-i d(k)/(4\gamma)}}{|\gamma|}\,
+        \ell(1/\gamma,k/\gamma).
+\end{equation}
+In particular for \(b_0=Q\) this is
+\(e^{-i d(k)/(4\gamma)} Q(k/(2\gamma))/(2|\gamma|)\).
+For this example, as \(\gamma\to0\) the squared moduli concentrate at zero,
+so the transform has no strong \(L^2\) limit there.
+
+\section{Scattering data and the domain of inversion}\label{sec:generic}
+
+The domain and density assertions in Theorem~\ref{thm:generic}
+were proved in Section~\ref{sec:avoid}. We now complete its claims
+about inversion and the action on exceptional times.
+
+\subsection{Inversion on the regular set}
+
+For \(h\in\mathcal G\), \(p_h\) is a global scatterer with datum
+\(I(h)\) and free state \(\mathcal F^{-1}h\) by~\eqref{eq:asymptote}
+and~\eqref{eq:norm-factor}. Thus \(I(h)\in\mathcal G\) and
+\(T(I(h))=h\) by Theorem~\ref{thm:factor}. Since reflection preserves
+\(\mathcal G\) and commutes with \(T\), both inverse identities hold
+on \(\mathcal G\).
+
+We next show that \(T\) is locally invertible throughout \(\mathcal U\).
+Use the symplectic form
+\(\omega(v,w)=\operatorname{Im}\int\bar v w\).
+The mild flow between any two times of existence preserves this form
+on variations. Indeed its derivative is given by the linearized
+Duhamel equation, with source
+\[
+ F_v=2iR(|q|^2)v+4iR(\operatorname{Re}(\bar q v))q
+\]
+by Section~\ref{sec:flow}. The change in \(\omega(v,w)\) is the
+time integral of \(\omega(F_v,w)+\omega(v,F_w)\), with the pairings
+understood by H\"older. This follows first for smooth evolutions
+with prescribed smooth sources by unitarity, then by approximation
+of the data in \(L^2\) and the sources in \(L^{4/3}\) using
+\eqref{eq:strichartz}. The integrand vanishes by reality and
+self-adjointness of \(R\). The same pairing argument for the mild
+equation gives conservation of mass, since
+\(\operatorname{Re}\int\bar q\mathcal N(q)=0\) at almost every time.
+
+For \(g\in\mathcal G\) let \(h=M_{1/4}g\), also in \(\mathcal G\).
+By~\eqref{eq:factor}, \(T(g)=D_1^{-1}q(1;h)\).
+Both outside linear maps are unitary, so \(T\) preserves mass and
+\(T'(g)\) is symplectic. Writing \(J_0v=iv\) and using the real adjoint,
+the inverse identities on \(\mathcal G\) give
+\[
+ T'(g)^{-1}=-J_0 T'(g)^*J_0 .
+\]
+By density in \(\mathcal U\) and norm continuity of the derivative,
+both products with the right side remain the identity on all of
+\(\mathcal U\). In particular no surjectivity is lost at the limit.
+Mass preservation extends by continuity as well.
+
+At any \(g\in\mathcal U\) the analytic inverse function theorem now
+gives a local inverse of \(T\) on a ball about \(T(g)\). On a
+nonempty open subset it agrees with \(I\), by density and openness
+of \(\mathcal G\). Reflecting the output and applying
+Proposition~\ref{prop:obstruction} puts the ball in \(\mathcal U\).
+Thus \(T(\mathcal U)\subset\mathcal U\), and continuity from
+\(\mathcal G\) proves both inverse identities there.
+
+\subsection{Reciprocal times}
+
+For \(t\ne0\), \(s=-1/(4t)\), and \(h\in\mathcal G\), we have
+\[
+ D_t T(M_s h)=q(t;h)=I(M_t T(h)).
+\]
+The second equality follows by uniqueness for \(p_{T(h)}\).
+For \(h\in\mathcal U\) the two outside expressions have the same
+domain of regularity. Indeed, if \(M_s h\in\mathcal U\), the left
+side is analytic near \(h\). Change variables there by the analytic
+diffeomorphism \(h\mapsto M_t T(h)\) onto an open set. The result
+extends \(I\) from a nonempty open subset of a ball about \(M_t T(h)\)
+by the identity on \(\mathcal G\). Proposition~\ref{prop:obstruction}
+applied after reflection gives \(M_t T(h)\in\mathcal U\).
+Conversely if \(M_t T(h)\in\mathcal U\), use \(h\mapsto M_s h\)
+and apply \(D_t^{-1}\) to the right side to extend \(T\) in
+exactly the same way. Since \(0\) belongs to neither exceptional set,
+this proves the stated reciprocal law. Where both sides are regular
+the identity follows by density.
+On the maximal lifespan~\eqref{eq:factor} therefore gives
+\(q(t;h)=I(M_t T(h))\), also at zero by inversion. This proves
+Theorem~\ref{thm:generic}.\hfill\(\square\)
+
+\paragraph{Separated profiles.}
+Let \(h_1,\ldots,h_n\) be fixed profiles with
+\(\Sigma(h_j)=\varnothing\), for instance any finite number of
+subthreshold profiles. Translate them pairwise apart and multiply
+each translate by an arbitrary phase \(e^{i(\theta+v\cdot X+\gamma d(X))}\).
+Then all sufficiently separated sums lie in \(\mathcal G\) with a uniform fourth
+norm bound, even after an \(o_{L^2}(1)\) perturbation.
+
+Indeed each summand has the same \(\mathfrak B\) as its profile,
+since translations change a quadratic phase only by an affine term
+and constant phases act by conjugation. Write \(K_j\) for its operator
+after any further common multiplication by \(E_k M_s\). Uniformly in
+all phases, \(\|K_i K_j\|_{4\to4}=o(1)\) for \(i\ne j\).
+To see this truncate the original profiles to fixed disks, at a cost
+controlled by their \(L^2\) tails. At distance \(R\) between the
+translated disks, \(K_j\) on unit inputs is \(O(R^{-1})\) pointwise
+on the other disk, by H\"older on its source. This suffices by the
+\(L^{4/3}\)-to-\(L^4\) bound for \(G\). Hence
+\[
+ (1-K_1)\cdots(1-K_n)=1-\sum_{j=1}^n K_j+o(1)
+\]
+in operator norm for fixed \(n\). The product has a uniformly bounded
+inverse, and a geometric series absorbs both errors. Apply
+\eqref{eq:norm-factor}. The total mass tends to \(\sum_j N(h_j)\)
+by compact approximation.
+
+\subsection{The Schwartz topology and the free state}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sphere}]
+Theorem~\ref{thm:factor} and the local theory identify precisely
+the two-sided scattering set. Section~\ref{sec:avoid} gives the
+asserted topology. No nonzero member of \(\mathcal A\) has
+Schwartz modulus decay, so Theorem~\ref{thm:threshold} includes
+the closed mass interval up to \(4\pi\) in this class.
+Formula~\eqref{eq:factor} gives Schwartz regularity at each nonzero
+regular time. At zero this is the initial hypothesis.
+To estimate the error, use \(f=\mathcal F^{-1}T(h)\) and
+\(s=-1/(4t)\). Equations~\eqref{eq:factor} and~\eqref{eq:propagator}
+give exactly
+\[
+ q(t)-S_t f=D_t\big(T(M_s h)-\mathcal F(M_s f)\big).
+\]
+The difference in parentheses is a smooth Schwartz path near
+\(s=0\) vanishing there. It is \(O_h(|s|)\) in both \(L^2\) and
+\(L^\infty\). Unitarity in \(L^2\) and the factor \(1/(2|t|)\)
+in \(L^\infty\) give the rates. In particular no disk of fixed
+radius retains positive mass. More generally, for an arbitrary
+free \(L^2\) state this last assertion follows uniformly in the
+center by approximation by Schwartz states and~\eqref{eq:propagator}.
+A nonempty family of separated fixed-width lumps would retain
+positive mass on some such disks.
+\end{proof}
+
+\section{The first singular slice for Schwartz data}\label{sec:slice}
+
+\subsection{The singularity in physical coordinates}
+
+With \(\Det_s,\Num_s\) as in the introduction, the exceptional set
+is the zero set of a smooth function of three real variables.
+Compactness follows from Proposition~\ref{prop:regular}. For the
+forward problem a nonempty negative projection has a most negative
+point and for the backward problem a nonempty positive projection
+has a most positive point. Thus the first zero is unambiguously
+defined, even in the presence of higher order temporal contact.
+
+\begin{proof}[Proof of the endpoint and mass assertions of Theorem~\ref{thm:atoms}]
+On the regular part of the chosen path,~\eqref{eq:factor}
+and~\eqref{eq:minor} give the quotient formula. As \(s\) tends to
+the first singular slice, \(M_s h\to M_{s_*}h\) in \(\Sch\).
+Theorem~\ref{thm:defect} gives~\eqref{eq:atomic-main} with
+\(g=\Treg(M_{s_*}h)\). At finite \(t_*\ne0\), \(D_t\) is a
+strongly continuous family of unitaries. For bounded continuous
+test functions the pushforward of the density is under the map
+\(k\mapsto 2t Lk\), converging uniformly on compact sets to the
+endpoint map. Tightness and the convergence of the fields away
+from the zeros therefore give
+\[
+ |q(t)|^2\,dX\ \rightharpoonup\
+ |D_{t_*}g|^2\,dX+
+ 4\pi\sum_{a_0\in A_*}m_{a_0}\delta_{2t_* L a_0}.
+\]
+A strong \(L^2\) limit would give convergence of densities in
+\(L^1\), impossible in the presence of an atom. This gives a
+direct proof of breakdown for Schwartz data and, by
+Section~\ref{sec:flow}, divergence of the fourth norm. Conversely
+the regular formula gives continuation on each compact interval
+before that time.
+
+At either infinite end,~\eqref{eq:propagator} gives
+\[
+ D_t^{-1}S_t f=\mathcal F(M_s f)\longrightarrow \widehat f
+ \quad\text{in }L^2
+\]
+for every \(f\in L^2\). Hence strong scattering would force a
+strong limit of the profiles. A zero at \(s=0\) precludes it by
+the same atom argument. The part \(D_tg\) always differs from
+\(S_t\mathcal F^{-1}g\) by \(o_{L^2}(1)\). In the absence of a
+zero at the end of the regular path, continuity of \(T\) gives
+strong scattering.
+\end{proof}
+
+\subsection{An equivalent test on a bounded time interval}\label{sec:chart}
+
+There is an alternative which starts from a regular spatial
+transform even if \(h\notin\mathcal U\). Choose a real \(b_0\) of
+the desired time sign and sufficiently large modulus that
+\(M_{b_0/4}h\in\mathcal U\) by Proposition~\ref{prop:regular}.
+Write
+\[
+ p=T(M_{b_0/4}h),\qquad B=1+b_0t,\qquad r=t/B .
+\]
+By inversion \(p\in\mathcal U\cap\Sch\). On the directed interval
+from \(0\) to \(1/b_0\), test \(\Det[M_r p](k)\). Up to its first
+zero the field is
+\begin{equation}\label{eq:bounded-chart}
+ q(t,X)=\frac{e^{i b_0 d(X)/(4B)}}{B}
+ \frac{\Num[M_r p](-X/B)}{\Det[M_r p](-X/B)} .
+\end{equation}
+Indeed \(v(r)=\mathcal P T(M_r p)\) solves the equation by
+Proposition~\ref{prop:profile} and starts at \(M_{b_0/4}h\).
+Here \(dr/dt=B^{-2}\). Acting by \(i\partial_t+D\) on the dilated,
+phased field gives \(B^{-3}\) times the phase times
+\((i\partial_r+D)v\) in the new variables. The gradient of
+the phase cancels transport, its \(D\)-derivative cancels the
+amplitude derivative and its time derivative cancels the squared
+hyperbolic gradient. The cubic transforms with the same power.
+Thus the formula follows by uniqueness. It also gives a smooth
+Schwartz path near \(t=0\) for arbitrary \(h\in\Sch\). Together
+with~\eqref{eq:factor} away from zero this proves persistence of
+Schwartz regularity on the whole open lifespan.
+
+A first zero at an interior \(r_*\) gives
+\(t_*=r_* /(1-b_0r_*)\), with atoms at \(-B(t_*)k\) for the
+corresponding zeros \(k\), by~\eqref{eq:weak-measure}. At
+\(r=1/b_0\) the free-state test is again strong convergence of
+the profiles. To see this, apply \(D_t^{-1}\) to
+\(B^{-1}e^{i b_0 d(X)/(4B)}g_0(-X/B)\) for fixed \(g_0\in L^2\).
+One obtains
+\[
+ 2|r|e^{-ir d(\xi)}g_0(-2rL\xi)
+ \ \longrightarrow\
+ \frac{2}{|b_0|}e^{-i d(\xi)/b_0}g_0(-2L\xi/b_0)
+\]
+strongly in \(L^2_\xi\). These unitaries and their inverses converge
+strongly by continuity of dilation and phase multiplication. Thus
+a zero at the closed endpoint is precisely the obstruction to
+scattering there when there was no earlier zero. Both tests give
+the same physical lifespan by uniqueness.
+
+\section{Rational profiles at an arbitrary spatial order}\label{sec:profiles}
+
+We work in \(k\) coordinates and use lower-case \(x\) for a
+profile center in this section. Define the isometries
+\[
+ (\mathcal T_{x,\lambda}F)(k)=\lambda^{-1}F((k-x)/\lambda),
+ \qquad x\in\Rtwo,\quad\lambda>0 .
+\]
+Two sequences of parameters are called separated if
+\begin{equation}\label{eq:orthogonal}
+ \frac{\lambda_j}{\lambda'_j}+\frac{\lambda'_j}{\lambda_j}
+ +\frac{|x_j-x'_j|^2}{\lambda_j\lambda'_j}\longrightarrow\infty .
+\end{equation}
+
+\begin{proposition}[Finite extraction]\label{prop:tree}
+Let \(s_j\) be regular times converging to the first singular slice
+\(s_*\), and put \(g=\Treg(M_{s_*}h)\). There is a subsequence with
+\begin{equation}\label{eq:sum}
+ T(M_{s_j}h)=g+\sum_{\nu=1}^{p}
+    \mathcal T_{x_{\nu j},\lambda_{\nu j}}F_\nu+o_{L^2}(1).
+\end{equation}
+Each \(\lambda_{\nu j}\to0\), \(x_{\nu j}\to a_0\in A_*\), and the
+parameters are pairwise separated. Each profile is a nonzero bounded
+rational function \(M/P\) of two real variables, up to its values
+at finitely many points. For some \(1\le l\le m_{a_0}\), \(P\ge0\)
+has top homogeneous term \(c|y|^{2l}\) with \(c>0\), and
+\(\deg M\le2l-2\). Its mass is \(4\pi\) times a positive integer.
+The integer sums for each \(a_0\) are exactly \(m_{a_0}\).
+\end{proposition}
+
+\begin{proof}
+\emph{Choice of a center and scale.}
+Start at a zero \(a_0\) of order \(2l\) with
+\(D_j=\Det_{s_j}\), \(N_j=\Num_{s_j}\) and
+\(H_j=|\mathcal F(M_{s_j}h)|^2\). In the recursive step \(D_j,N_j\)
+are the functions obtained at the previous scale. In either case
+\(D_j>0\), the two functions have smooth local limits, the first
+term of the limiting denominator about the point in question is
+\(c|k-a_0|^{d_0}\) with \(d_0=2l\), and
+\begin{equation}\label{eq:node}
+ \Delta\log D_j=|N_j/D_j|^2-H_j .
+\end{equation}
+The ratios have a common \(L^2\) bound. All local derivatives
+of \(H_j\) are bounded.
+
+Choose the nearby center \(x_j\) by
+\(\nabla\Delta^{l-1}D_j(x_j)=0\). The derivative of this vector
+equation for the limit at \(a_0\) is
+\(2c\,4^{l-1}(l!)^2\) times the identity. Thus there is a unique
+such center near \(a_0\) for all large \(j\) and \(x_j\to a_0\),
+by the implicit function theorem with the denominator as parameter
+in a local \(C^{2l}\) space. Set
+\begin{equation}\label{eq:recursion}
+ \begin{aligned}
+ \delta_j&=\max_{|\beta|<d_0}
+        |\partial^\beta D_j(x_j)|^{1/(d_0-|\beta|)},\\
+ \widetilde D_j(y)&=\delta_j^{-d_0}D_j(x_j+\delta_j y),\\
+ \widetilde N_j(y)&=\delta_j^{1-d_0}N_j(x_j+\delta_j y).
+ \end{aligned}
+\end{equation}
+The term with \(\beta=0\) gives \(\delta_j>0\), and
+\(\delta_j\to0\) by convergence. All rescaled lower derivatives
+at zero have modulus at most one and some modulus is one. Taylor's
+formula and a subsequence therefore give smooth local convergence
+of \(\widetilde D_j\) to a nonnegative polynomial \(P\) with
+top term \(c|y|^{d_0}\), a nonzero lower coefficient, and
+\(\nabla\Delta^{l-1}P(0)=0\).
+
+Every derivative of \(\widetilde N_j\) of order at least \(d_0\)
+tends to zero locally. Its \(L^2\) norm on the unit disk stays
+bounded since the denominator is bounded there and the ratio
+transforms isometrically. Taylor expansion through degree \(d_0-1\)
+and equivalence of norms on this polynomial space bound all lower
+coefficients. After another subsequence
+\(\widetilde N_j\to M\) smoothly on compact sets with
+\(\deg M\le d_0-1\). The new source in~\eqref{eq:node} is
+\(\delta_j^2 H_j(x_j+\delta_j y)\), tending smoothly to zero.
+Consequently
+\begin{equation}\label{eq:profile-curv}
+ \Delta\log P=|M/P|^2\qquad\text{on }\{P>0\}.
+\end{equation}
+
+\emph{Children and mass balance.}
+At any zero \(b_1\) of \(P\) the leading homogeneous term is a
+positive multiple of \(|y-b_1|^{2l_{b_1}}\) by the angular convexity
+argument of Theorem~\ref{thm:defect}. The zeros are isolated and
+finite by the growth at infinity. Fatou's lemma away from the zeros
+gives \(M/P\in L^2\). As in that theorem \(M\) must vanish to order
+at least \(2l_{b_1}\) at each zero. At infinity the same sector
+test forces \(\deg M\le d_0-2\) when \(M\ne0\). In particular
+the ratio is bounded. Integration of~\eqref{eq:profile-curv} on a
+large disk with the zero disks removed gives
+\begin{equation}\label{eq:balance}
+ \|M/P\|_2^2=4\pi\left(l-\sum_{b_1} l_{b_1}\right).
+\end{equation}
+The outer flux is \(4\pi l\), and each inner boundary subtracts
+\(4\pi l_{b_1}\).
+
+No child has order \(l\). Such a zero would force the entire
+degree-\(d_0\) polynomial to be \(c|y-b_1|^{d_0}\).
+The center condition forces \(b_1=0\), contradicting the surviving
+lower coefficient. At every \(b_1\) repeat~\eqref{eq:recursion}
+using \(\widetilde D_j,\widetilde N_j\), retaining the current
+profile whenever \(M\ne0\). If \(M=0\), the children account for
+all the mass. The strict decrease of positive orders and the sum
+bound in~\eqref{eq:balance} give finite termination. Centers and
+scales compose by
+\((x,\lambda)(x',\lambda')=(x+\lambda x',\lambda\lambda')\).
+A descendant has negligible relative scale. Two different branches
+separate at their first distinct limiting centers. These facts imply
+\eqref{eq:orthogonal}. There are finitely many extractions, so a
+single subsequence suffices for all the zeros.
+
+\emph{Strong remainder.}
+The original profiles converge weakly to \(g\) by the global bound
+and smooth convergence off finitely many points. In the coordinates
+of each retained profile the original ratios converge weakly to
+\(M/P\), by testing first on compact sets away from its zeros.
+These test spaces are dense in \(L^2\). The transforms of two
+separated fixed \(L^2\) profiles have inner product tending to
+zero. For bounded compactly supported profiles this follows from
+disjoint supports when scales are comparable and from the ratio
+of the smaller to the larger scale otherwise. Approximation gives
+the general case. Each concentrating term also converges weakly
+to zero in the original coordinates. Expand the square of the
+error in~\eqref{eq:sum}. The limit is
+\[
+ N(h)-\|g\|_2^2-\sum_\nu\|F_\nu\|_2^2=0
+\]
+by~\eqref{eq:defect} and telescoping~\eqref{eq:balance}.
+Thus no intervening annulus carries a further defect.
+\end{proof}
+
+For every \(\epsilon>0\), all sufficiently close regular slices
+admit~\eqref{eq:sum} with error below \(\epsilon\), scales below
+\(\epsilon\), centers within \(\epsilon\) of their assigned zeros,
+the expression in~\eqref{eq:orthogonal} above \(1/\epsilon\), and
+the stated integer sums. One can restrict the profiles to those
+arising by the preceding procedure for these data. Otherwise a
+violating sequence would have the subsequence just constructed.
+This is convergence in distance. It makes no uniqueness claim
+for the limiting lists at a multiple zero. The exact physical
+expression is obtained by applying \(D_t\) to every term. At a
+finite time the quadratic phase on each such term may be replaced
+by its value at the limiting center with an \(o_{L^2}(1)\) error,
+by truncation in profile coordinates. At infinity the full phase
+must initially be retained.
+
+\section{Simple zeros and the time law of a lump}\label{sec:scale}
+
+\subsection{Parameters without a subsequence}
+
+Suppose \(m_{a_0}=1\) and write \(c=c_{a_0}\).
+The spatial Hessian is \(2c\) times the identity. Let \(a(s)\)
+be the smooth local minimizer of \(\Det_s\) with \(a(s_*)=a_0\).
+On the regular side set
+\begin{equation}\label{eq:simple-law}
+ \mu(s)=\Det_s(a(s)),\qquad
+ \lambda(s)=\sqrt{\mu(s)/c},\qquad
+ \eta(s)=\frac{\Num_s(a(s))}{|\Num_s(a(s))|}.
+\end{equation}
+The last quotient is defined sufficiently close to the singular
+time. In fact multiplying~\eqref{eq:curvature} by \(\Det_s^2\)
+gives, including at the zeros by continuity,
+\begin{equation}\label{eq:jet}
+ |\Num_s|^2=\Det_s\Delta\Det_s-|\nabla\Det_s|^2+
+             |\mathcal F(M_s h)|^2\Det_s^2 .
+\end{equation}
+It follows that
+\(\left|\Num_s(a(s))\right|^2/(4c\mu(s))\to1\).
+The limiting numerator and its first spatial derivatives vanish
+at \(a_0\) by Theorem~\ref{thm:defect}. Taylor expansion at the
+moving minimum gives, uniformly on bounded \(y\) sets,
+\begin{equation}\label{eq:full-lump}
+ \lambda(s)T(M_s h)(a(s)+\lambda(s)y)
+ -\frac{2\eta(s)}{1+|y|^2}\longrightarrow0 .
+\end{equation}
+Indeed the rescaled denominator divided by \(c\lambda^2\) tends
+to \(1+|y|^2\) and the numerator divided by \(c\lambda\) differs
+from \(2\eta(s)\) by \(o(1)\).
+
+The model on the right has mass \(4\pi\). Its mass on \(|y|\le R\)
+is \(4\pi R^2/(1+R^2)\). First take \(R\) large, then use
+\eqref{eq:weak-measure} on a small fixed disk about \(a_0\).
+The mass in the intervening region is bounded in the limit by
+\(4\pi/(1+R^2)\) plus the regular mass of that disk, which tends
+to zero as the disk shrinks. The same estimates apply to the
+model tails and to \(g\) on the small disk. Thus in the strong
+expansion the entire contribution of this atom is
+\(\eta(s)Q_{\lambda(s)}(\cdot-a(s))\) up to \(o_{L^2}(1)\)
+throughout the approach, even for flat contact. This proves the
+remaining assertion of Theorem~\ref{thm:atoms}. In physical variables
+the contribution is
+\begin{equation}\label{eq:physical-lump}
+ e^{i d(X)/(4t)}\eta(s)\,Q_{\rho(t)}(X-X_c(t)),\qquad
+ X_c(t)=2tL a(s),\qquad \rho(t)=2|t|\lambda(s).
+\end{equation}
+
+\subsection{Spatial order versus temporal contact}
+
+Smooth nonnegativity on both sides gives either flatness of \(\mu\)
+or a first term \(\kappa_0(s-s_*)^{2j}\), \(\kappa_0>0\),
+\(j\ge1\). In the latter case~\eqref{eq:jet} makes the first order
+of the smooth complex function \(\Num_s(a(s))\) equal to \(j\).
+Thus \(\eta\) has one-sided limits. At finite \(t_*\),
+\[
+ \rho(t)\sim 2|t_*|\sqrt{\kappa_0/c}
+       \left(\frac{|t-t_*|}{4t_*^2}\right)^j .
+\]
+In the flat case the width is smaller than every positive power
+of \(|t-t_*|\). This dichotomy does not require analyticity in time.
+The peak in a sufficiently small fixed neighborhood in profile
+coordinates is asymptotic in physical amplitude to \(2/\rho(t)\).
+Indeed the positive spatial Hessian gives
+\(\Det_s(k)\ge C^{-1}(\mu(s)+|k-a(s)|^2)\), and~\eqref{eq:jet}
+gives \(|\Num_s|\le C\sqrt{\Det_s}\) there. Outside a ball of radius
+\(R\lambda\) the scaled amplitude is \(O(1/R)\). Inside, use
+\eqref{eq:full-lump}.
+
+If the joint Hessian in \((s,k)\) is positive definite, the Schur
+complement in the spatial block gives \(j=1\), since
+\(\mu''(s_*)\) is that complement. At \(s_*=0\) we have
+\[
+ \rho(t)\longrightarrow \tfrac12\sqrt{\kappa_0/c},\qquad
+ X_c(t)=2tL a_0-\tfrac12 L a'(0)+o(1).
+\]
+The identity
+\begin{equation}\label{eq:center-phase}
+ \frac{d(X)}{4t}=a_0\cdot X-t d(a_0)
+                  +\frac{d(X-2tL a_0)}{4t}
+\end{equation}
+shows that the final term tends to zero on bounded translated
+sets. Truncate the \(L^2\) tails and use continuity of translation
+and dilation. With \(X_{a_0}=-L a'(0)/2\) and
+\(e^{i\gamma_{a_0}}\) the appropriate one-sided limit of \(\eta\),
+this proves~\eqref{eq:outgoing}. Each traveling term separately is
+an exact solution by~\eqref{eq:traveler}. If instead \(j=2\) at
+\(s_*=0\), the same spatial atom has
+\(\rho(t)\sim\sqrt{\kappa_0/c}/(8|t|)\). We next construct both
+types of contact and control all other zeros of the family.
+
+\section{Prescribing the local contact of a zero}\label{sec:reduction}
+
+We construct a compactly supported potential at a distinguished
+slice, taking that slice to be \(s=0\). Write \(H\) for the potential
+and \(F=E_k M_s H\) for its modulation. All masses in the following
+construction refer to \(H\) in the original units of~\eqref{eq:ds}.
+
+\subsection{Comparing the determinant with a reduced column}
+
+Suppose \(1-\mathbf K_F\) has kernel of complex dimension two.
+It has basis \(U,\Js U\), and the cokernel has the same dimension.
+Use \(\Js\)-invariant splittings in the block elimination of
+Section~\ref{sec:avoid}, now in the complex realization~\eqref{eq:block}.
+For the domain projection take coordinate functionals from smooth
+compact tests, paired by \(\Js\) and normalized on the kernel.
+For a complement of the range take two smooth compact vectors
+paired by \(\Js\) with independent cokernel pairings. Such choices
+exist by density and the quaternionic line structure. By
+\eqref{eq:adjoint}, the cokernel functionals are represented by
+\(V_F^\dagger v\) and its partner. Their rapid decay makes them
+continuous on \(\mathcal Y^2\) too and they annihilate the range
+there by density. Index zero and kernel equivalence show that the
+same splittings work on both spaces.
+
+Eliminate the invertible block from the domain complement to the
+range. In paired coordinates the remaining matrix has the form
+\begin{equation}\label{eq:beta}
+ \begin{pmatrix}\beta_1&-\bar\beta_2\\
+                 \beta_2&\bar\beta_1\end{pmatrix},
+ \qquad \beta=(\beta_1,\beta_2)^t\in\Ctwo .
+\end{equation}
+Both singular values equal \(|\beta|\). The two realizations of
+the reduction agree, since for right sides in \(L^4\) the eliminated
+equation in \(\mathcal Y^2\) gives an \(L^4\) solution by the mapping
+property of \(\mathbf K_F\) and the finite-rank projections.
+The \(L^4\) reduction defines a real analytic function \(\beta^0\)
+of the potential in an \(L^2\) neighborhood. We use
+\(\beta(H,k,s)=\beta^0(E_k M_s H)\). In the normalized cokernel
+coordinates its base derivative is
+\begin{equation}\label{eq:column}
+ d\beta^0_F(h)=
+ \big(\langle v,-V_h U\rangle_{\mathbb C},
+        \langle\Js v,-V_h U\rangle_{\mathbb C}\big)^t ,
+\end{equation}
+where the first slot is conjugated and the pairing is integrated.
+The variations of the eliminated vector lie in the original range
+after applying \(1-\mathbf K_F\) and disappear. Surjectivity follows
+from~\eqref{eq:onto}.
+
+\begin{lemma}[Local determinant comparison]\label{lem:compare}
+On every smooth finite-dimensional family of Schwartz potentials
+through this point,
+\[
+ \Det[H](k)\asymp|\beta(H,k,0)|^2 .
+\]
+Here and below \(\asymp\) means two inequalities with fixed positive
+constants on a neighborhood. The same statement holds for
+\(\Det[M_s H](k)\) with the full column \(\beta(H,k,s)\).
+A spatial derivative of rank two gives spatial order two, and a
+joint derivative of rank three gives a positive definite joint Hessian.
+\end{lemma}
+\begin{proof}
+On \(\mathcal Y\), \(A=1-B_F\) has complex kernel and cokernel
+dimension two by elementary elimination of the second component.
+At regular parameters the norms of \(A^{-1}\) and
+\((1-\mathbf K_F)^{-1}\) are comparable near the base point by
+this elimination, up to a bounded additive constant. The second
+block decomposition and~\eqref{eq:beta} therefore give
+\(\|A^{-1}\|\asymp|\beta|^{-1}\). Add a fixed operator \(U_0 V_0\)
+of rank two, factoring through \(\Ctwo\), which is an isomorphism
+from the base kernel to a range complement and zero on a kernel
+complement. Then \(A_0=A+U_0V_0\) is invertible nearby. By
+\eqref{eq:det-product}, \(\det_2 A\) is a smooth nonvanishing
+factor times
+\[
+ \det M_0,\qquad M_0=1_{\Ctwo}-V_0 A_0^{-1}U_0.
+\]
+Indeed factor \(A=A_0(1-A_0^{-1}U_0V_0)\) and eliminate either
+diagonal of the ordinary finite-rank determinant. Kernel dimension
+equals that of \(M_0\) by the same factorization.
+
+Along \(\beta=0\) this dimension remains two, so \(M_0=0\).
+Adjoin four compact variations making \(\beta\) a submersion,
+using~\eqref{eq:column}. In these local coordinates smoothness
+gives \(\|M_0\|\le C|\beta|\). At regular points
+\(M_0^{-1}=1_{\Ctwo}+V_0 A^{-1}U_0\), so both singular values
+are bounded below by \(c|\beta|\) as well. This proves the
+comparison. It remains valid if we first multiply the two-component
+operator on the left by a smooth invertible factor on both spaces
+commuting with \(\Js\), provided the reductions still agree and
+the column is a submersion in the enlarged family. Only the kernel
+and inverse norm comparisons were used. The rank assertions follow
+by Taylor expansion along real lines and the radial leading term
+from Theorem~\ref{thm:defect}.
+\end{proof}
+
+\subsection{A compact potential just above the first mass}
+
+Choose a smooth nondecreasing \(\alpha(r)\) equal to \(\arctan r\)
+up to \(R\) and to \(\pi/2\) beyond \(2R\). For example subtract
+\((\pi/2-\arctan r)\chi_0(r/R)\) from \(\pi/2\) with a smooth
+nonincreasing cutoff from one to zero on \([1,2]\). In polar
+coordinates set
+\begin{equation}\label{eq:compact-model}
+ \begin{aligned}
+ H_\circ(r)&=\alpha'(r)+\sin\alpha(r)\cos\alpha(r)/r,\\
+ l(r)&=\exp\left(-\int_0^r\sin^2\alpha(v)\,\frac{dv}{v}\right),\\
+ f&=l\cos\alpha,\qquad g=-e^{i\theta}l\sin\alpha,\qquad U=(f,g)^t .
+ \end{aligned}
+\end{equation}
+Then \(H_\circ\in C_c^\infty\) is real. Using
+\(a=e^{i\theta}(\partial_r+i r^{-1}\partial_\theta)\)
+and its conjugate gives
+\(af=H_\circ g,\ bg=-H_\circ f\). On the exterior
+\(f=0,\ g=-c_0 e^{i\theta}/r\) with \(c_0>0\), so \(U\in L^4\).
+On the inner disk \(H_\circ=Q\), and on the transition annulus
+\(H_\circ=O(R^{-2})\). Thus \(N(H_\circ)\to4\pi\) from above,
+strictly by Proposition~\ref{prop:dirac} and compact support.
+Choose \(R\) so \(N(H_\circ)<8\pi\).
+
+For use in counting the kernel, let \(P=(f,\bar g)^t\) now
+denote any nonzero mode at a smooth compactly supported potential
+\(F\). On its nonzero set~\eqref{eq:log-reg} at \(\epsilon=0\)
+is an equality. A finite zero of order \(j\) has first homogeneous
+term holomorphic, by \(aP=FJP\) and Taylor expansion. Its order
+is finite by the local matrix factorization in Section~\ref{sec:avoid}.
+At infinity there is a convergent exterior series starting in
+degree \(z^{-n}\) with \(n\ge1\). Hence there are only finitely
+many zeros. Integrating the log identity with small disks removed
+gives
+\begin{equation}\label{eq:mode-flux}
+ \|F\|_2^2=4\pi\Big(n+\sum j\Big)+
+   \int\frac{|(1-\Pi_P)bP|^2}{|P|^2}.
+\end{equation}
+The outer flux is \(-4\pi n\) and the inner fluxes are
+\(-4\pi j\). At \(H_\circ\) a complex kernel dimension greater
+than two would allow both leading coefficients of \(f,g\), in
+\(1/z,1/\bar z\), to be killed by a nonzero linear combination.
+This would give \(n\ge2\), contradicting~\eqref{eq:mode-flux}.
+Thus the kernel is exactly a quaternionic line.
+Theorem~\ref{thm:defect} also shows that the only zero at \(s=0\)
+is \(k=0\) and that its spatial order is two.
+
+Since \(H_\circ\) is real take \(v=\bar U\) in~\eqref{eq:adjoint}.
+The functional \(V_{H_\circ}^\dagger v\) is nonzero. In these
+coordinates~\eqref{eq:column} becomes
+\begin{equation}\label{eq:radial-rows}
+ B_1(h)=\int f g(\bar h-h),\qquad
+ B_2(h)=\int (|g|^2 h+|f|^2\bar h).
+\end{equation}
+For \(h=-i(\delta k\cdot X)H_\circ\), the first row is a nonzero
+imaginary constant times \(\delta k_1+i\delta k_2\), since
+\(\int_0^\infty f l\sin\alpha\,H_\circ r^2\,dr>0\).
+The second row vanishes by angular integration. For
+\(h=-i d(X)H_\circ\) both rows vanish, since
+\(d(X)=r^2\cos(2\theta)\).
+
+\subsection{Changing the first two time derivatives}\label{sec:jets}
+
+Solve \(\beta_1(H,k,s)=0\) for \(k=y(H,s)\) near the base point
+using the two real spatial equations. Set
+\(\gamma(H,s)=\beta_2(H,y(H,s),s)\).
+All derivatives below can be taken on finite-dimensional smooth
+Schwartz families. At the radial point \(y_s=0\) and
+\(\gamma_s=0\). The inverse bound on the first spatial row and
+the local Lipschitz bound on the second give
+\begin{equation}\label{eq:contact}
+ \Det[M_s H](k)\asymp |k-y(H,s)|^2+|\gamma(H,s)|^2 .
+\end{equation}
+In particular minimizing in \(k\) gives a quantity comparable to
+\(|\gamma|^2\).
+
+\begin{lemma}[Independent variations]\label{lem:jets}
+At \(H_\circ\) the map
+\begin{equation}\label{eq:jet-map}
+ H\longmapsto
+  \big(\beta(H,0,0),\gamma_s(H,0),\gamma_{ss}(H,0)\big)
+  \in\Ctwo\times\mathbb C\times\mathbb C
+\end{equation}
+has surjective real differential on smooth compact variations.
+\end{lemma}
+\begin{proof}
+The first four real coordinates are onto by~\eqref{eq:column}.
+Choose a nonzero nonnegative \(\psi\in C_c^\infty((1,2))\) and
+use, for \(j=1,2\) and \(e\in\{1,i\}\),
+\[
+ h_{j,M}=M^{-1}\psi(r/M)\cos(2j\theta)e,\qquad M>2R .
+\]
+The \(L^2\) norms stay bounded, and both rows in~\eqref{eq:radial-rows}
+vanish. We claim
+\begin{equation}\label{eq:shell-jet}
+ d_H\partial_s^j\gamma(H_\circ,0)[h_{j,M}]
+ = B_2\big((-i d)^j h_{j,M}\big)+O(M^{2j-2}).
+\end{equation}
+Indeed along \(k=y(H_\circ,s)\), implicit differentiation in \(H\)
+gives the second row of
+\[
+ d\beta^0_{E_k M_s H_\circ}\big[E_k M_s h_{j,M}\big]
+\]
+minus \((\partial_k\beta_2)(\partial_k\beta_1)^{-1}\) applied to
+its first row, in real coordinates. The operator coefficients and
+their first two \(s\)-derivatives are bounded independently of
+\(M\) on \(L^2\), and the subtracting matrix vanishes at zero.
+There \(y_s=0\), so differentiating the multiplier once gives
+\(-i d\), twice gives \((-i d)^2-i y_{ss}\cdot X\).
+All lower terms have the claimed bounds by the \(L^2\) norm
+on the annulus. This proves~\eqref{eq:shell-jet}. For \(h_{2,M}\)
+the first derivative is \(O(1)\) since \(B_2(-i d h_{2,M})=0\).
+
+The main term is a nonzero real constant times
+\((-i)^j e M^{2j-1}\), since \(|g|^2=c_0^2/r^2\) there and
+\(\int_0^{2\pi}\cos^j(2\theta)\cos(2j\theta)\,d\theta=\pi/2^{j-1}\).
+Divide the \(j=2\) images by \(M^3\) and pass to the limit.
+They span the final complex coordinate alone. The image is a
+linear subspace of a finite-dimensional space and therefore closed.
+Modulo that coordinate, divide the \(j=1\) images by \(M\) to span
+the middle complex coordinate. This proves surjectivity.
+\end{proof}
+
+Choose finitely many compact directions realizing this differential.
+By the submersion theorem we may keep \(\beta(H,0,0)=0\) and
+achieve either
+\begin{equation}\label{eq:two-contacts}
+ \gamma_s(H,0)\ne0,\qquad\text{or}\qquad
+ \gamma_s(H,0)=0,\quad\gamma_{ss}(H,0)\ne0 .
+\end{equation}
+Both choices are possible arbitrarily close to \(H_\circ\) and
+with mass in \((4\pi,8\pi)\). In the first case the full derivative
+has rank three and the joint Hessian is positive definite. In
+the second case~\eqref{eq:contact} gives \(\mu(s)\asymp s^4\),
+so smoothness gives a strictly positive quartic leading coefficient.
+In both cases \(k=0\) is the only zero at \(s=0\) by the mass
+bound, and all sufficiently small nonzero \(s\) are regular by
+\eqref{eq:contact}, compactness and the uniform large-parameter bound.
+
+\section{Exterior moments and several simultaneous zeros}\label{sec:multiple}
+
+A local construction does not yet control the opposite time
+direction. We first arrange a property of the exterior of each
+mode that will permit independent variations at other frequencies.
+
+\subsection{Two independent exterior coefficients}\label{sec:exterior}
+
+For a compact coefficient with one quaternionic kernel line at a
+specified center, write
+\[
+ P=(f,\bar g)^t=\sum_{j\ge1}p_j z^{-j}
+ \quad\text{outside a disk containing the support}.
+\]
+We require \(p_1,p_3\) to be complex linearly independent.
+In particular the holomorphic line through \(P\) is nonconstant
+there. A change of kernel generator from \(U\) to \(cU+d_1\Js U\)
+acts on \(P\) by a constant nonsingular complex matrix when
+\((c,d_1)\ne0\). Thus the condition is intrinsic. The coefficients
+are moments of compact sources. Independence is open along smooth
+common-support variations preserving the kernel, using the continuous
+choice of generator from the block reduction.
+
+\begin{lemma}\label{lem:exterior}
+Both choices in~\eqref{eq:two-contacts} can be made with independent
+exterior coefficients and mass arbitrarily close to \(4\pi\) from
+above. For the second choice, the two real rows of
+\(L_0=d_H\gamma(H,0)\) can also be required to have the following
+property. In the pairing \(\operatorname{Re}\int\bar F h\) on
+exterior variations \(h\), every nonzero real combination has a
+density \(F\) with a nonvanishing coefficient of order \(r^{-2}\).
+\end{lemma}
+\begin{proof}
+At \(H_\circ\) keep \(\beta(H,0,0)=0,\ \gamma_s(H,0)=0\).
+For \(M\) large use the exterior variation
+\[
+ h_M=M^{-1}\psi(r/M)e^{-3i\theta}.
+\]
+Its column derivative vanishes by~\eqref{eq:radial-rows}.
+Its \(\gamma_s\) derivative is bounded independently of \(M\)
+by the proof of~\eqref{eq:shell-jet}, because \(B_2(-i d h_M)=0\).
+By Lemma~\ref{lem:jets} add a bounded combination of fixed compact
+directions to make this derivative zero too while retaining zero
+column derivative. Write \(h\) for the corrected variation.
+The implicit function theorem in the finite span of these directions
+and a right inverse for the constraints gives a curve on which both
+constraints hold exactly and whose derivative is \(h\).
+
+Normalize the kernel generator by its fixed domain projection.
+Its derivative \(U'=(f',g')^t\) along the curve has uniformly
+bounded \(L^4\) norm by the complementary inverse and the uniform
+bound on \(\|h\|_2\). At the radial point \(P=(0,-c_0/z)^t\)
+on the exterior. The derivative of the coefficient of \(z^{-3}\)
+in its first component is
+\[
+ \frac1{2\pi}\int z^2(hg+H_\circ g')\,dX .
+\]
+The fixed-support correction and the term with \(g'\) are \(O(1)\)
+by H\"older. In the annulus \(g=-c_0 e^{i\theta}/r\), so the term
+with \(h_M\) is a nonzero constant times \(M^2\), since the three
+angular powers sum to zero. Thus \(p_1\wedge p_3\) has nonzero
+derivative. Fix such an \(M\) and move an arbitrarily small
+nonzero distance along this curve. Surjectivity in~\eqref{eq:jet-map}
+persists. We can therefore choose either contact in~\eqref{eq:two-contacts}
+without losing the exterior property.
+
+For the extra assertion, \(L_0=B_2\) at the radial point, as
+\(\partial_k\beta_2=0\) there. Its two exterior coefficient rows
+are those of integration against \(c_0^2/r^2\) on complex tests.
+No nonzero real combination kills the leading coefficient.
+At nearby zeros, derivatives of the reduced column are still
+cokernel pairings with the current kernel, up to invertible coordinate
+changes. Indeed subtract the range component of a residual using the
+complementary inverse and project to the original two coordinates.
+At a zero these two rows annihilate the current range. They vary
+continuously with that inverse, and applying \(\mathbf G^\dagger\)
+to their representatives gives the adjoint columns in~\eqref{eq:adjoint}.
+The leading coefficients of both direct and adjoint columns are
+moments of compact sources, continuous for this fixed support.
+The eliminated spatial derivative used in \(L_0\) is continuous as
+well. Injectivity on the real row space therefore persists, by
+compactness of its unit circle. The support bound is fixed after
+choosing \(M\).
+\end{proof}
+
+\subsection{Separation in the modulation variable}
+
+Fix \(n\ge1\), and choose a compact transverse model \(H^\circ\)
+from Lemma~\ref{lem:exterior}. Select four compact directions,
+written \(A_0 d_1\) for a real coefficient vector \(d_1\in\mathbb R^4\),
+so the column at \(H^\circ+A_0d_1\) has invertible derivative
+in \(d_1\) at zero. Choose distinct \(c_j\in\Rtwo\). For \(K>0\)
+large put
+\begin{equation}\label{eq:superposition}
+ H_K(X)=\sum_{j=1}^n E_{-Kc_j}(X)
+           \big(H^\circ(X)+(A_0 d_j)(X)\big).
+\end{equation}
+We will take \(d_j\to0\). Near \(k=Kc_l+v\), for \(v\) bounded,
+split \(\mathbf K_{E_k M_s H_K}\) into the \(l\)-th summand \(B_0\)
+and the remaining sum \(B_f\). Each off-diagonal block in the
+latter is a compact Cauchy multiplication operator with a rapidly
+oscillating multiplier on the right. For bounded \(v\), small \(s\)
+and small \(d_j\), the compact operators before those multipliers
+and their first parameter derivatives range through norm-compact
+families. The argument of Section~\ref{sec:large} gives on \(L^4\)
+\begin{equation}\label{eq:decoupling}
+ B_f^2\longrightarrow0,\qquad B_f B_0\longrightarrow0
+\end{equation}
+in operator norm uniformly with first derivatives. In each product
+the intervening multiplier coming from the left factor has frequency
+of magnitude \(K|c_j-c_l|\) with \(j\ne l\), regardless of the
+rightmost multiplier. Derivatives in \(v,s,d_j\) insert polynomial
+factors on compact amplitudes and preserve the same estimate.
+
+Factor \(1-B_f^2\) to bound \((1-B_f)^{-1}\) uniformly. Then
+\begin{equation}\label{eq:precondition}
+ (1-B_f)^{-1}(1-B_f-B_0)
+ =1-(1-B_f)^{-1}B_0\ \longrightarrow\ 1-B_0
+\end{equation}
+in \(C^1\) operator norm, by~\eqref{eq:decoupling}. The left
+multipliers commute with \(\Js\). For each large \(K\) they are
+also invertible on \(\mathcal Y^2\) by kernel equivalence and
+compactness. In applying the reduction near the single model,
+the complementary block invertible on \(L^4\) is invertible
+there as well. Indeed it is Fredholm of index zero on the chosen
+complements and a null vector must be in \(L^4\) by the mapping
+property of the perturbation and the finite-rank terms. For the
+mapping property use
+\((1-B_f)^{-1}B_0=B_0+B_f(1-B_f)^{-1}B_0\).
+This also shows that the reductions agree. Thus the comparison in
+Lemma~\ref{lem:compare} applies for fixed \(K\).
+
+At \(v=s=0\) the \(n\) reduced columns converge in \(C^1\) in
+the coefficient variables to the product of \(n\) independent
+single columns. The limiting derivative at zero is invertible.
+There are therefore simultaneous solutions \(d(K)\to0\).
+In detail, subtract the vector of columns multiplied by the inverse
+limiting derivative from the coefficient vector. On a small fixed
+ball the derivative of this map has norm below \(1/2\) for large
+\(K\), and its value at zero tends to zero. Contraction gives the
+claim. The transverse derivatives in \((v,s)\) have rank three
+at every one of the resulting centers, and the joint coefficient
+derivative still has full rank.
+
+These are all the zeros at \(s=0\). On a fixed small ball at each
+center, project onto two independent spatial rows. The derivative
+is uniformly close to an invertible constant matrix, so integrating
+along line segments gives injectivity there. On the rest of a fixed
+bounded \(v\) disk use convergence to the regular single problem.
+When all the distances \(|k-Kc_j|\) exceed a sufficiently large
+constant the square of the total operator is small, by applying
+the compactness argument to each product in the finite sum. This
+covers the plane. For fixed sufficiently large \(K\), compactness
+off the centers and the rank-three derivative near them exclude
+all zeros for sufficiently small nonzero \(|s|\).
+
+\subsection{Exact mass and persistence of exterior moments}
+
+Given \(m>4\pi n\), choose \(H^\circ\) so close in mass to
+\(4\pi\) that \(n N(H^\circ)<m\). Take a fixed \(u_1\in C_c^\infty\)
+with \(0<N(u_1)<4\pi\), and add to~\eqref{eq:superposition} the terms
+\[
+ \sum_{j=n+1}^{n+J_0} E_{-Kc_j}\theta u_1,\qquad 0\le\theta\le1 ,
+\]
+at further distinct centers. Choose \(J_0\) large enough that
+\(nN(H^\circ)+J_0 N(u_1)>m\). Each new single problem is regular
+by the threshold bound. The convergence and contraction above are
+uniform in \(\theta\), yielding continuous \(d(K,\theta)\to0\)
+uniformly. The exclusion away from the intended zeros uses
+compactness also in \(\theta\) at the new centers. Cross terms in
+the squared norm tend uniformly to zero by oscillation, so
+\[
+ N(H_K)=nN(H^\circ)+J_0\theta^2 N(u_1)+o(1)
+\]
+uniformly. The intermediate value theorem gives exact mass for
+each sufficiently large fixed \(K\).
+
+At each intended center the normalized kernel generator converges
+in \(L^4\) to that for \(H^\circ\) by~\eqref{eq:precondition}.
+The moments of orders one and three converge as well. On the common
+compact support the error from the generator tends to zero by
+H\"older, and the fast phases against the fixed limiting generator
+tend to zero by Riemann--Lebesgue. This holds uniformly in the
+extra amplitude. We have thus obtained a compact smooth potential
+of the prescribed mass with the exterior condition at every one
+of its \(n\) transverse zeros.
+
+\section{Avoiding other zeros and realizing both time directions}\label{sec:global}
+
+\subsection{Constraints at the distinguished centers}
+
+Take either the transverse potential of Section~\ref{sec:multiple}
+or the single quadratic-contact potential of
+Lemma~\ref{lem:exterior}. Denote it for now by \(H\) and the
+prescribed centers by \(k_l\). In the transverse case impose the
+four real column equations at each \((k_l,0)\), together with
+\(N(H)=m\). In the second case impose the four column equations at
+\((0,0)\) and the two real equations \(\gamma_s(H,0)=0\).
+The open mass interval \((4\pi,8\pi)\) suffices in this case.
+We will perturb in the common tangent space of these constraints.
+
+At a prescribed center each nonzero real combination of the four
+column rows is represented in the real pairing with a variation
+\(h\) by a density of the form
+\begin{equation}\label{eq:exterior-density}
+ F_l(X)=E_{-k_l}(X)\big(P(X)\wedge Y(X)\big),\qquad
+ P=(f,\bar g)^t,\quad Y=(v_1,\bar v_2)^t
+\end{equation}
+for a nonzero adjoint solution \(v\). Indeed
+\(\operatorname{Re}\langle v,-V_h U\rangle_{\mathbb C}
+=\operatorname{Re}\int\overline{P\wedge Y}\,h\) by direct
+expansion. At a zero the derivative of the reduced map factors
+through the current cokernel as in~\eqref{eq:column}.
+Invertible changes of coordinates or the left multiplier
+in~\eqref{eq:precondition} simply change the nonzero adjoint
+functional. The derivative of the left multiplier acting on the
+zero residual contributes nothing.
+
+On the exterior \(P\) is holomorphic and \(Y\) antiholomorphic.
+Their wedge cannot vanish identically there. Otherwise their
+common line would be constant on a disk by the ratio argument
+of Lemma~\ref{lem:tangent}, hence constant throughout the exterior
+by continuation, contrary to the independence of \(p_1,p_3\).
+Each wedge has a convergent inverse-power expansion in \(r\),
+starting at order at least two, with trigonometric polynomial
+coefficients.
+
+In the quadratic-contact case first consider the additional
+derivative rows. As in the proof of~\eqref{eq:shell-jet}, at the
+chosen potential one has
+\begin{equation}\label{eq:badrow}
+ d_H\gamma_s(H,0)[h]=
+ L_0\big((-i d(X)-i y_s(H,0)\cdot X)h\big)+L_1(h),
+\end{equation}
+where \(L_1\) is bounded on \(L^2\). In fact differentiate the
+operator coefficients of the eliminated derivative for \(L_1\)
+and the phase for the displayed \(L_0\) term. By
+Lemma~\ref{lem:exterior} each nonzero real combination of these
+rows has a leading exterior angular coefficient of order \(r^0\)
+from the quadratic term. Multiplication by \(-i\) rotates the
+complex test function and \(\cos(2\theta)\) cannot kill a nonzero
+trigonometric polynomial on every arc. The other explicit terms
+are \(O(r^{-1})\) there. The nonvanishing leading term plus these
+errors cannot be square integrable on the exterior. The density
+of \(L_1\) is in \(L^2\), as are all the column densities. Thus
+no dependence among them can involve a nonzero combination of
+the two \(\gamma_s\) rows.
+
+\begin{lemma}[Separation of exterior phases]\label{lem:separate}
+Let \((k_l,s_l)\) be finitely many distinct real parameter pairs.
+Suppose each \(A_l\) has a convergent expansion at infinity in
+\(r^{-1}\) with trigonometric polynomial coefficients, as for the
+wedges above. If
+\[
+ \sum_l E_{-k_l} M_{-s_l} A_l=0
+\]
+on the exterior, each expansion vanishes.
+\end{lemma}
+\begin{proof}
+If some coefficient is nonzero take the least order among all such
+coefficients and choose one nonzero coefficient at that order.
+Choose a ray avoiding its angular zeros and the finitely many
+directions along which two phase polynomials would have identical
+linear and quadratic coefficients. This is possible since the
+differences have the form
+\(r(k_l-k_j)\cdot(\cos\theta,\sin\theta)
+ +(s_l-s_j)r^2\cos(2\theta)\).
+Multiply by the selected power of \(r\), remove the chosen phase,
+and average over \(R<r<2R\). Each different phase has average
+tending to zero, by direct integration for a linear phase and one
+integration by parts for a quadratic phase for large \(R\).
+The remainders are \(O(R^{-1})\). The chosen coefficient would
+vanish, a contradiction.
+\end{proof}
+
+\subsection{Surjectivity at every unwanted zero}
+
+The constraint rows are independent. First eliminate the extra
+time rows if present by~\eqref{eq:badrow}. On exterior tests the
+mass row vanishes by compact support. Apply Lemma~\ref{lem:separate}
+and the nonvanishing of each prescribed wedge to eliminate the
+column rows. The remaining mass row, if present, is nonzero.
+
+Let \((k,s)\) be any other pair admitting a kernel and fix any
+nonzero vector in that kernel. Suppose the surjectivity
+in~\eqref{eq:onto} failed on the allowed compact variations. A
+nonzero adjoint functional would give a pairing vanishing on
+their common tangent space. By finite-dimensional linear algebra
+it would be a real combination of the constraint rows on all
+compact variations. Its exterior density has the form
+\(E_{-k}M_{-s}(P\wedge Y)\), with the mode and adjoint taken at
+this new pair. This density is in \(L^2\). Eliminate the time
+rows and use Lemma~\ref{lem:separate} again. All prescribed
+column coefficients must vanish, since the new phase is different
+from every prescribed phase. No exterior nonvanishing assumption
+on the new pair is needed. What remains contradicts either
+\eqref{eq:onto} or Lemma~\ref{lem:tangent}, because \(E_k M_s\)
+preserves the mass pairing. This proves the required surjectivity
+at arbitrary unwanted kernels, including those of higher dimension.
+
+Choose small disjoint balls in the three parameters around the
+prescribed pairs. No other zero can occur inside for sufficiently
+small constrained perturbations. In the transverse case project
+onto three independent real rows, and integrate the derivative
+along a segment from the prescribed zero, keeping it uniformly
+close to a fixed invertible matrix. In the quadratic-contact case
+solve the two spatial rows and use
+\(\gamma(H,0)=\gamma_s(H,0)=0\). A fixed real projection of
+\(\gamma_{ss}\) remains strictly positive locally after choosing
+its sign. Integration twice excludes zeros for small \(s\ne0\).
+At \(s=0\) the spatial rows have a unique local zero.
+
+Outside these balls the remaining possible zeros lie in a compact
+parameter region by Proposition~\ref{prop:regular}. On this
+region use the finite cover and quaternionic line coordinates
+of Section~\ref{sec:avoid}, with the just-proved tangent
+surjectivity. More explicitly, choose one finite-dimensional
+space \(V\) of allowed variations spanning all required images
+over the compact cover, and a finite set of compact directions
+giving an invertible matrix for the constraint rows. The ordinary
+implicit function theorem solves the constraints in these latter
+directions for small \(w\in V\). The correction has derivative
+zero at the origin, so all incidence maps still have the
+surjective derivatives of~\eqref{eq:incidence}. In a neighborhood
+of the remaining compact region each incidence manifold again
+has dimension \(\dim V-1\). Its projection has measure zero in
+\(V\). Shrinking the variation ball retains the local exclusion
+near the protected zeros and the uniform large-parameter exclusion.
+Choose a point outside the exceptional projections. We obtain a
+smooth compactly supported \(\hp\) such that
+\begin{equation}\label{eq:only}
+ \{(k,s):\Det[M_s\hp](k)=0\}=\{(k_l,0):1\le l\le n\}
+\end{equation}
+in the transverse case, or just \(\{(0,0)\}\) in the
+quadratic-contact case. All specified rank and contact conditions
+persist.
+
+\subsection{Global orbits, simultaneous singularities and the obstruction}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:realize}]
+Use \(h=\hp\) in~\eqref{eq:factor}. For every finite nonzero \(t\)
+the reciprocal parameter is nonzero. By~\eqref{eq:only} the
+profile is regular there. The construction in
+Section~\ref{sec:rigidity} joins the two time half-lines with the
+same strong trace \(\hp\) at zero. In particular the absolute
+value in \(1/(2|t|)\) in~\eqref{eq:factor} is essential.
+The fourth norm is locally finite across the join by both
+tail estimates in Proposition~\ref{prop:profile}. This gives a
+single global Schwartz-data solution. At \(+\infty\) the parameter
+tends to zero from below, at \(-\infty\) from above.
+Section~\ref{sec:scale} proves~\eqref{eq:outgoing} at both ends
+in the transverse case. The two one-sided phase limits are taken
+separately. The mass is the prescribed \(m\).
+
+For simultaneous finite-time blow-up choose \(s_*<0\) and instead
+take
+\[
+ h=M_{-s_*}\hp .
+\]
+Since \(M_s h=M_{s-s_*}\hp\), the only exceptional slice is
+\(s=s_*\). The mass is unchanged. At \(t_*=-1/(4s_*)>0\)
+the \(n\) centers are \(2t_* L k_l\), all distinct, with simple
+atoms and linear collapse scales. Taking \(s_*>0\) gives the
+corresponding backward example.
+
+Finally use the single quadratic-contact \(\hp\) itself. Its
+global orbit has width \(\rho(t)\asymp |t|^{-1}\) at both
+infinities. On the disk of actual width about its moving center,
+\begin{equation}\label{eq:half-mass}
+ \int_{|X-X_c(t)|\le\rho(t)} |q(t,X)|^2\,dX
+ \longrightarrow 2\pi \qquad(t\to\pm\infty).
+\end{equation}
+Indeed~\eqref{eq:full-lump} and radial integration give half
+the lump mass, and the regular part is asymptotically free with
+vanishing mass there. Every finite sum of fixed-width traveling
+lumps is bounded uniformly, so its mass on these disks tends to
+zero. Free \(L^2\) radiation has the same vanishing property by
+Schwartz approximation and the dispersive bound, uniformly in the
+center. The triangle inequality rules out recovery of~\eqref{eq:half-mass}
+by an \(o_{L^2}(1)\) term. This excludes the proposed universal
+fixed-width resolution in either direction.
+\end{proof}
+
+\section{Compactness at the first lump mass}\label{sec:compact}
+
+\subsection{Uniform bounds and divergence}
+
+\begin{proof}[Proof of Theorem~\ref{thm:compact}]
+On \(N(h)\le4\pi\), \(\dist_2(h,\mathcal A)\ge\delta/2\) implies
+\(\mathfrak B(h)\le B_\delta<\infty\) by~\eqref{eq:inverse-bound}
+and the distance identity in Section~\ref{sec:inverses}. For \(h\)
+as in the second assertion of the theorem, project radially onto
+this mass ball to obtain \(h_c\). We have
+\[
+ \|h-h_c\|_2\le\sqrt{4\pi+\epsilon_\delta}-\sqrt{4\pi}.
+\]
+First take the right side less than \(\delta/2\), so
+\(\mathfrak B(h_c)\le B_\delta\) (take \(B_\delta\ge1\)).
+Decrease \(\epsilon_\delta>0\) further so that
+\(C B_\delta\|h-h_c\|_2\le1/2\), with \(C\) from the bound for \(K\).
+The geometric series applies simultaneously for every \(k,s\)
+because \(E_k M_s\) is unitary. Thus \(\mathfrak B(h)\le2B_\delta\),
+and Theorem~\ref{thm:factor} and~\eqref{eq:norm-factor} give the claim.
+This proves the forward implication by passing to any subsequence
+staying a fixed distance from \(\mathcal A\).
+
+Conversely, since \(Z_*=\infty\) on \(\mathcal A\),
+\eqref{eq:stability} gives at \emph{every} mass
+\[
+ \dist_2(h,\mathcal A)\ge\dist_2(h,L^2\setminus\mathcal G)
+ \ge c\exp(-C Z_*(h)^4)
+ \qquad\text{if }Z_*(h)<\infty .
+\]
+This proves the reverse implication, including sequences interspersed
+with exceptional data.
+\end{proof}
+
+The distance condition entails \(N(q_{0j})\to4\pi\) and strong
+convergence to \(Q\) after undoing the parameters of approximating
+slices by \(L^2\) isometries. In fact whenever \(\Sigma(h)=\varnothing\)
+there is an exact invariance
+\[
+ Z_*(M_r h)= Z_*(h)=Z_*(I(h))\qquad(r\in\mathbb R).
+\]
+Indeed \(p_{M_r h}(s)=p_h(s+r)\) and~\eqref{eq:norm-factor} applies
+to both profiles. The first equality holds at every mass even
+when \(\Sigma(h)\ne\varnothing\), since
+\(\Sigma(M_r h)=\Sigma(h)-r\) and both norms are then infinite.
+
+\subsection{An invariant norm in space and frequency}
+
+On \(\mathcal U\) put
+\[
+ J_4(q)=\|(u_q-1,w_q)\|_{L^4_{X,k}(\mathbb C^2)}.
+\]
+We have \(J_4(q)\le C B(q)\|q\|_2\) by~\eqref{eq:free-fields}. This norm is
+unchanged by constant phase, translations, modulations, reflection \(\mathcal P\)
+and \(q(X)\mapsto\lambda q(\lambda X)\). The proofs are those
+of~\eqref{eq:covariance}, with the change of variables \((X,k)\mapsto(\lambda
+X,k/\lambda)\) of unit Jacobian in the last case. In fact the scaled pair is
+exactly the old pair in these new variables, by homogeneity of \(G\). For the
+homogeneous operator the conjugating isometry on \(L^4_X\) includes the factor
+\(\lambda^{1/2}\). These statements hold first for Schwartz inputs and then by
+continuity on the domain, with the homogeneous operators conjugated by the
+corresponding isometries.
+
+For every \(q\in\mathcal U\),
+\begin{equation}\label{eq:joint-invariant}
+ J_4(T(q))=J_4(q).
+\end{equation}
+For regular Schwartz inputs the pair for \(iT(q)\) at \((k,-X)\) is \((\bar u_q,\bar
+E_k w_q)\) by~\eqref{eq:dual}--\eqref{eq:high-frequency}, so the claim follows
+including the constant phase invariance. By the continuity of the pair map in Section~\ref{sec:transform}
+and the invariance of \(\mathcal U\) under \(T\), approximation
+by regular Schwartz inputs gives~\eqref{eq:joint-invariant} on
+the whole domain.
+
+\subsection{Divergence near a modulated lump}
+
+For \(q_j\in\mathcal U\) with \(\limsup_j N(q_j)\le4\pi\), we claim that
+\begin{equation}\label{eq:concentration}
+ J_4(q_j)\to\infty\quad\Longleftrightarrow\quad
+ \dist_2(q_j,\mathcal E)\to0 .
+\end{equation}
+For the forward direction apply~\eqref{eq:inverse-bound} after radial
+projection onto the mass ball. If the distances stay bounded below on
+a subsequence, the projection changes the potentials by \(o_{L^2}(1)\)
+and a geometric series gives a uniform bound on \(B(q_j)\) there.
+For the reverse, by
+the norm invariances normalize \(q_j\to Q\) in \(L^2\). For each \(k\ne0\),
+\(1-K_{E_k Q}\) is invertible by Sections~\ref{sec:dirac}--\ref{sec:inverses} since
+\(E_k Q\notin\mathcal B\). This is a statement about one frequency at a time, since
+\(Q\notin\mathcal U\). By~\eqref{eq:free-fields}, from any subsequence we may
+extract a further subsequence with \(G(E_k q_j)\to G(E_k Q)\) in \(L^4_X\) for
+almost every \(k\), for instance by taking summable fourth powers of the errors.
+Here \(Q\in L^{4/3}\cap L^2\), so the free term agrees almost everywhere with the
+usual convolution by simultaneous approximation in both norms. At each such nonzero
+\(k\) the fiber inverses converge in operator norm by the geometric series, and
+therefore the pairs converge in the shifted \(L^4_X\) space of~\eqref{eq:system}.
+
+The limiting pair is explicit. For \(F_0=(1+|z|^2)^{-1},\ c_k=2/(i\kappa)\), it is
+\begin{equation}\label{eq:singular-fiber}
+ w=c_k E_k F_0,\qquad u=1+\bar c_k\bar z F_0 .
+\end{equation}
+Indeed \(a(\bar z F_0)=2F_0^2,\ aF_0=-2zF_0^2\) and \(-i\kappa c_k=-2\). These give
+both differential equations in~\eqref{eq:system}, hence the integral equations by
+Section~\ref{sec:estimates}. The deviations \(u-1,w\) belong to \(L^4_X\) for
+\(k\ne0\), and
+\[
+ \|w\|_{4,X}^4=\frac{16}{|k|^4}\int_{\mathbb R^2}F_0^4\,dX
+             =\frac{16\pi}{3|k|^4}.
+\]
+This function is nonintegrable at zero. Fatou forces divergence on the extracted
+subsequence. Since this works starting on any subsequence, \eqref{eq:concentration}
+follows. The argument uses no inverse at \(k=0\).
+
+Thus the transform also preserves approach to \(\mathcal E\) for
+regular sequences with \(\limsup_j N(q_j)\le4\pi\), by
+\eqref{eq:joint-invariant} and mass preservation.
+This distinguishes concentration at a spatial exceptional point from
+the approach to \(\mathcal A\) detected by the spacetime norm.
+
+\paragraph{Two separated moduli.}
+Suppose \(\limsup_j N(q_{0j})\le4\pi\) and the initial moduli approach in \(L^2\) the modulus
+of a sum of two fixed nonzero \(L^2\) profiles translated apart, with arbitrary
+plane-wave phases. Their squared moduli have \(L^1\)-small cross term by compact
+approximation. They have uniformly small masses in small balls but no tightness
+about any one center, since two fixed-radius balls arbitrarily far apart retain
+positive masses. Approximation by \(\mathcal A\) would bound the scales from above
+by the small-ball property and from below by the mass in one such ball. The
+resulting scaled translates of \(Q\) are tight about one center, a contradiction.
+Hence the spacetime norms are uniformly bounded for all sufficiently large \(j\).
+
+\section{Blow-up for radial data}\label{sec:radial}
+
+By Theorem~\ref{thm:factor}, finite-time blow-up in both directions
+is equivalent to finding modes for parameters \(s\) of both signs.
+For real radial data the symmetry across the diagonal makes
+a determinant real, and central inversion lets us count its sign
+changes without doubling the multiplicities.
+
+\subsection{A sign test}
+
+Let \(W\ge0\) be nonzero in \(L^2\), invariant under \(X\mapsto-X\)
+and under \((x,y)\mapsto(y,x)\). For now we need only these symmetries.
+Write \(C=C_W\). The operator norm is bounded by a constant times
+\(\|\sqrt W\|_4^2\) by Section~\ref{sec:estimates}, and \(C\) depends
+continuously on \(W\) in \(L^2\), since
+\(\|\sqrt W-\sqrt{\widetilde W}\|_4^2\le\|W-\widetilde W\|_2\).
+It is compact. For bounded compactly supported weights truncate the
+singularity using the local \(L^1\) kernel norm, leaving a
+Hilbert--Schmidt operator, and then approximate general weights.
+We have \(C^*=-\sqrt W\,\bar G\sqrt W\).
+
+For the multiplier \(m=E_k M_s\), the mode equations at \(A m W\)
+are equivalent to
+\[
+ u=A C m v,\qquad v=A C^*\bar m u,\qquad u\ne0 .
+\]
+Indeed take \(u=\sqrt W f,\ v=\sqrt W g\), and conversely recover
+\(f=A G(\sqrt W m v),\ g=-A\bar G(\sqrt W\bar m u)\)
+in \(L^4\). This also handles zero sets of \(W\).
+Thus a mode requires \(A\|C\|\ge1\). The two parity blocks of \(C\)
+have the same norm, since conjugation takes \(C\) to \(-C^*\)
+and \(C\) exchanges parities. Hence \(\|C\|=\sigma_1\).
+
+At \(k=0\), consider on the even subspace
+\[
+ B_s=C M_s C^* M_{-s}.
+\]
+The conjugate-linear isometric involution
+\(\mathcal R u(x,y)=\overline{u(y,x)}\) commutes with \(M_s\)
+and sends \(C\) to \(iC\) by conjugation, as seen from its kernel.
+It therefore commutes with \(B_s\). This is a norm-continuous
+family of compact operators by strong continuity of the multipliers
+and their adjoints. Also \(\|B_s\|\to0\) as \(|s|\to\infty\),
+since \(M_s\) tends weakly to zero between the compact factors
+as in Section~\ref{sec:large}.
+
+Suppose \(A_j<A<A_{j+1}\) with \(j\) odd. We claim
+\(1-A^2 B_s\) is singular for some \(s>0\) and some \(s<0\).
+Choose \(S>0\) large so \(\|A^2 B_{\pm S}\|<1\).
+At zero \(B_0\) is positive self-adjoint with just \(j\)
+eigenvalues above \(A^{-2}\), counted with multiplicity.
+Compress \(B_s\) to increasing finite-dimensional complex subspaces
+invariant under \(\mathcal R\), containing this upper spectral
+subspace and with dense union. Such subspaces are obtained by
+adjoining vectors from a countable dense set together with their
+images. The determinants of the compressed \(1-A^2 B_s\) are
+real, negative at zero and positive at both ends, the latter by
+deforming the compressed \(B_{\pm S}\) to zero. On the orthogonal
+complement of the upper subspace the norm of \(B_0\) is strictly
+below \(A^{-2}\). The compressed \(B_s\), extended
+by zero, converge in norm uniformly on \([-S,S]\) by compactness
+and norm continuity. Passing to limits of zeros on each half gives
+the claim, since invertibility is open and zero itself is regular
+for this compression limit. Theorem~\ref{thm:factor} now gives
+both finite endpoints. The sign test requires no simplicity of
+the crossings and no assumption about other frequencies.
+
+The signs persist for nearby complex data \(h\) in the symmetry
+subspace of Theorem~\ref{thm:radial}. Write \(h=\zeta |h|\),
+taking \(\zeta=1\) on its zero set. For the mode test at \(M_s h\)
+replace \(A^2 B_s\) by
+\[
+ C_{|h|} M_s\zeta\, C_{|h|}^* M_{-s}\bar\zeta .
+\]
+This operator still preserves parity and commutes with \(\mathcal R\).
+It depends continuously in norm on \(h\), uniformly in \(s\), since
+each multiplier \(\zeta\) or \(\bar\zeta\) is adjacent to
+\(\sqrt{|h|}\) and
+\(\|\zeta\sqrt{|h|}-\xi\sqrt{|g|}\|_4^2\le 2\|h-g\|_2\)
+for \(g=\xi|g|\), \(|\xi|=1\). Indeed the pointwise fourth
+power minus \(4|h-g|^2\) is convex in
+\(\operatorname{Re}(\zeta\bar\xi)\) and nonpositive at both endpoints.
+At \(s=0,\pm S\) the compressions of \(1-A^2B_s\)
+have a common positive lower bound on their least
+singular values by the spectral gap and the two endpoint norm
+bounds. Hence for small perturbations all three determinant signs
+persist by straight-line interpolation. The compression argument
+applies again, giving blow-up in both directions.
+
+\subsection{The first amplitude}
+
+Assume \(W=W(r)\) is radial. On the angular mode \(e^{i(n+1)\theta}\)
+the output of \(C\) has mode \(e^{in\theta}\). Its radial operator
+on \(L^2(r\,dr)\) for \(n\ge0\) is
+\begin{equation}\label{eq:radial-block}
+ C_n f(r)=-\sqrt{W(r)}\int_r^\infty
+       (r/t)^n\sqrt{W(t)}f(t)\,dt .
+\end{equation}
+This follows by integrating the angular variable of \(1/(z-\zeta)\)
+first for bounded compactly supported weights and inputs, then by
+approximation. The block for \(-n-1\) is \(-C_n^*\) by conjugation.
+Thus the odd-to-even list contains exactly one copy of the singular
+values of each \(C_n\), \(n\ge0\), since the output indices
+\(n,-n-1\) have opposite parity.
+
+The largest singular value of \(C_0\) is simple. Indeed
+\(C_0 C_0^*\) has strictly positive kernel almost everywhere on
+the product of the radial support sets \(\{W>0\}\), since the
+inner integral runs from \(\max(r,t)\) to infinity with weight
+\(W(\rho)/\rho\). Almost every radius in this set has a positive
+tail. Taking absolute values in the top Rayleigh quotient forces
+constant phase, and the eigenfunction is strictly positive there
+after this choice of phase. Two such eigenfunctions cannot be
+orthogonal. For \(n>0\) apply~\eqref{eq:radial-block} to a maximizing
+unit vector. If the block is nonzero, taking absolute values and
+dropping the factor \((r/t)^n\) strictly increases the bound on
+the output wherever the original output is nonzero. Thus
+\(\|C_n\|<\|C_0\|\). Compactness gives \(\sigma_1>\sigma_2\).
+
+For \(A=A_1\), \(k=s=0\) gives a mode by the top eigenvalue.
+For any other possible mode, equality in
+\[
+ \|u\|_2=A^2\|C m C^*\bar m u\|_2
+       \le A^2\|C\|\,\|C^*\bar m u\|_2\le\|u\|_2
+\]
+puts both \(u\) and \(\bar m u\) in the top left singular
+space of \(C\). This space has only the angular indices \(0,-1\).
+On a circle of positive radius where \(u\) is nonzero in angular
+\(L^2\) and both expansions hold, \(\bar m\) must therefore be a
+quotient of Laurent polynomials in \(e^{i\theta}\).
+For \((s,k)\ne(0,0)\) it is the exponential of a Laurent polynomial
+with a pole at zero, since the first and second harmonics cannot
+cancel. The identity theorem after clearing denominators would
+contradict the essential singularity. Hence \(\Sigma(A_1 W)=\{0\}\).
+This proves the threshold assertions by Theorem~\ref{thm:factor}.
+
+\subsection{Three applications}
+
+\paragraph{Gaussians.}
+Let \(W=e^{-r^2}\). Under \(x=r^2\), with the unitary
+\(f(r)\mapsto f(\sqrt x)/\sqrt2\) into \(L^2(dx)\), the kernel of
+\(-C_n\) is
+\[
+ \tfrac12 e^{-(x+y)/2} x^{n/2} y^{-(n+1)/2}\mathbf 1_{x<y}.
+\]
+For \(n=0\) the squared Hilbert--Schmidt norm is \((\log 2)/4\).
+Testing \(C_0^*\) on \(f(x)=e^{-5x/2}\) gives
+\[
+ \frac{\|C_0^*f\|_2^2}{\|f\|_2^2}
+ =\frac5{36}\int_0^\infty e^{-y}(1-e^{-3y})^2\frac{dy}{y}
+ =\frac5{36}\log(16/7)>\frac9{80}.
+\]
+Both integrals follow by writing differences of exponentials
+divided by \(y\) as integrals in the rate parameter. Here
+\(\log(16/7)>2(9/23+(9/23)^3/3)>81/100\), and
+\(\log 2<7/10\) by the cubic Taylor lower bound for the exponential.
+Thus all remaining squared singular values of \(C_0\) sum to
+less than \(7/40-9/80=1/16\).
+
+For \(n\ge1\) it suffices by kernel domination to bound
+\(C_1 C_1^*\). Use the weight \(p(x)=x^{-1/2}e^{-x/2}\). Directly,
+\[
+ \frac{C_1 C_1^*p(x)}{p(x)}
+ =\frac{x}{4}\int_x^\infty e^{-t}(1-e^{-t})\,\frac{dt}{t^2}
+ =\frac{x}{4}\int_1^2 E(bx)\,db,\qquad
+ E(y)=\int_y^\infty e^{-t}\,\frac{dt}{t}.
+\]
+We have \(yE(y)<1/3\). At an interior maximum, which exists
+since both end limits are zero, \(E(y)=e^{-y}\), so
+\[
+ 1=\int_0^\infty \frac{e^{-v}}{y+v}\,dv
+ \le\int_0^1\frac{dv}{y+v}=\log(1+1/y).
+\]
+The inequality moves the mass of a density bounded by one to the
+leftmost unit interval. Hence \(y\le1/(e-1)<3/5\) and
+\(ye^{-y}\le(3/5)e^{-3/5}<1/3\) by the cubic bound again.
+The weighted ratio is at most \((\log 2)/12<1/16\).
+For a symmetric nonnegative kernel this bounds its norm by
+Cauchy--Schwarz with weights \(p(x)/p(y)\) and \(p(y)/p(x)\),
+first on functions supported away from zero and infinity.
+In particular \(A_1<3\) and \(A_2>4\), as claimed.
+
+\paragraph{Multiples of the lump.}
+For \(W=Q\) change variables to \(x=r^2/(1+r^2)\), using
+\(f(r)\mapsto f(\sqrt{x/(1-x)})/(\sqrt2(1-x))\) into \(L^2(0,1)\).
+The kernel of \(-C_n\) becomes
+\[
+ x^{n/2}(1-x)^{-(n+1)/2}
+ y^{-(n+1)/2}(1-y)^{n/2}\mathbf 1_{x<y}.
+\]
+On \(x^{n/2}(1-x)^{(n+1)/2}\) times polynomials of degree at most
+\(l\), \(-C_n^*\) interchanges the two exponents and preserves
+this degree bound, multiplying the leading coefficient in degree
+\(l\) by \(1/(n+l+1)\). Indeed the polynomial \(p\) is sent to
+\(y^{-n-1}\int_0^y x^n p(x)\,dx\). The return by \(-C_n\) is
+the reflected formula and has the same leading factor.
+These nested spaces have dense union by polynomial approximation
+and positivity of the weight in the interior. By self-adjointness,
+\(C_n C_n^*\) therefore has eigenvalues \(1/(n+l+1)^2\),
+\(l\ge0\), each once, by taking successive orthogonal differences.
+Thus \(1/j\) occurs \(j\) times in the odd-to-even singular list.
+For \(n<A<n+1\), \(n\ge1\), the relevant count is
+\(n(n+1)/2\), odd exactly in the stated residue classes.
+
+\paragraph{Prescribing the mass.}
+The mass at the first amplitude is
+\[
+ m_1(W)=\|W\|_2^2/\|C_W\|^2 .
+\]
+It is continuous on the nonzero nonnegative radial cone, at least
+\(4\pi\) by Proposition~\ref{prop:dirac}, and equal to \(4\pi\)
+for \(Q\). It is unbounded even on smooth compactly supported
+profiles. Take \(0\le W\le1/r\) equal to \(1/r\) on \([1,R]\)
+with smooth cutoffs to zero near zero and infinity. The numerator
+is at least \(2\pi\log R\), whereas \(\|C_0\|\le2\).
+Indeed in the logarithmic variable, under the unitary
+\(f\mapsto e^x f(e^x)\), the kernel in~\eqref{eq:radial-block}
+for \(n=0\) is bounded in modulus by
+\(e^{(x-y)/2}\mathbf 1_{x<y}\), of convolution norm at most two.
+
+Given \(m>4\pi\), join a nonnegative smooth compactly supported
+radial approximation to \(Q\) with \(m_1<m\) to such a profile
+with \(m_1>m\) by a line segment. At the first contact \(m_1=m\),
+the datum \(A_1 W\) is global without scattering at either end,
+and \(\sigma_2<\sigma_1\). By continuity of singular values, just
+before contact the amplitude \(A=\sqrt m/\|W\|_2\) belongs to
+\((A_1,A_2)\). This proves the last assertion of
+Theorem~\ref{thm:radial}. By Theorem~\ref{thm:generic}, even on
+that same mass sphere these data are limits of global scatterers.
+\hfill\(\square\)
+
+\appendix
+\section{Stationary profiles, separated modes and the cubic symbol}\label{sec:appendix}
+
+The following calculations give independent checks on the signs and on the role of
+the mass restriction.
+
+\subsection{A tilted stationary profile}
+
+Allow arbitrary positive definite
+\(H=\left(\begin{smallmatrix}a&b\\ b&c\end{smallmatrix}\right)\) and \(q=A/F\),
+\(F=1+X^t H X,\ A>0\), removing a constant phase and translation. The mass is \(\pi
+A^2/\sqrt{\det H}\) by a linear change of variables. Stationarity requires
+\[
+ \mathcal D:=\Delta(Dq/(2q))+D(q^2)=0 .
+\]
+At the origin
+\[
+ \mathcal D(0)=(a-c)\big[10(a+c)-4A^2\big].
+\]
+In fact \(Dq/(2q)=-(a-c)/F+4X^t HLH X/F^2\), so the trace identity
+\(\operatorname{tr}(LH^2)=(a-c)(a+c)\) gives this coefficient. At mass at most
+\(4\pi\), \(A^2\le4\sqrt{\det H}\le2(a+c)\), forcing \(a=c\). In this case
+\(HLH=(\det H)L\), and product differentiation gives
+\[
+ F^4\mathcal D=24\det H\, d(X)
+     \big[A^2+4(X^tH^2X-a F)\big].
+\]
+The constant term in the bracket gives \(A^2=4a\), forcing \(b=0\) by the mass cap.
+Thus the only stationary members in this family are scaled lumps at equality. In
+particular \(a=c=5,b=3,A=4\) has exactly the critical mass and fails the tilted
+polynomial test.
+
+The restriction on mass can even be dropped for this ansatz.
+Write \(F_2=X^t H X\). The leading term of \(Dq/(2q)\) at infinity is
+\[
+ W(X)=\frac{4X^t HLH X-(a-c)F_2}{F_2^2}.
+\]
+It is harmonic off zero. Indeed the remainder has second derivatives
+\(O(|X|^{-6})\) by expansion in \(1/F_2\), and \(D(q^2)\) has the same
+decay, whereas \(\Delta W\) is homogeneous of degree \(-4\).
+A harmonic function homogeneous of degree \(-2\) in the plane has
+the form \(P_2(X)/|X|^4\) for a quadratic polynomial \(P_2\), since
+its angular factor solves \(u''+4u=0\). Unless \(H\) is scalar,
+\(F_2\) and \(|X|^2\) are coprime over \(\mathbb R\). Clearing
+denominators then forces the quadratic numerator of \(W\) to vanish.
+This would give \(4LH=(a-c)\mathrm{Id}\),
+impossible for positive definite \(H\). The scalar case gives
+\(A^2=4a\) as above.
+
+\subsection{Two separated spinors}
+
+For~\eqref{eq:modes}, at \(q=c e^{i\varphi}Q\) the residual norm of \(P_A\) is
+\[
+ |1-ce^{i\varphi}|\ \|Q P_A\|_{4/3}
+ =2\sqrt{\pi}\,|1-ce^{i\varphi}|.
+\]
+This follows by integrating \((1+|z|^2)^{-2}\). For amplitudes \(c_1,c_2>0\) with
+\(c_1^2+c_2^2=1\), take two such potential profiles and corresponding translated
+modes multiplied by nonnegative weights \(s_j\) with \(s_1^4+s_2^4=1\). Send the
+separation to infinity. Cross products vanish in \(L^{4/3}\) by compact
+approximation and H\"older, and the fourth powers of the spinor norms and \(4/3\)
+powers of the residual norms decouple by the same approximation. One may rescale
+the potential to exact mass \(4\pi\) and normalize the spinor at each separation,
+since the factors tend to one. The limiting residual is at least
+\[
+ 2\sqrt\pi\,(1-\max_j c_j)
+       \|(s_1,s_2)\|_{\ell^{4/3}}\ge 2\sqrt\pi\,(1-\max_j c_j)>0 .
+\]
+Constant phases on modes are absorbed into \(\varphi\). Section~\ref{sec:inverses}
+rules out general vanishing residuals on such a split, and
+Section~\ref{sec:compact} gives the dynamical test.
+
+\subsection{The cubic Fourier multiplier}
+
+For small Schwartz inputs the degree-three part of~\eqref{eq:transform} is
+\((2\pi)^{-1}\int \bar G(F)\bar F\,G(F)\).
+At output \(k=\xi_1-\xi_2+\xi_3\), set \(u=\xi_1-\xi_2,\ v=\xi_3-\xi_2\). Away from
+zero differences the two shifted frequencies in the Cauchy factors are \(-v,-u\).
+Suppressing the common Fourier product normalization, the multiplier symmetrized in
+\(\xi_1,\xi_3\) is
+\[
+ m_3=-\tfrac12\big((\bar v u)^{-1}+(\bar u v)^{-1}\big)
+       =-\frac{u\cdot v}{|u|^2|v|^2}
+\]
+where the first expression uses complex coordinates. For
+\(\Omega=d(k)-d(\xi_1)+d(\xi_2)-d(\xi_3)=2u^t L v\),
+\[
+ \Omega m_3+d(u)/|u|^2+d(v)/|v|^2=0 .
+\]
+This is the cubic part of~\eqref{eq:generator}, including the factor two
+in~\eqref{eq:ds} and cancellation on the resonance \(\Omega=0\). Clearing the
+frequency denominators gives
+\[
+ 2(u^tLv)(u\cdot v)=d(u)|v|^2+d(v)|u|^2 .
+\]
+The calculation involves no division by \(\Omega\). Section~\ref{sec:generator}
+proves the full generator identity independently.
+
+\section{The semiclassical Gaussian at \texorpdfstring{\(\epsilon=1/10\)}{epsilon = 1/10}}\label{sec:gaussian}
+
+For the Gaussian \(W=e^{-r^2}\) we verify one further amplitude,
+\(A=10\), by an exact finite sign calculation. This is the initial
+value problem in~\cite[Section~4.4]{KS} on the plane. Indeed
+\(\psi(t,X)=\epsilon q(\epsilon t,X)\) solves their equation (19)
+when \(q\) solves~\eqref{eq:ds}, and \(\psi(0)=W\).
+We prove finite-time blow-up in both directions, without estimating
+the blow-up time. The preceding theorems are independent of this calculation.
+
+\paragraph{Counting modulo two.}
+The logarithmic change of variables in Section~\ref{sec:radial}
+gives
+\[
+ \|C_n\|\le \frac{\sup_r rW(r)}{n+1/2}
+          =\frac{1}{(n+1/2)\sqrt{2e}} .
+\]
+Indeed the transformed kernel is bounded by
+\((\sup rW)e^{(n+1/2)(x-y)}\mathbf 1_{x<y}\).
+Thus \(10\|C_n\|<1\) for \(n\ge4\).
+
+For a block \(n\ge0\) and variable \(A>0\), use the spinor
+\(f=r^n U e^{in\theta}\), \(g=-r^n H e^{i(n+1)\theta}\).
+The regular solution is determined by
+\[
+ U'=-A W H,\qquad H'=A W U-(2n+1)H/r,\qquad
+ U(0)=1,\quad H(0)=0 .
+\]
+The equations are integrated from zero with integrating factor
+\(r^{2n+1}\) in the second row. Volterra iteration gives uniqueness
+and entire dependence on \(r,A\). Indeed along a radius the
+factor \((t/r)^{2n+1}\) in the integral for \(H\) is bounded by
+one and successive integrals have the factorial bound. In
+particular \(U\) is even and \(H\) odd. On the positive real ray
+the Euclidean norm is nonincreasing, and \(U(\infty)\) exists.
+
+The positive zeros in \(A\) of \(U(\infty)\) are exactly the
+reciprocal singular values of \(C_n\), each simple.
+Indeed the weighted mode equations at \(k=s=0\) identify the
+singular spaces with the indicated angular solutions in \(L^4\).
+Such solutions are smooth near zero by local elliptic regularity
+for \(a,b\) with smooth coefficients, or by iteration of the
+cutoff derivative estimate of Section~\ref{sec:estimates}.
+The angular indices force orders at least \(n,n+1\) respectively
+by Taylor expansion, so the regular solution spans this space
+of local solutions by the integral equations. At infinity \(H=O(r^{-2n-1})\) by integration.
+If \(U(\infty)=0\), \(U\) decays exponentially by its equation,
+giving an \(L^4\) pair, and the converse follows from the first
+component. To check the order of each zero, use dots for
+\(A\)-derivatives. They are bounded on the ray by
+\(\int_0^\infty W\,dr\) by the same norm estimate with forcing,
+so the limit can be differentiated. At a zero, integration of
+\[
+ \big[r^{2n+1}(U\dot H-H\dot U)\big]'
+     = r^{2n+1} W(U^2+H^2)
+\]
+gives a strictly positive limit of the bracket. As
+\(r^{2n+1}H\) has a finite limit, \(\dot U(\infty)\ne0\).
+Since \(U(\infty)=1\) at \(A=0\), its sign gives the parity
+of the number of crossings in this block.
+
+\paragraph{Four rational calculations.}
+Take \(A=10\), \(x=r^2\), \(y=x/(2+x)\), \(V=H/r\), \(E=e^{-x}\).
+Write \(U,V,E\) as functions of \(y\). The equations become
+\[
+ (1-y)^2 U_y=-10 E V,\qquad
+ y(1-y)V_y+(n+1)V=5 E U,\qquad
+ (1-y)^2 E_y=-2 E .
+\]
+With subscripts now denoting Taylor coefficients, \(U_0=E_0=1\)
+and negative indices zero, compute in order for \(0\le j\le360\)
+\[
+\begin{aligned}
+ (n+j+1)V_j&=(j-1)V_{j-1}+5[EU]_j,\\
+ (j+1)U_{j+1}&=2jU_j-(j-1)U_{j-1}-10[EV]_j,\\
+ (j+1)E_{j+1}&=(2j-2)E_j-(j-1)E_{j-1}.
+\end{aligned}
+\]
+Here \([ab]_j=\sum_{k=0}^j a_k b_{j-k}\). For
+\(P(a)=\sum_{j=0}^{360}a_j(5/7)^j\) the resulting integers are
+\[
+\begin{array}{c|rrrr}
+ n&0&1&2&3\\ \hline
+ \lfloor 10^4 P(U)\rfloor &-98&294&-98&-15\\
+ \lfloor 10^4 P(V)\rfloor &611&21&-10&-1
+\end{array}
+\]
+These rows can be reproduced with integer arithmetic by storing
+\(j!E_j,\ j!(n+j)!U_j,\ j!(n+j+1)!V_j\) in the recurrence,
+as in the accompanying program.
+
+For the error estimate, on \(|y|=9/10\) we have \(18/19\le|x|\le18\)
+and \(\operatorname{Re} x\ge-18/19\). If \(\operatorname{Re} x<0\),
+then \(|x|^2\le324/19\) from \(|x|=(9/10)|2+x|\).
+The Volterra estimate along the complex radius to \(r\) gives
+\[
+ \max(|U|,|H|)\le
+ \exp\big(10\sqrt{|x|}\exp(\max(0,-\operatorname{Re}x))\big)<e^{60}.
+\]
+Thus \(U,V\), analytic in the disk, are bounded by \(2e^{60}\)
+there. At \(y=5/7\) the radius ratio is less than \(4/5\),
+so both remainders are at most
+\(10\cdot3^{60}(4/5)^{360}<10^{-5}\) by Cauchy's estimate.
+The table gives
+\(\|(U,H)(\sqrt5)\|<20|U(\sqrt5)|\).
+Finally
+\[
+ |U(\infty)-U(\sqrt5)|
+ \le \|(U,H)(\sqrt5)\|\,10\int_{\sqrt5}^\infty e^{-r^2}\,dr
+ \le \|(U,H)(\sqrt5)\|\sqrt5 e^{-5}<|U(\sqrt5)|.
+\]
+The four signs are therefore \(-,+,-,-\). Their product is
+negative. The total count in the odd-to-even block is odd and
+no crossing occurs at \(A=10\), so Theorem~\ref{thm:radial} applies.
+
+\section{Normalization and finite checks}\label{sec:checks}
+
+The two Dirac conventions used in the literature can make the
+atomic constant look different. We give the conversion explicitly.
+For \(\zeta\in\mathbb C\) write
+\[
+ \xi=(2\operatorname{Re}\zeta,-2\operatorname{Im}\zeta),\qquad
+ E_\xi(X)=e^{-i(\zeta z+\bar\zeta\bar z)},\qquad
+ d(\xi)=2(\zeta^2+\bar\zeta^2).
+\]
+If \(p=h/2\), the equations with derivatives
+\(\bar\partial=a/2,\ \partial=b/2\) and coefficient \(E_\xi p\)
+are exactly the original equations. The corresponding Cauchy
+operators are \(2G,2\bar G\), so the two factors defining \(B_F\)
+are unchanged. With \(u\) the normalized component in~\eqref{eq:system},
+a conjugate-linear leading Fourier term is obtained by defining
+\[
+ r(\zeta)=\frac{i}{\pi}\int e^{i(\zeta z+\bar\zeta\bar z)}
+                  \bar p(X)u(X,\xi)\,dX
+         =i\,\overline{T(h)(\xi)} .
+\]
+The change of variables has \(d\xi=4\,dA(\zeta)\) for positive
+area measure and \(\Delta_\zeta=4\Delta_\xi\) on pullbacks.
+The mass of a lump in the \(p\) variable is \(\pi\), and its
+equation has cubic coefficient \(8\). In particular, a polynomial
+pair satisfying \(\Delta\log P=4|M/P|^2\) in those units gives
+the physical profile \(2M/P\) in~\eqref{eq:profile-curv}. For
+\(P=1+|z|^{2l}\) and \(M=l z^{l-1}\), for instance,
+\[
+ P\Delta P-|\nabla P|^2=4l^2|z|^{2l-2},\qquad
+ \int_{|z|\le R}|2M/P|^2\,dX=\frac{4\pi l R^{2l}}{1+R^{2l}} .
+\]
+This checks the flux normalization without assuming dynamic
+realization of that particular polynomial.
+
+The accompanying \texttt{verify.py} differentiates the stationary,
+moving and conformally transformed fields, tests both Dirac rows,
+and evaluates moment integrals. Two disjoint finite grids retain
+the Cauchy commutator exactly in a finite matrix test of the
+mixed log derivative. The two factors in that test are independent.
+Other checks cover the first minor, polynomial centering, the
+change of variables above and the rational recurrence of
+Appendix~\ref{sec:gaussian}. Finite algebraic checks cannot establish
+compactness, analytic continuation, transversality, or convergence
+of the profiles.
+
+\section*{Author contributions and use of AI}
+\phantomsection
+\addcontentsline{toc}{section}{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+
+\bibitem{APP}
+V.~A. Arkadiev, A.~K. Pogrebkov and M.~C. Polivanov,
+\href{https://doi.org/10.1016/0167-2789(89)90258-3}{\emph{Inverse
+scattering transform method and soliton solutions for
+Davey--Stewartson II equation}},
+Physica D \textbf{36} (1989), 189--197.
+
+\bibitem{BC}
+R. Beals and R.~R. Coifman,
+\href{https://doi.org/10.1016/0167-2789(86)90184-3}{\emph{The
+D-bar approach to inverse scattering and nonlinear evolutions}},
+Physica D \textbf{18} (1986), 242--249.
+
+\bibitem{Brown}
+R.~M. Brown,
+\href{https://doi.org/10.1007/s00332-001-0394-8}{\emph{Estimates
+for the scattering map associated with a two-dimensional first-order
+system}}, J. Nonlinear Sci. \textbf{11} (2001), 459--471.
+
+\bibitem{BP}
+R.~M. Brown and P.~A. Perry,
+\href{https://doi.org/10.1088/1361-6544/aacc46}{\emph{Soliton
+solutions and their (in)stability for the focusing Davey--Stewartson
+II equation}}, Nonlinearity \textbf{31} (2018), 4290--4325.
+
+\bibitem{FLPP}
+D. Ferus, K. Leschke, F. Pedit and U. Pinkall,
+\href{https://doi.org/10.1007/s002220100173}{\emph{Quaternionic
+holomorphic geometry: Pl\"ucker formula, Dirac eigenvalue estimates
+and energy estimates of harmonic \(2\)-tori}},
+Invent. Math. \textbf{146} (2001), 507--593.
+
+\bibitem{KMR}
+C. Klein, B. Muite and K. Roidot,
+\href{https://doi.org/10.3934/dcdsb.2013.18.1361}{\emph{Numerical
+study of blow-up in the Davey--Stewartson system}},
+Discrete Contin. Dyn. Syst. Ser. B \textbf{18} (2013), 1361--1387.
+
+\bibitem{KleinSaut}
+C. Klein and J.-C. Saut,
+\href{https://doi.org/10.3934/cpaa.2015.14.1443}{\emph{A numerical
+approach to blow-up issues for Davey--Stewartson II systems}},
+Commun. Pure Appl. Anal. \textbf{14} (2015), 1443--1467.
+
+\bibitem{KS}
+C. Klein and N. Stoilov,
+\href{https://doi.org/10.1111/sapm.12214}{\emph{Numerical study of
+blow-up mechanisms for Davey--Stewartson II systems}},
+Stud. Appl. Math. \textbf{141} (2018), 89--112.
+
+\bibitem{NRT}
+A.~I. Nachman, I. Regev and D.~I. Tataru,
+\href{https://doi.org/10.1007/s00222-019-00930-0}{\emph{A nonlinear
+Plancherel theorem with applications to global well-posedness for
+the defocusing Davey--Stewartson equation and to the inverse boundary
+value problem of Calder\'on}},
+Invent. Math. \textbf{220} (2020), 395--451.
+
+\bibitem{Ozawa}
+T. Ozawa,
+\href{https://doi.org/10.1098/rspa.1992.0022}{\emph{Exact blow-up
+solutions to the Cauchy problem for the Davey--Stewartson systems}},
+Proc. Roy. Soc. London Ser. A \textbf{436} (1992), 345--349.
+
+\bibitem{Perry}
+P.~A. Perry,
+\href{https://doi.org/10.4171/JST/129}{\emph{Global well-posedness
+and long-time asymptotics for the defocussing Davey--Stewartson II
+equation in \(H^{1,1}(\mathbb C)\)}},
+J. Spectr. Theory \textbf{6} (2016), 429--481.
+
+\bibitem{Sung}
+L.-Y. Sung,
+\emph{An inverse scattering transform for the Davey--Stewartson II
+equations}, J. Math. Anal. Appl. \textbf{183} (1994),
+\href{https://doi.org/10.1006/jmaa.1994.1136}{I, 121--154},
+\href{https://doi.org/10.1006/jmaa.1994.1145}{II, 289--325},
+\href{https://doi.org/10.1006/jmaa.1994.1155}{III, 477--494}.
+
+\bibitem{SungDecay}
+L.-Y. Sung,
+\href{https://doi.org/10.1007/BF01212909}{\emph{Long-time decay
+of the solutions of the Davey--Stewartson II equations}},
+J. Nonlinear Sci. \textbf{5} (1995), 433--452.
+
+\bibitem{WP}
+P. Wu and Q. Peng,
+\emph{Sharp mass threshold and endpoint classification for focusing
+Davey--Stewartson II at \(4\pi\)}, Zenodo, v1.0.0, December 2026.
+\href{https://doi.org/10.5281/zenodo.25706208}{doi:10.5281/zenodo.25706208}.
+
+\end{thebibliography}
+\end{document}
